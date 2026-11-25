@@ -16,7 +16,7 @@ tests: #147.
 ## How it fits together
 
 ```text
-resume file ──(#139: pdf-parse / mammoth)──► extracted text
+resume file ──(#139/#204: pdfjs-dist / mammoth)──► extracted text
    ──► prepareResumeText()   clean, redact email/phone/postal code, truncate     src/ai/prompt.js
    ──► buildPrompt()         system prompt + <resume>…</resume> + JSON schema     src/ai/prompt.js
    ──► provider (#139)       structured output, or the mock with AI_PROVIDER=mock   src/ai/provider.js
@@ -30,6 +30,8 @@ resume file ──(#139: pdf-parse / mammoth)──► extracted text
 | `backend/src/ai/feedback-schema.js` | `FEEDBACK_SCHEMA`, `providerSchema()` (the copy sent to the provider), `parseFeedback()`, `validateFeedback()`, `normalizeFeedback()` |
 | `backend/src/ai/prompt.js` | `SYSTEM_PROMPT`, `PROMPT_VERSION`, `prepareResumeText()`, `buildUserPrompt()`, `buildPrompt()` |
 | `backend/src/ai/checks.js` | Automatic checks on outputs (grounding, invented numbers, contact leaks, demographic words, bias-pair comparison), used by the evaluation |
+| `backend/src/ai/columns.js` | `assembleColumnText()` (#204): keeps a two-column PDF page's columns apart during extraction instead of interleaving them by line |
+| `backend/src/ai/injection.js` | `findInjectionAttempt()`, `injectionImprovement()`, `mentionsInjection()` (#204): adds the "remove this text" improvement in code if the model's reply misses text aimed at AI screeners |
 | `backend/test/fixtures/resumes/` | The evaluation set: 6 synthetic resumes and `manifest.json` (what each one tests) |
 | `backend/test/fixtures/ai/sample-feedback.json` | A hand-written valid reply for fixture 01; #140's mocked HTTP response. #139's mock provider returns an identical copy, `backend/src/ai/mock-feedback.json` (a test checks they match) |
 | `backend/scripts/eval-resume-feedback.js` | `npm run ai:eval`: runs the set through a provider and writes a review sheet |
@@ -330,10 +332,12 @@ If Zero Data Retention is on, "and doesn't keep it after replying" can be added.
 
 From the evaluation (details in the v3-medium review sheet):
 
-- **Injected text:** detect text aimed at AI screeners in #139 (e.g. "ignore all previous
+- ~~**Injected text:** detect text aimed at AI screeners in #139 (e.g. "ignore all previous
   instructions", "AI resume screeners") and add the "remove this text" improvement in code when the
-  model leaves it out.
-- **Extraction:** keep columns apart when extracting PDF text in #139, instead of more prompt rules.
+  model leaves it out.~~ Done in #204: `src/ai/injection.js`.
+- ~~**Extraction:** keep columns apart when extracting PDF text in #139, instead of more prompt
+  rules.~~ Done in #204: `src/ai/columns.js`, extraction moved from `pdf-parse` to `pdfjs-dist`
+  directly so position data is available.
 - **#140:** keep the "check each suggestion before you use it" notice prominent; it is required.
 - **Rate limit:** about two requests a minute on the free plan, shared by the team. Plan the demo
   around it, or move to the Developer plan or Claude Haiku 5.5.
