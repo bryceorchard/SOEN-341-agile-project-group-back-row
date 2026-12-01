@@ -71,6 +71,7 @@ npm install
 npm run db:migrate  # create tables
 npm run db:seed     # add demo users (password: Password123!)
 npm test            # optional: run the test suite
+npm run lint        # optional: check coding standards (CI runs this too)
 npm start
 ```
 

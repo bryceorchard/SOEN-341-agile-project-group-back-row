@@ -24,7 +24,7 @@ describe('JobDetail', () => {
   let harness: RouterTestingHarness;
   let http: HttpTestingController;
 
-  async function openPage(applications: Array<{ jobId: number; status: string }> = [], job: object = JOB) {
+  async function openPage(applications: { jobId: number; status: string }[] = [], job: object = JOB) {
     harness = await RouterTestingHarness.create();
     await harness.navigateByUrl(`/jobs/${JOB_ID}`, JobDetail);
     http = TestBed.inject(HttpTestingController);

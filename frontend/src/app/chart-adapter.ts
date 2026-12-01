@@ -34,5 +34,6 @@ export function renderSankey(canvas: HTMLCanvasElement, spec: SankeySpec): Chart
       }],
     },
     options: { responsive: true, maintainAspectRatio: false },
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Chart.js's config types don't include the sankey chart type
   } as any);
 }

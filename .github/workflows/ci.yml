@@ -32,6 +32,9 @@ jobs:
       - name: Run tests with coverage
         run: npm run test:lcov
 
+      - name: Lint
+        run: npm run lint
+
       - name: Upload coverage for SonarQube Cloud
         uses: actions/upload-artifact@v7
         with:
@@ -60,6 +63,9 @@ jobs:
 
       - name: Run tests with coverage
         run: npm test -- --watch=false --coverage --coverage-reporters=lcov --coverage-reporters=text-summary
+
+      - name: Lint
+        run: npm run lint
 
       - name: Upload coverage for SonarQube Cloud
         uses: actions/upload-artifact@v7
