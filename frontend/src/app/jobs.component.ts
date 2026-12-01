@@ -14,8 +14,13 @@ export interface JobSummary {
   deadline: string | null;
   // Closed postings are hidden from search but can still be opened by id (e.g. from My applications).
   status: 'open' | 'closed';
+  // US-23: only the owning recruiter's applicants page uses it.
+  blindMode?: BlindMode;
   createdAt: string;
 }
+
+// US-23 Blind Resume Mode preset for a posting (#203).
+export type BlindMode = 'off' | 'standard' | 'strict';
 
 export interface JobFilters {
   keyword?: string | null;
