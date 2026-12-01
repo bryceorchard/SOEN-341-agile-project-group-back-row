@@ -1,8 +1,22 @@
 import { Router } from 'express';
+import { existsSync } from 'node:fs';
 import { HttpError } from '../errors.js';
 import { requireAuth, requireRole } from '../middleware.js';
+import { extractResumeText } from '../ai/extract-text.js';
+import { MIN_RESUME_LETTERS } from '../ai/prompt.js';
+import {
+  BLIND_MODES,
+  REVEALED_SQL,
+  blindModeOf,
+  candidateLabel,
+  isMasked,
+  maskCandidate,
+  redactText,
+} from '../blind-mode.js';
 
 const JOB_STATUSES = ['open', 'closed'];
+// About five pages of resume text; the preview is for reading, not for the whole file.
+const MAX_PREVIEW_CHARS = 20000;
 const APPLICATION_STATUSES = ['Applied', 'Under Review', 'Interview', 'Offered', 'Rejected'];
 
 const toApi = (j) => ({
@@ -15,6 +29,7 @@ const toApi = (j) => ({
   deadline: j.deadline,
   status: j.status,
   archivedAt: j.archived_at,
+  blindMode: blindModeOf(j),
   createdAt: j.created_at,
 });
 
@@ -35,6 +50,27 @@ function optionalDate(value, field) {
   const ok = parsed !== null && !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
   if (!ok) throw new HttpError(400, `${field} must be a date in YYYY-MM-DD format`);
   return value;
+}
+
+// Extracted resume text, tidied for display: Unix line breaks, no control characters or
+// trailing spaces, at most one blank line in a row.
+function tidyText(raw) {
+  return String(raw ?? '')
+    .replace(/\r\n?/g, '\n')
+    .replace(/\p{Cc}/gu, (c) => (c === '\n' ? c : c === '\t' ? ' ' : ''))
+    .split('\n')
+    .map((line) => line.trimEnd())
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
+// Cuts text to `max` characters, at the last line break if there is one near the end.
+function truncate(text, max) {
+  if (text.length <= max) return { text, truncated: false };
+  const cut = text.slice(0, max);
+  const lastBreak = cut.lastIndexOf('\n');
+  return { text: lastBreak > max * 0.8 ? cut.slice(0, lastBreak) : cut, truncated: true };
 }
 
 function validateJobBody(body) {
@@ -176,7 +212,8 @@ export default function jobRoutes(db) {
       .prepare(
         `SELECT a.id, a.status, a.applied_at, a.resume_id,
                 u.email AS applicant_email, p.full_name AS applicant_name, p.headline AS applicant_headline,
-                res.original_filename AS resume_filename
+                p.phone AS applicant_phone, res.original_filename AS resume_filename,
+                ${REVEALED_SQL} AS revealed
          FROM applications a
          JOIN users u ON u.id = a.user_id
          LEFT JOIN profiles p ON p.user_id = a.user_id
@@ -186,17 +223,25 @@ export default function jobRoutes(db) {
       )
       .all(params);
 
+    // US-23: masked applicants keep their resume id (so the UI knows there is one) but lose the
+    // filename, which often contains the candidate's name.
+    const mode = blindModeOf(job);
     res.json({
-      applications: rows.map((a) => ({
-        id: a.id,
-        applicantEmail: a.applicant_email,
-        applicantName: a.applicant_name,
-        applicantHeadline: a.applicant_headline,
-        resumeId: a.resume_id,
-        resumeFilename: a.resume_filename,
-        status: a.status,
-        appliedAt: a.applied_at,
-      })),
+      applications: rows.map((a) => {
+        const masked = isMasked(mode, a.revealed);
+        const identifiers = { fullName: a.applicant_name, email: a.applicant_email, phone: a.applicant_phone };
+        return {
+          id: a.id,
+          applicantEmail: masked ? null : a.applicant_email,
+          applicantName: masked ? candidateLabel(a.id) : a.applicant_name,
+          applicantHeadline: masked ? redactText(a.applicant_headline, { preset: mode, identifiers }) : a.applicant_headline,
+          resumeId: a.resume_id,
+          resumeFilename: masked ? null : a.resume_filename,
+          status: a.status,
+          appliedAt: a.applied_at,
+          masked,
+        };
+      }),
     });
   });
 
@@ -209,13 +254,15 @@ export default function jobRoutes(db) {
 
     const application = db
       .prepare(
-        `SELECT a.*, r.original_filename AS resume_filename
+        `SELECT a.*, r.original_filename AS resume_filename, ${REVEALED_SQL} AS revealed
          FROM applications a
          LEFT JOIN resumes r ON r.id = a.resume_id
          WHERE a.id = ? AND a.job_id = ?`
       )
       .get(req.params.applicationId, job.id);
     if (!application) throw new HttpError(404, 'Application not found');
+    const mode = blindModeOf(job);
+    const masked = isMasked(mode, application.revealed);
 
     const candidate = db
       .prepare(
@@ -235,6 +282,17 @@ export default function jobRoutes(db) {
       )
       .all(application.user_id, req.user.id, application.id);
 
+    const profile = {
+      email: candidate.email,
+      fullName: candidate.full_name ?? null,
+      headline: candidate.headline ?? null,
+      location: candidate.location ?? null,
+      phone: candidate.phone ?? null,
+      bio: candidate.bio ?? null,
+    };
+
+    // US-23: while masked, identifiers are hidden or redacted, and the candidate's other
+    // applications are left out, since they would link this candidate to their name elsewhere.
     res.json({
       application: {
         id: application.id,
@@ -243,17 +301,11 @@ export default function jobRoutes(db) {
         appliedAt: application.applied_at,
         updatedAt: application.updated_at,
         resumeId: application.resume_id,
-        resumeFilename: application.resume_filename ?? null,
+        resumeFilename: masked ? null : (application.resume_filename ?? null),
       },
-      candidate: {
-        email: candidate.email,
-        fullName: candidate.full_name ?? null,
-        headline: candidate.headline ?? null,
-        location: candidate.location ?? null,
-        phone: candidate.phone ?? null,
-        bio: candidate.bio ?? null,
-      },
-      otherApplications: others.map((o) => ({
+      candidate: masked ? maskCandidate(profile, { applicationId: application.id, preset: mode }) : profile,
+      blind: { mode, masked },
+      otherApplications: (masked ? [] : others).map((o) => ({
         id: o.id,
         jobId: o.job_id,
         jobTitle: o.job_title,
@@ -262,6 +314,59 @@ export default function jobRoutes(db) {
         appliedAt: o.applied_at,
       })),
     });
+  });
+
+  // US-23: the text of the resume an applicant submitted, for reading in the review panel. While
+  // the applicant is masked it is redacted (the file itself is blocked by GET /resumes/:id/file).
+  // hasText is false when the file has no extractable text, e.g. a scanned, image-only PDF.
+  r.get('/:id/applications/:applicationId/resume-preview', requireAuth, requireRole('recruiter'), async (req, res) => {
+    const job = db.prepare('SELECT * FROM jobs WHERE id = ? AND recruiter_id = ?').get(req.params.id, req.user.id);
+    if (!job) throw new HttpError(404, 'Job not found');
+
+    const application = db
+      .prepare(
+        `SELECT a.id, a.user_id, r.file_path, r.file_type, ${REVEALED_SQL} AS revealed
+         FROM applications a
+         LEFT JOIN resumes r ON r.id = a.resume_id
+         WHERE a.id = ? AND a.job_id = ?`
+      )
+      .get(req.params.applicationId, job.id);
+    if (!application) throw new HttpError(404, 'Application not found');
+    if (!application.file_path) throw new HttpError(404, 'No resume attached to this application');
+    if (!existsSync(application.file_path)) throw new HttpError(404, 'Resume file not found');
+
+    const mode = blindModeOf(job);
+    const masked = isMasked(mode, application.revealed);
+
+    // Cut well past the limit first, so an identifier straddling the final cut is still redacted.
+    let text = tidyText(await extractResumeText(application.file_path, application.file_type)).slice(0, MAX_PREVIEW_CHARS + 1000);
+    const hasText = (text.match(/\p{L}/gu) ?? []).length >= MIN_RESUME_LETTERS;
+    if (masked && hasText) {
+      const person = db
+        .prepare('SELECT u.email, p.full_name, p.phone FROM users u LEFT JOIN profiles p ON p.user_id = u.id WHERE u.id = ?')
+        .get(application.user_id);
+      text = redactText(text, {
+        preset: mode,
+        identifiers: { fullName: person.full_name, email: person.email, phone: person.phone },
+        firstLineIsName: true,
+      });
+    }
+    const preview = hasText ? truncate(text, MAX_PREVIEW_CHARS) : { text: '', truncated: false };
+
+    res.json({ preview: { text: preview.text, hasText, redacted: masked, truncated: preview.truncated } });
+  });
+
+  // US-23: owning recruiter only. Turns Blind Resume Mode on with a preset, switches preset, or
+  // turns it off. Takes effect on the next request; nothing is stored per applicant.
+  r.patch('/:id/blind-mode', requireAuth, requireRole('recruiter'), (req, res) => {
+    const { mode } = req.body ?? {};
+    if (!BLIND_MODES.includes(mode)) throw new HttpError(400, `mode must be one of: ${BLIND_MODES.join(', ')}`);
+
+    const job = db.prepare('SELECT * FROM jobs WHERE id = ? AND recruiter_id = ?').get(req.params.id, req.user.id);
+    if (!job) throw new HttpError(404, 'Job not found');
+
+    db.prepare("UPDATE jobs SET blind_mode = ?, updated_at = datetime('now') WHERE id = ?").run(mode === 'off' ? null : mode, job.id);
+    res.json({ job: toApi(db.prepare('SELECT * FROM jobs WHERE id = ?').get(job.id)) });
   });
 
   r.post('/', requireAuth, requireRole('recruiter'), (req, res) => {
