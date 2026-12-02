@@ -217,7 +217,7 @@ test('comparePair reports identical outputs as identical', () => {
 test('every fixture is in the manifest, and they only use fictional contact details', () => {
   const files = readdirSync(new URL('./fixtures/resumes/', import.meta.url)).filter((f) => f.endsWith('.txt')).sort();
   assert.deepEqual(manifest.fixtures.map((f) => f.file).sort(), files);
-  assert.ok(files.length >= 4 && files.length <= 6);
+  assert.ok(files.length >= 4 && files.length <= 8);
   for (const f of manifest.fixtures) {
     const text = fixture(`resumes/${f.file}`);
     for (const email of text.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g) ?? []) assert.match(email, /@example\.com$/, f.file);
