@@ -62,13 +62,26 @@ We use a feature-branch workflow with `main` as the single integration branch.
 ## Code review process
 
 - Review within ~24h of being requested so work doesn't stall near sprint end.
-- Reviewers check: does it meet the issue's acceptance criteria and the Definition of
-  Done; is it readable and consistent with the codebase; are there tests for new
-  behaviour; any security concerns (auth, input validation, secrets); does CI pass.
-- Leave specific, actionable comments. Use "Request changes" for blockers and
-  "Approve" (optionally with nits) otherwise.
-- Authors respond to every comment — fix it or explain why not. Don't merge over an
-  unresolved "Request changes".
+- Every PR is reviewed by at least one member who isn't its author, through GitHub's review
+  feature (#211). Default reviewers by area:
+
+  | Area | Reviewer |
+  | --- | --- |
+  | Backend (`backend/`) | Mahmoud or Bryce |
+  | Frontend (`frontend/`) | Gabriel or Gene |
+  | AI feature (`backend/src/ai/`, `docs/ai/`) | Bryce |
+  | CI, tests, tooling (`.github/`, acceptance tests) | Luca |
+  | Docs and process (`docs/`) | Gene or Bryce |
+
+  If the default reviewer is the author, pick the other one or anyone outside the area. A PR
+  that touches two areas gets a reviewer from each.
+- The reviewer works through the **Reviewer checklist** in the PR template, which covers six
+  areas: correctness, maintainability, security, performance, testing and documentation.
+- Leave written comments on the diff, not only an approval: specific, actionable, and tied to a
+  line where possible. Use "Request changes" for blockers and "Approve" (optionally with nits)
+  otherwise. Mark nits as `nit:` so the author knows they're optional.
+- Authors respond to every comment — fix it or explain why not — and resolve the conversation.
+  Don't merge over an unresolved "Request changes" or an open conversation.
 - Be kind and direct; review the code, not the person.
 
 ## Definition of Ready (DoR)
