@@ -18,6 +18,7 @@
 6. (2026-12-02) "you can rebuild the AI log pdfs now"
 7. (2026-12-02) "1." — keep the drafts as written: remove the markers, rebuild the PDFs, and merge #247.
 8. (2026-12-02) "you can do the save" (the Timeline view's Sprint 4 filter).
+9. (2026-12-02) "what more is left for me to do?"
 
 ## Context / Findings
 **Prompt 1**
@@ -167,6 +168,11 @@ draft in the GitHub UI. Ticked Bryce's PDFs in #149 and #217.
 
 **Prompt 8**: in the GitHub UI, saved `sprint:"Sprint 4"` as the Sprint 4 board's Timeline filter (it
 was still `sprint:"Sprint 3"` from the copied board). The view now shows the 28 Sprint 4 items.
+
+**Prompt 9**: checked the state again. CI runs again since about 19:38 UTC; #245 has green `backend`
+and `frontend` checks but no review. Ticked "Close out the Sprint 3 leftovers" in #216 and listed the
+remaining work in chat: the #245 review and US-11 scope call, the final Groq run (#205), the team's
+logs and PDFs, the US-23 acceptance tests (#213), and the board on presentation day.
 
 ## Decision
 **Bryce:** Kept the five PRs (#238–#242) and merged them with the other open PRs on 2026-12-01 using an admin override instead of waiting for reviews, because of the presentation deadline. On 2026-12-02 I asked for drafts of my Decision and Reflection sections, and chose to send the team reminder myself. I kept Claude's drafts of those sections as written.
