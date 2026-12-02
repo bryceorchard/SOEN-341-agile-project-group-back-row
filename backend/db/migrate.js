@@ -25,6 +25,9 @@ export function migrate(db) {
   if (!jobColumns.includes('archived_at')) {
     db.exec('ALTER TABLE jobs ADD COLUMN archived_at TEXT');
   }
+  if (!jobColumns.includes('blind_mode')) {
+    db.exec("ALTER TABLE jobs ADD COLUMN blind_mode TEXT CHECK (blind_mode IN ('standard', 'strict'))");
+  }
 
   backfillStatusHistory(db);
 }

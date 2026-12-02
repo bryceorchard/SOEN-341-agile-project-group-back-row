@@ -73,6 +73,9 @@ CREATE TABLE IF NOT EXISTS jobs (
   -- Archiving is independent of open/closed: an archived posting is retired from the
   -- recruiter's active list regardless of status, and is hidden from search like a closed one.
   archived_at   TEXT,
+  -- US-23 Blind Resume Mode (#202): NULL when off, otherwise the preset. Applies to every
+  -- applicant of the posting who hasn't reached Interview (see src/blind-mode.js).
+  blind_mode    TEXT    CHECK (blind_mode IN ('standard', 'strict')),
   created_at    TEXT    NOT NULL DEFAULT (datetime('now')),
   updated_at    TEXT    NOT NULL DEFAULT (datetime('now'))
 );

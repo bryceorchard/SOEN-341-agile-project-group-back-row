@@ -26,7 +26,7 @@ export function notFound(_req, _res, next) {
   next(new HttpError(404, 'Route not found'));
 }
 
-// eslint-disable-next-line no-unused-vars
+// Express only treats a middleware as an error handler if it takes four parameters, so _next stays.
 export function errorHandler(err, _req, res, _next) {
   if (err.code === 'LIMIT_FILE_SIZE') err = new HttpError(400, 'File too large (max 5 MB)');
   const status = err.status ?? 500;

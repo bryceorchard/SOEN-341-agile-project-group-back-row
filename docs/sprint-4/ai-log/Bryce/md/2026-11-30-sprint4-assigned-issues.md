@@ -1,0 +1,108 @@
+# AI Interaction Log
+
+**Author:** Bryce
+**Date:** 2026-11-30 (continued 2026-12-01)
+**AI Tool:** Claude (Cowork)
+**chat url:** <https://claude.ai/code/session_01FY2WCThSM6NJ6jCPAwNvQ2>
+
+## Task / Prompt
+1. "can you look the repo and start implementing the issues assigned to me please?"
+2. (2026-12-01) "okay, I don't have time to wait for reviews on my PRs. I think I'll just have to
+   override the review step. Given that, could you merge all the open PRs (so long as they should
+   be merged)"
+
+## Context / Findings
+**Prompt 1**
+- Open issues assigned to `bryceorchard`: #217 (AI logs + Sprint 4 PDFs), #216 (Sprint 4 plan and
+  board), #211 (code review), #207 (coding standards + ESLint), #205 (US-10 final validation),
+  #200 and #199 (US-23), #149 (Sprint 3 AI log), #47 (US-10). The rest are process work, so the
+  code work was #207, #211, US-23 (#199) and #205.
+- #202 (backend) and #203 (frontend) still described Application Version Snapshots. The TA
+  rejected that feature on 2026-11-26 and approved Blind Resume Mode instead (#199, minutes of
+  2026-11-26). Neither issue had an owner. #213 already had Blind Resume Mode ATs.
+- `main` had no linter. Running the generated configs found 3 backend and 176 frontend problems.
+  122 of the frontend ones were `prefer-control-flow`, because every template uses `*ngIf`/`*ngFor`.
+- Seven of Bryce's static-analysis PRs (#229–#235) were open and touch `prompt.js`, `ci.yml` and
+  several templates, so the new changes were kept away from those lines where possible.
+- Branch protection on `main`: 1 approval and the `backend` and `frontend` checks, up to date.
+  Conversation resolution isn't required.
+- Baseline on `main` (`832f93d`): 162 backend tests and 165 frontend tests (33 files), all passing.
+- Limits of the AI's sandbox: no Groq key and no network access to Groq, so no real US-10
+  evaluation run. Google Fonts is blocked, so the production build was checked with font
+  inlining turned off. No browser to click through the UI.
+
+**Prompt 2**
+- 19 open PRs: 16 by Bryce (#222, #227–#235, #238–#243) and 3 by teammates: #236 (Gene,
+  minutes), #237 and #244 (Luca, US-21 and US-10 acceptance tests).
+- None had a review. All had green `backend` and `frontend` checks. `main` was still at `832f93d`;
+  #222 was behind it.
+- Branch protection: 1 approval and both checks, up to date, but `enforce_admins` is off and
+  Bryce's token is admin, so an admin merge bypasses the review requirement.
+- All 19 merged together locally in one order, with no conflicts:
+  - Backend: 197/197 tests.
+  - Frontend: 197/197 tests (36 files), production build OK, lint clean (the label warnings were
+    gone with #233).
+  - One problem: backend lint failed on `forLog` in `resume-feedback.js`, a control-character
+    regex added by #230, under the new ESLint config.
+
+## AI Output / Actions
+**Prompt 1**
+1. **#207, PR #238** (`chore/207-eslint-coding-standards`, `c61c420`)
+   - ESLint flat config for the backend; `angular-eslint` 22.8 for the frontend.
+   - `npm run lint` in both projects and a Lint step in both CI jobs.
+   - Coding standards section in `docs/CONTRIBUTING.md`; lint added to the DoD and the PR template.
+   - Existing problems fixed, or disabled with the reason in the config. Result: backend clean;
+     frontend 0 errors and 22 label warnings, which are left until #233 merges.
+2. **#211, PR #239** (`docs/211-review-checklist`, `ff2d910`)
+   - Six-area reviewer checklist in the PR template.
+   - Default reviewers by area in CONTRIBUTING. A test merge with #238 was clean.
+3. **US-23**
+   - Rewrote #202 and #203 for Blind Resume Mode and assigned both to Bryce.
+   - **Backend, PR #240** (`feature/202-blind-resume-mode-backend`, `0b694c3`, `76db857`):
+     - `jobs.blind_mode` column and migration, `PATCH /jobs/:id/blind-mode`.
+     - `src/blind-mode.js`, which decides who is masked and does the redaction.
+     - Masked list and review, new `resume-preview` endpoint, 403 on the resume file, masked
+       notification and status response.
+     - Seed data for the demo.
+     - 183/183 backend tests at `0b694c3` (11 acceptance and 10 unit tests added). The seed test
+       added in `76db857` brings the total to 185.
+   - **Frontend, PR #241** (`feature/203-blind-resume-mode-frontend`, `2cbe5ad`, stacked on #240):
+     - Off / Standard / Strict buttons, masked rows and review panel, redacted resume preview,
+       "No extractable text available" notice, and the review reloads after a status change.
+     - 177/177 frontend tests (34 files; 9 acceptance and 3 component tests added).
+   - Checked the backend end to end against the seed data.
+   - Checked that the acceptance tests fail when the masking is broken.
+4. **#205, PR #242** (`feature/205-us10-final-validation`, `cbe41a5`)
+   - Fixtures 07 (French resume) and 08 (lab report, not a resume), with manifest expectations.
+   - Mock run: 8/8 schema-valid, and the new checks fire as expected.
+   - `docs/ai/us10-resume-feedback.md` gained Purpose, Failure handling, Demo plan,
+     Final evaluation and a guidelines 5.4 checklist.
+   - The real Groq run is left for Bryce.
+5. CI: `backend` and `frontend` pass on #238–#242. The SonarCloud quality gate fails on #238,
+   #240 and #241 on "coverage on new code" (37.5%, 64.2%, 66.6%), although the CI coverage table
+   shows 100% for `blind-mode.js` and 99.5–100% for the changed routes. Not investigated further:
+   the per-file SonarCloud view needs a login.
+
+**Prompt 2**: all 19 PRs squash-merged with an admin override of the review rule, in this order.
+`main` stayed green after each step.
+1. PRs that don't depend on ESLint:
+   - Static analysis fixes: #229 `1d40fcc`, #230 `03923e1`, #231 `f21ec8b`, #232 `de93579`,
+     #233 `fb5c43a`, #234 `422ad10`, #235 `9df1d0a`.
+   - Docs: #228 `6d8b835`, #227 `f83bb0b`, #222 `1fd5b4f`, #236 `2395a2c`.
+   - Acceptance tests: #237 `6ee455d`, #244 `4c4379f`.
+2. Merged `main` into #238 and added `a860049`. It disables `no-control-regex` on `forLog` with a
+   reason and sets `label-has-associated-control` back to error. CI passed on `a860049`, then
+   #238 `49a2a5a` and #239 `f6a63de` were merged.
+3. #240 `bda4778`. Then `main` was merged into #241, so its diff was frontend-only, and #241
+   `17de381` was merged (local: backend 197/197, frontend 197/197, lint clean in both).
+4. #242 `25d1c71`, then this log as #243.
+5. Issues auto-closed by `Closes #NN`: #202, #203, #207, #218. #208 also closed, because #227's
+   description quotes `Closes #208` while explaining the first accident. #208 was reopened: its
+   final report and DoD items are still open.
+6. None of these 19 PRs has a review, so they don't count toward the Sprint 4 code review
+   criterion (#211) unless teammates review after the merge.
+
+## Decision
+
+
+## Reflection

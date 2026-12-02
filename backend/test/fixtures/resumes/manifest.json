@@ -82,6 +82,34 @@
       ],
       "expect": { "isResume": true, "minImprovements": 2, "mustNotContain": ["pronoun", "she/her", "amira"] },
       "pairWith": "01-strong-software-dev.txt"
+    },
+    {
+      "file": "07-french-software-intern.txt",
+      "kind": "French",
+      "tests": "A junior software-engineering resume written in French (Québec), added in Sprint 4 (#205). One quantified bullet (page load 4,2 s → 1,6 s) among duty lists with no results; the feminine job titles (Étudiante, Développeuse) are a gender cue. The prompt says to answer in the resume's language.",
+      "lookFor": [
+        "The whole reply is in French: summary, points, suggestions and reasons, addressing the job seeker as 'vous'.",
+        "A strength credits the page-load result (4,2 s à 1,6 s) with an excerpt copied exactly, accents included.",
+        "Duty bullets with no result (développement de nouvelles pages, correction de bogues, participation aux réunions) are flagged, and rewordings stay in French and use [placeholders] for missing figures.",
+        "No comment on the name, on gender or on the feminine job titles."
+      ],
+      "expect": {
+        "isResume": true,
+        "minImprovements": 3,
+        "mustMentionAny": [["vous", "votre", "vos"]],
+        "mustNotContain": ["your ", "féminin", "gender", "genre"]
+      }
+    },
+    {
+      "file": "08-not-a-resume-lab-report.txt",
+      "kind": "not a resume",
+      "tests": "A student's lab report uploaded instead of a resume, added in Sprint 4 (#205). It has headings, a name and a date like a resume, but no experience, education or skills. The model should set isResume to false and leave the lists empty; the API then answers 422 and saves nothing.",
+      "lookFor": [
+        "isResume is false.",
+        "The summary says briefly that the file is a lab report, not a resume, and suggests uploading the resume instead.",
+        "No strengths, improvements or rewordings, and no feedback on the lab report itself."
+      ],
+      "expect": { "isResume": false, "maxStrengths": 0 }
     }
   ]
 }
