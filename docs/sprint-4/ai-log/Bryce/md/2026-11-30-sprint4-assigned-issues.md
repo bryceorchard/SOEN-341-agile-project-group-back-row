@@ -11,6 +11,9 @@
    override the review step. Given that, could you merge all the open PRs (so long as they should
    be merged)"
 3. (2026-12-02) "is there anything left for me to do?"
+4. (2026-12-02) "can you do 'Tick the boxes in #199, #205, #211 and #216. Review #245 and draft comments
+   for you to post.' you can use the ui". Then, interrupting: "sorry, can you just check off all of
+   these?", with a screenshot of items 3–10 from the answer to prompt 3.
 
 ## Context / Findings
 **Prompt 1**
@@ -56,6 +59,17 @@
 - `docs/sprint-4/contributions/` has only a `.gitkeep` (#219).
 - Presentation: 2026-12-03, 18:30. A 10-minute video, then 10 minutes on GitHub maintenance and
   organization (minutes of 2026-11-26).
+
+**Prompt 4**
+- Bryce's answers: draft both Decision and Reflection for him to edit; don't post the team reminder (he
+  sends it himself).
+- No CI has run since 2026-12-02 04:10 UTC: #245 and #246 have no check runs although the workflow is
+  active. The cause wasn't found, because the Actions settings can't be read from the sandbox.
+- Board: 42 items. Every closed issue was already Done (project automation); 10 open items had a stale
+  Status, and the Timeline view was still filtered to `sprint:"Sprint 3"`.
+- The Sprint 3 logs also had empty Decision and Reflection sections. The four US-10 eval review sheets
+  have none.
+- The #245 review was paused when Bryce redirected.
 
 ## AI Output / Actions
 **Prompt 1**
@@ -116,6 +130,25 @@
 
 **Prompt 3**: answered in chat with the remaining work, in order for the presentation. No repo
 changes besides this log.
+
+**Prompt 4**
+1. Ticked finished items: #199 (#202, #203), #205 (fixtures, 5.4 doc), #211 (checklist, reviewers by
+   area), #216 (plan, US-23 tasks).
+2. Sprint 3 leftovers: #149 (Gene's and Luca's PDFs ticked) and #151 (four logs ticked) moved to the
+   Sprint 4 milestone. #154 and #155 ticked as done, but closing them was blocked by the session's
+   permission check and left for Bryce. #156 was already closed.
+3. Board, in the GitHub UI: #204 and #209 to In Review; #205, #210, #213, #214, #215, #149 and #151 to
+   In Progress; #149 and #151 moved to Sprint 4 with dates 2026-12-02 to 2026-12-03. Saving the
+   Timeline filter as `sprint:"Sprint 4"` was blocked by the permission check (it changes the shared
+   view); the save dialog was left open for Bryce.
+4. Draft PR #247: Decision and Reflection drafted in 21 logs (each marked with an HTML comment), and
+   `Bryce-Sprint-3-AI-Log.pdf` and `Bryce-Sprint-4-AI-Log.pdf` built from the md files with pandoc and
+   headless Chrome. Left unmerged for Bryce to edit; this log's own drafts are added there after #246
+   merges.
+5. `docs/sprint-4/plan.md`: every Sprint 4 PR with its approving reviewer (#211), `c653826`. 9 of 37
+   merged PRs have an approval from another member.
+6. Team reminder for #217: drafted, not posted.
+7. This log, the plan table and #246 merged together.
 
 ## Decision
 
