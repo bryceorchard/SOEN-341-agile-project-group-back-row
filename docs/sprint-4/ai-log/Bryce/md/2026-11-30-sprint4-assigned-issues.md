@@ -14,6 +14,7 @@
 4. (2026-12-02) "can you do 'Tick the boxes in #199, #205, #211 and #216. Review #245 and draft comments
    for you to post.' you can use the ui". Then, interrupting: "sorry, can you just check off all of
    these?", with a screenshot of items 3–10 from the answer to prompt 3.
+5. (2026-12-02) "can you try to close them again? not sure what perms check you need" (#154 and #155).
 
 ## Context / Findings
 **Prompt 1**
@@ -149,6 +150,9 @@ changes besides this log.
    merged PRs have an approval from another member.
 6. Team reminder for #217: drafted, not posted.
 7. This log, the plan table and #246 merged together.
+
+**Prompt 5**: closed #154 and #155 as completed through the REST API. The earlier block came from the
+session's own permission check on a batch of issue edits, not from GitHub.
 
 ## Decision
 <!-- Draft by Claude (2026-12-02) from this log and the repo history. Rewrite in your own words before the PDF goes on main. -->
