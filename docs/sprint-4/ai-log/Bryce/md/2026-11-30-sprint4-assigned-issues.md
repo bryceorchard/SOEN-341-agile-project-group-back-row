@@ -15,6 +15,7 @@
    for you to post.' you can use the ui". Then, interrupting: "sorry, can you just check off all of
    these?", with a screenshot of items 3–10 from the answer to prompt 3.
 5. (2026-12-02) "can you try to close them again? not sure what perms check you need" (#154 and #155).
+6. (2026-12-02) "you can rebuild the AI log pdfs now"
 
 ## Context / Findings
 **Prompt 1**
@@ -153,6 +154,10 @@ changes besides this log.
 
 **Prompt 5**: closed #154 and #155 as completed through the REST API. The earlier block came from the
 session's own permission check on a batch of issue edits, not from GitHub.
+
+**Prompt 6**: rebuilt both PDFs from #247. Their text was identical to the committed copies: the branch
+had no new commits and all 22 drafts were unchanged, and the local clone in iCloud still has the old
+folder layout. Asked Bryce where his edits are, or whether to keep the drafts as written.
 
 ## Decision
 <!-- Draft by Claude (2026-12-02) from this log and the repo history. Rewrite in your own words before the PDF goes on main. -->
