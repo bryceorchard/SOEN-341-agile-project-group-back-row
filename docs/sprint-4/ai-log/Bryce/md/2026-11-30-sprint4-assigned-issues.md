@@ -17,6 +17,7 @@
 5. (2026-12-02) "can you try to close them again? not sure what perms check you need" (#154 and #155).
 6. (2026-12-02) "you can rebuild the AI log pdfs now"
 7. (2026-12-02) "1." — keep the drafts as written: remove the markers, rebuild the PDFs, and merge #247.
+8. (2026-12-02) "you can do the save" (the Timeline view's Sprint 4 filter).
 
 ## Context / Findings
 **Prompt 1**
@@ -161,7 +162,11 @@ had no new commits and all 22 drafts were unchanged, and the local clone in iClo
 folder layout. Asked Bryce where his edits are, or whether to keep the drafts as written.
 
 **Prompt 7**: Bryce kept Claude's drafts of the Decision and Reflection sections as written. Removed the
-draft markers from the 22 logs, rebuilt both PDFs, and merged #247.
+draft markers from the 22 logs, rebuilt both PDFs, and merged #247 (`1a866c2`) after taking it out of
+draft in the GitHub UI. Ticked Bryce's PDFs in #149 and #217.
+
+**Prompt 8**: in the GitHub UI, saved `sprint:"Sprint 4"` as the Sprint 4 board's Timeline filter (it
+was still `sprint:"Sprint 3"` from the copied board). The view now shows the 28 Sprint 4 items.
 
 ## Decision
 **Bryce:** Kept the five PRs (#238–#242) and merged them with the other open PRs on 2026-12-01 using an admin override instead of waiting for reviews, because of the presentation deadline. On 2026-12-02 I asked for drafts of my Decision and Reflection sections, and chose to send the team reminder myself. I kept Claude's drafts of those sections as written.
