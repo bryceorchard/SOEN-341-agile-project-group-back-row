@@ -15,6 +15,27 @@
     </div>
   </div>
 
+  <div class="card blind-mode" *ngIf="job()">
+    <div>
+      <h2 class="blind-title">Blind Resume Mode</h2>
+      <p class="applicant-meta blind-help">{{ blindHelp() }}</p>
+    </div>
+    <div class="blind-options" role="group" aria-label="Blind Resume Mode">
+      <button
+        type="button"
+        class="btn btn-sm"
+        *ngFor="let m of blindModes"
+        [class.btn-primary]="blindMode() === m.value"
+        [class.btn-secondary]="blindMode() !== m.value"
+        [attr.aria-pressed]="blindMode() === m.value"
+        [disabled]="blindSaving()"
+        (click)="setBlindMode(m.value)"
+      >
+        {{ m.label }}
+      </button>
+    </div>
+  </div>
+
   <div class="page-header">
     <h2 class="applicants-heading">Applicants</h2>
   </div>
@@ -59,23 +80,25 @@
     <div class="review-header">
       <div>
         <h2>{{ r.candidate.fullName || r.candidate.email }}</h2>
-        <p class="applicant-meta">{{ r.candidate.email }}<span *ngIf="r.candidate.headline"> · {{ r.candidate.headline }}</span></p>
+        <span class="badge badge-neutral blind-badge" *ngIf="r.blind?.masked">Blind Resume Mode ({{ r.blind?.mode | titlecase }})</span>
+        <p class="applicant-meta">{{ r.candidate.email }}<span *ngIf="r.candidate.email && r.candidate.headline"> · </span>{{ r.candidate.headline }}</p>
       </div>
       <button class="btn btn-secondary btn-sm" type="button" (click)="closeReview()">Close</button>
     </div>
 
     <dl class="review-profile">
-      <dt>Location</dt><dd>{{ r.candidate.location || '—' }}</dd>
-      <dt>Phone</dt><dd>{{ r.candidate.phone || '—' }}</dd>
+      <ng-container *ngIf="r.blind?.masked"><dt>Email</dt><dd>Hidden</dd></ng-container>
+      <dt>Location</dt><dd>{{ shown(r.candidate.location, !!r.blind?.masked && r.blind?.mode === 'strict') }}</dd>
+      <dt>Phone</dt><dd>{{ shown(r.candidate.phone, !!r.blind?.masked) }}</dd>
       <dt>Bio</dt><dd class="review-bio">{{ r.candidate.bio || '—' }}</dd>
       <dt>Applied</dt><dd>{{ r.application.appliedAt | slice: 0:10 }}</dd>
       <dt>Resume</dt>
       <dd>
-        <ng-container *ngIf="r.application.resumeId; else noReviewResume">
+        <ng-container *ngIf="r.application.resumeId && !r.blind?.masked; else noReviewResume">
           {{ r.application.resumeFilename || 'attached' }}
           <button class="btn btn-secondary btn-sm" type="button" (click)="viewResume(r.application.resumeId, r.application.resumeFilename || 'resume')">View resume</button>
         </ng-container>
-        <ng-template #noReviewResume>No resume attached</ng-template>
+        <ng-template #noReviewResume>{{ r.application.resumeId ? 'Hidden until Interview. Redacted text below.' : 'No resume attached' }}</ng-template>
       </dd>
       <dt><label for="review-status">Status</label></dt>
       <dd>
@@ -85,7 +108,20 @@
       </dd>
     </dl>
 
+    <section class="resume-preview" *ngIf="r.blind?.masked && r.application.resumeId">
+      <h3>Resume (redacted)</h3>
+      <p class="applicant-meta" *ngIf="previewLoading()">Loading the redacted resume…</p>
+      <div class="alert alert-error" *ngIf="previewError()">{{ previewError() }}</div>
+      <ng-container *ngIf="preview() as p">
+        <pre class="preview-text" *ngIf="p.hasText; else noText">{{ p.text }}</pre>
+        <ng-template #noText><p class="preview-empty">No extractable text available</p></ng-template>
+        <p class="applicant-meta" *ngIf="p.truncated">Preview shortened. The full resume unlocks at Interview.</p>
+      </ng-container>
+    </section>
+
     <h3>Other applications to your postings</h3>
+    <p class="applicant-meta" *ngIf="r.blind?.masked; else others">Hidden while Blind Resume Mode is on.</p>
+    <ng-template #others>
     <ul class="review-others" *ngIf="r.otherApplications.length; else noOthers">
       <li *ngFor="let o of r.otherApplications">
         <a [routerLink]="['/recruiter/postings', o.jobId, 'applicants']">{{ o.jobTitle }}</a>
@@ -93,6 +129,7 @@
       </li>
     </ul>
     <ng-template #noOthers><p class="applicant-meta">No other applications to your postings.</p></ng-template>
+    </ng-template>
   </div>
   <div class="alert alert-error" *ngIf="review_error()">{{ review_error() }}</div>
 
@@ -100,10 +137,11 @@
     <div class="card applicant-row" *ngFor="let a of applicants()">
       <div class="applicant-info">
         <h2>{{ a.applicantName || a.applicantEmail }}</h2>
-        <p class="applicant-meta">{{ a.applicantEmail }}<span *ngIf="a.applicantHeadline"> · {{ a.applicantHeadline }}</span></p>
+        <p class="applicant-meta">{{ a.applicantEmail }}<span *ngIf="a.applicantEmail && a.applicantHeadline"> · </span>{{ a.applicantHeadline }}</p>
         <p class="applicant-meta">Applied {{ a.appliedAt | slice: 0:10 }}</p>
-        <p class="applicant-meta" *ngIf="a.resumeId">Resume: {{ a.resumeFilename || 'attached' }}</p>
-        <button class="btn btn-secondary btn-sm" *ngIf="a.resumeId" (click)="viewResume(a.resumeId, a.resumeFilename || 'resume')">View resume</button>
+        <p class="applicant-meta" *ngIf="a.resumeId && a.masked">Resume hidden until Interview</p>
+        <p class="applicant-meta" *ngIf="a.resumeId && !a.masked">Resume: {{ a.resumeFilename || 'attached' }}</p>
+        <button class="btn btn-secondary btn-sm" *ngIf="a.resumeId && !a.masked" (click)="viewResume(a.resumeId, a.resumeFilename || 'resume')">View resume</button>
         <span class="no-resume" *ngIf="!a.resumeId">No resume attached</span>
         <button class="btn btn-primary btn-sm review-button" type="button" (click)="openReview(a)">Review</button>
       </div>
