@@ -235,3 +235,59 @@ T-shirt sizing (S ≈ ≤ 2 h, M ≈ half a day, L ≈ a full day or more):
 See [CONTRIBUTING.md](../CONTRIBUTING.md) for the DoR and DoD the team works to. #207 adds "lint passes" and #211
 adds the reviewer checklist. Each Sprint 4 task issue lists its own Definition of Done (unit tests, CI green,
 reviewed PR).
+
+## Sprint 4 pull requests and reviews (#211)
+
+Every PR opened since the Sprint 3 evaluation (2026-11-17 onward), with the member who approved it. Closed
+without merging: #189, #195. Taken from the GitHub API on 2026-12-02.
+
+**9 of 37 merged PRs have an approving review from another member.** The other
+28 were merged by the repository owner without an approval: the Sprint 3 wrap-up
+on 2026-11-17, Bryce's own PRs during the sprint, and on 2026-12-01 (Toronto time; 2026-12-02 UTC) the 19 PRs that were still open
+(#222, #227–#244, including teammates' #236, #237 and #244), squash-merged with an admin override because
+of the presentation deadline. Before any of those 19 was merged, all of them were merged together locally
+and the full test suites, lint and build passed (see
+`docs/sprint-4/ai-log/Bryce/md/2026-11-30-sprint4-assigned-issues.md`). Teammates can still review them
+after the merge.
+
+| PR | Title | Author | Merged (UTC) | Approved by |
+| --- | --- | --- | --- | --- |
+| #183 | AI log: review of remaining Sprint 3 work | Bryce | 2026-11-17 | — |
+| #184 | Docs: README features for Sprint 3, fix minutes file name | Bryce | 2026-11-17 | — |
+| #185 | Docs: Sprint 3 plan | Bryce | 2026-11-17 | — |
+| #186 | AI log: Gene's Sprint 2 and Sprint 3 PDFs | Bryce | 2026-11-17 | — |
+| #187 | CI: show test coverage in the backend and frontend jobs (#154) | Bryce | 2026-11-17 | — |
+| #188 | 12-11-2026 Minutes | Gene | 2026-11-17 | Bryce |
+| #190 | Add Luca's contribution logs (Sprints 1–3) and AI logs | Luca | 2026-11-17 | Bryce |
+| #191 | Gene ai logs | Gene | 2026-11-17 | Bryce |
+| #192 | 12-11-2026 Minutes | Gene | 2026-11-17 | Bryce |
+| #193 | us-10 \| issue #140: ai resume feedback working end to end with the mo… | Gabriel | 2026-11-19 | Mahmoud |
+| #194 | Backend acceptance tests: US-10 AT-3 and AT-4 (#147) | Mahmoud | 2026-11-19 | Bryce |
+| #196 | AI log: entries for the #193 pairing fix and #194 acceptance tests | Mahmoud | 2026-11-20 | Zohair |
+| #197 | Frontend: finish AI resume feedback UI (#140) | Bryce | 2026-11-20 | — |
+| #198 | AI log: backend setup failing on Node 26 | Bryce | 2026-11-20 | — |
+| #222 | Docs: Sprint 4 plan and AI log (#216) | Bryce | 2026-12-02 | — |
+| #223 | Chore: flatten frontend/ and use one Node version (#206) | Bryce | 2026-11-26 | — |
+| #224 | Add SonarQube Cloud static analysis to CI and report template | Luca | 2026-11-27 | Bryce |
+| #225 | AI log: US-23 sub-issue rewrites (#199) | Bryce | 2026-11-27 | — |
+| #226 | Feature application analytics and history | Gene | 2026-11-27 | Bryce |
+| #227 | AI log: #208 reopened after #224 closed it | Bryce | 2026-12-02 | — |
+| #228 | Docs: first static analysis report (#208) | Bryce | 2026-12-02 | — |
+| #229 | Fix: explicit sort compare functions (S2871, static analysis D4) | Bryce | 2026-12-02 | — |
+| #230 | Fix: one-line logging of AI errors (S5145, static analysis D3) | Bryce | 2026-12-02 | — |
+| #231 | Fix: linear-time email regex (S8786, static analysis D6) | Bryce | 2026-12-02 | — |
+| #232 | Fix: linear-time regexes in the AI module (S8786, static analysis D7) | Bryce | 2026-12-02 | — |
+| #233 | Fix: label every form control (InputWithoutLabelCheck, S6853, static analysis D8) | Bryce | 2026-12-02 | — |
+| #234 | Fix: image role on the chart wrapper, not the canvas (S6843, static analysis D10) | Bryce | 2026-12-02 | — |
+| #235 | CI: npm ci --ignore-scripts (S6505, static analysis D1/D2) | Bryce | 2026-12-02 | — |
+| #236 | Docs minutes updates | Gene | 2026-12-02 | — |
+| #237 | US-21 acceptance tests (#144) | Luca | 2026-12-02 | — |
+| #238 | Chore: ESLint in backend and frontend, coding standards, lint in CI (#207) | Bryce | 2026-12-02 | — |
+| #239 | Docs: reviewer checklist and reviewers by area (#211) | Bryce | 2026-12-02 | — |
+| #240 | US-23 Blind Resume Mode: backend (#202) | Bryce | 2026-12-02 | — |
+| #241 | US-23 Blind Resume Mode: frontend (#203) | Bryce | 2026-12-02 | — |
+| #242 | US-10 final validation: French and not-a-resume fixtures, 5.4 docs (#205) | Bryce | 2026-12-02 | — |
+| #243 | AI log: Sprint 4 assigned issues and the 2026-12-01 merge | Bryce | 2026-12-02 | — |
+| #244 | US-10 acceptance tests (#147) | Luca | 2026-12-02 | — |
+| #245 | Backend: harden AI resume feedback, AI job-matching, link #209's fixes | Mahmoud | open | — |
+| #246 | AI log: 2026-12-02 remaining-work check | Bryce | open | — |
