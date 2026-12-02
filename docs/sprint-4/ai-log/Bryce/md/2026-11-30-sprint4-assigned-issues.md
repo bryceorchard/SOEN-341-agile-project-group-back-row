@@ -151,6 +151,9 @@ changes besides this log.
 7. This log, the plan table and #246 merged together.
 
 ## Decision
-
+<!-- Draft by Claude (2026-12-02) from this log and the repo history. Rewrite in your own words before the PDF goes on main. -->
+**Bryce:** Kept the five PRs (#238–#242) and merged them with the other open PRs on 2026-12-01 using an admin override instead of waiting for reviews, because of the presentation deadline. On 2026-12-02 I asked for drafts of my Decision and Reflection sections, and chose to send the team reminder myself.
 
 ## Reflection
+<!-- Draft by Claude (2026-12-02) from this log and the repo history. Rewrite in your own words before the PDF goes on main. -->
+**Bryce:** Overriding reviews got everything onto `main` in time, but it costs us the code review criterion (#211), so reviews have to start earlier in the sprint, not on the last day. Testing all the PRs merged together locally first made the override much less risky.
