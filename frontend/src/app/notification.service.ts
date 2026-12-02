@@ -33,7 +33,9 @@ export function parseServerTime(timestamp: string): Date {
 
 // A failed request (backend down, expired session) shouldn't throw an unhandled error every
 // time the bell polls; the current values simply stay until the next successful refresh.
-const ignoreError = () => {};
+const ignoreError = () => {
+  // Nothing to do: the next poll retries.
+};
 
 @Injectable({
   providedIn: 'root',

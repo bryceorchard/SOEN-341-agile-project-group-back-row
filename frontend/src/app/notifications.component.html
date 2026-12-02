@@ -20,7 +20,11 @@
     class="notification"
     [class.unread]="!notification.read"
     [class.interview]="notification.type === 'interview_invite'"
+    role="button"
+    tabindex="0"
     (click)="openNotification(notification.id, notification.link)"
+    (keydown.enter)="openNotification(notification.id, notification.link)"
+    (keydown.space)="$event.preventDefault(); openNotification(notification.id, notification.link)"
   >
     <strong>{{ notification.title }}</strong>
     <span>{{ notification.message }}</span>

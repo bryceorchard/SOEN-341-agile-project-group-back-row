@@ -25,6 +25,7 @@ const toApi = (row) => {
 
 // Provider errors and validation errors can carry text from the AI reply. Strip line
 // breaks and other control characters so one log call is always one log line (log injection).
+// eslint-disable-next-line no-control-regex -- matching control characters is the point
 const forLog = (s) => String(s).replace(/[\u0000-\u001f\u007f]+/g, ' ');
 
 // `extractText`/`getFeedbackReply` are injectable so tests can exercise every error path

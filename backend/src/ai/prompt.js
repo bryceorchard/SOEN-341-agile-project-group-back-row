@@ -51,6 +51,7 @@ What to return
 - "summary": 2 to 4 sentences on the overall state of the resume and the most important thing to fix, consistent with the lists above, addressed to the job seeker as "you".
 - Write in the language the resume is written in (English or French), in plain language, without markdown.`;
 
+// eslint-disable-next-line no-control-regex -- stripping control characters is the point
 const CONTROL_CHARS = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g;
 // North American numbers like 514-555-0142, (514) 555-0142, +1 514 555 0142, 514.555.0142.
 const PHONE = /(?:\+?1[\s.-]?)?\(?\b\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}\b/g;
