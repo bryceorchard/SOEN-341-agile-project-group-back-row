@@ -1,7 +1,7 @@
 # AI Interaction Log
 
 **Author:** Bryce
-**Date:** 2026-11-30 (continued 2026-12-01)
+**Date:** 2026-11-30 (continued 2026-12-01 and 2026-12-02)
 **AI Tool:** Claude (Cowork)
 **chat url:** <https://claude.ai/code/session_01FY2WCThSM6NJ6jCPAwNvQ2>
 
@@ -10,6 +10,7 @@
 2. (2026-12-01) "okay, I don't have time to wait for reviews on my PRs. I think I'll just have to
    override the review step. Given that, could you merge all the open PRs (so long as they should
    be merged)"
+3. (2026-12-02) "is there anything left for me to do?"
 
 ## Context / Findings
 **Prompt 1**
@@ -44,6 +45,17 @@
     gone with #233).
   - One problem: backend lint failed on `forLog` in `resume-feedback.js`, a control-character
     regex added by #230, under the new ESLint config.
+
+**Prompt 3**
+- `main` at `0be2a21`, `backend` and `frontend` CI green. One open PR: #245 (Mahmoud, opened
+  2026-12-02 13:50): #204 hardening, US-11 AI job matching, and #209's report column. It has no
+  reviewer and CI hadn't started yet. US-11 was moved to the backlog on 2026-11-25.
+- Still open and assigned to Bryce: #217, #216, #211, #205, #199, #149, #47.
+- No Sprint 4 PDF on `main` for anyone. Only Bryce and Mahmoud have Sprint 4 logs. Bryce and
+  Gabriel have no Sprint 3 PDF.
+- `docs/sprint-4/contributions/` has only a `.gitkeep` (#219).
+- Presentation: 2026-12-03, 18:30. A 10-minute video, then 10 minutes on GitHub maintenance and
+  organization (minutes of 2026-11-26).
 
 ## AI Output / Actions
 **Prompt 1**
@@ -101,6 +113,9 @@
    final report and DoD items are still open.
 6. None of these 19 PRs has a review, so they don't count toward the Sprint 4 code review
    criterion (#211) unless teammates review after the merge.
+
+**Prompt 3**: answered in chat with the remaining work, in order for the presentation. No repo
+changes besides this log.
 
 ## Decision
 
