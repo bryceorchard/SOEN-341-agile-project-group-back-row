@@ -109,7 +109,9 @@ on #216.
   explain the change. Board: 27 Sprint 4 items, 42 in total. markdownlint: 0 errors.
 
 ## Decision
-**Bryce:**
+<!-- Draft by Claude (2026-12-02) from this log and the repo history. Rewrite in your own words before the PDF goes on main. -->
+**Bryce:** Kept the 23 issues (#199–#221) and the Sprint 4 board, and moved US-11 back to the backlog after the prof's clarification. The plan merged in #222.
 
 ## Reflection
-**Bryce:**
+<!-- Draft by Claude (2026-12-02) from this log and the repo history. Rewrite in your own words before the PDF goes on main. -->
+**Bryce:** Creating a placeholder story and a decision task before the team call kept the board accurate while the unique feature was still undecided.

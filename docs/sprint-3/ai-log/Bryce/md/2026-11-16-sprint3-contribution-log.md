@@ -27,7 +27,9 @@
 - Added this log on the same branch and pushed. No PR opened, no merge of `main` into the branch.
 
 ## Decision
-**Bryce:**
+<!-- Draft by Claude (2026-12-02) from this log and the repo history. Rewrite in your own words before the PDF goes on main. -->
+**Bryce:** Kept the contribution file (11 tasks, 26.25 h). It reached `main` with the docs restructure in #166.
 
 ## Reflection
-**Bryce:**
+<!-- Draft by Claude (2026-12-02) from this log and the repo history. Rewrite in your own words before the PDF goes on main. -->
+**Bryce:** Linking every task to its issue, PR and commits made the log easy to check, but I should fill it in during the sprint instead of at the end.

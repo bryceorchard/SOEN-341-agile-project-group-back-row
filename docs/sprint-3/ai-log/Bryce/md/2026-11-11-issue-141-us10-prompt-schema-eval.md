@@ -204,7 +204,9 @@ Advice given:
   it was left alone.
 
 ## Decision
-**Bryce:**
+<!-- Draft by Claude (2026-12-02) from this log and the repo history. Rewrite in your own words before the PDF goes on main. -->
+**Bryce:** Accepted the response schema (summary last, an `excerpt` per improvement, no score) and prompt v1, and used them as the contract for #139 and #140. Merged in #162.
 
 ## Reflection
-**Bryce:**
+<!-- Draft by Claude (2026-12-02) from this log and the repo history. Rewrite in your own words before the PDF goes on main. -->
+**Bryce:** Settling the schema first unblocked Mahmoud and Gabriel at the same time. Putting the summary after the lists, because of the order structured output is generated in, is a detail I wouldn't have thought of myself.

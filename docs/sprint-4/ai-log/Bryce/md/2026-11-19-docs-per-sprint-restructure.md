@@ -95,7 +95,9 @@
     in the sandbox only because `fonts.googleapis.com` is blocked (font inlining); CI runs the real build on Node 24.
 
 ## Decision
-**Bryce:**
+<!-- Draft by Claude (2026-12-02) from this log and the repo history. Rewrite in your own words before the PDF goes on main. -->
+**Bryce:** Kept the per-sprint `docs/` layout and merged it with #166 on 2026-11-26.
 
 ## Reflection
-**Bryce:**
+<!-- Draft by Claude (2026-12-02) from this log and the repo history. Rewrite in your own words before the PDF goes on main. -->
+**Bryce:** Moving 126 files in one PR with `git mv` kept their history, and checking every relative link afterwards caught what the move would have broken.

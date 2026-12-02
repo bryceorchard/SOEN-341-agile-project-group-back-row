@@ -35,7 +35,9 @@
   `engines` would remove the pin, but it is a dependency change for the team to decide on.
 
 ## Decision
-
+<!-- Draft by Claude (2026-12-02) from this log and the repo history. Rewrite in your own words before the PDF goes on main. -->
+**Bryce:** Went back to a supported Node version instead of changing dependencies. The team later pinned Node 24 everywhere in #223.
 
 ## Reflection
-
+<!-- Draft by Claude (2026-12-02) from this log and the repo history. Rewrite in your own words before the PDF goes on main. -->
+**Bryce:** The error looked like a broken install, but the cause was a Node version with no prebuilt binary for `better-sqlite3`. One pinned Node version for everyone avoids this.
