@@ -22,7 +22,7 @@ Follow-up question: were the Sprint 2 issues imported into the new Sprint 3 proj
 - Answered the question from the earlier session's record; no GitHub changes in this interaction.
 
 ## Decision
-**Bryce:**
+**Bryce:** Took the answer as given. Nothing needed to change on GitHub.
 
 ## Reflection
-**Bryce:**
+**Bryce:** Copying a project board doesn't show what came across with it, so it was worth checking before planning around it. A quick question was enough.

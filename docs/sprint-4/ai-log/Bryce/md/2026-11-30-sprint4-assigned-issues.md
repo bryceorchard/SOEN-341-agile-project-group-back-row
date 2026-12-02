@@ -14,6 +14,9 @@
 4. (2026-12-02) "can you do 'Tick the boxes in #199, #205, #211 and #216. Review #245 and draft comments
    for you to post.' you can use the ui". Then, interrupting: "sorry, can you just check off all of
    these?", with a screenshot of items 3–10 from the answer to prompt 3.
+5. (2026-12-02) "can you try to close them again? not sure what perms check you need" (#154 and #155).
+6. (2026-12-02) "you can rebuild the AI log pdfs now"
+7. (2026-12-02) "1." — keep the drafts as written: remove the markers, rebuild the PDFs, and merge #247.
 
 ## Context / Findings
 **Prompt 1**
@@ -150,7 +153,18 @@ changes besides this log.
 6. Team reminder for #217: drafted, not posted.
 7. This log, the plan table and #246 merged together.
 
-## Decision
+**Prompt 5**: closed #154 and #155 as completed through the REST API. The earlier block came from the
+session's own permission check on a batch of issue edits, not from GitHub.
 
+**Prompt 6**: rebuilt both PDFs from #247. Their text was identical to the committed copies: the branch
+had no new commits and all 22 drafts were unchanged, and the local clone in iCloud still has the old
+folder layout. Asked Bryce where his edits are, or whether to keep the drafts as written.
+
+**Prompt 7**: Bryce kept Claude's drafts of the Decision and Reflection sections as written. Removed the
+draft markers from the 22 logs, rebuilt both PDFs, and merged #247.
+
+## Decision
+**Bryce:** Kept the five PRs (#238–#242) and merged them with the other open PRs on 2026-12-01 using an admin override instead of waiting for reviews, because of the presentation deadline. On 2026-12-02 I asked for drafts of my Decision and Reflection sections, and chose to send the team reminder myself. I kept Claude's drafts of those sections as written.
 
 ## Reflection
+**Bryce:** Overriding reviews got everything onto `main` in time, but it costs us the code review criterion (#211), so reviews have to start earlier in the sprint, not on the last day. Testing all the PRs merged together locally first made the override much less risky.

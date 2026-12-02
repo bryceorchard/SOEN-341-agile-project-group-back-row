@@ -55,7 +55,7 @@ Prompt 2 (low-effort items):
 - Started a combined Sprint 3 PDF of Bryce's logs; stopped at Bryce's request (logs stay `.md`). Nothing committed.
 
 ## Decision
-**Bryce:**
+**Bryce:** Used the ordered list and had the small items done: issue checkboxes, #184, #185, #186 (left for Gene to update) and #187. Kept the logs as `.md` and stopped the PDF.
 
 ## Reflection
-**Bryce:**
+**Bryce:** Seeing every remaining item in order the day before the evaluation made it clear what could still be finished. Putting the PDF off meant it was still missing at the end of Sprint 4.
