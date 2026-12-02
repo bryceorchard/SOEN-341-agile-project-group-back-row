@@ -52,9 +52,7 @@
   `ai-log/bryce-2026-11-26-us23-sub-issues` and opened a PR.
 
 ## Decision
-<!-- Draft by Claude (2026-12-02) from this log and the repo history. Rewrite in your own words before the PDF goes on main. -->
 **Bryce:** Applied the snapshot rewrites to #202, #203 and #213. The TA then turned down snapshots, so #202 and #203 were rewritten again for Blind Resume Mode on 2026-11-30.
 
 ## Reflection
-<!-- Draft by Claude (2026-12-02) from this log and the repo history. Rewrite in your own words before the PDF goes on main. -->
 **Bryce:** Writing detailed tasks before the feature was approved meant writing them twice. TA approval should come before breaking a feature into tasks.

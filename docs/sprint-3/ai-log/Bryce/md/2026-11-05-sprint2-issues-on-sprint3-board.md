@@ -22,9 +22,7 @@ Follow-up question: were the Sprint 2 issues imported into the new Sprint 3 proj
 - Answered the question from the earlier session's record; no GitHub changes in this interaction.
 
 ## Decision
-<!-- Draft by Claude (2026-12-02) from this log and the repo history. Rewrite in your own words before the PDF goes on main. -->
 **Bryce:** Took the answer as given. Nothing needed to change on GitHub.
 
 ## Reflection
-<!-- Draft by Claude (2026-12-02) from this log and the repo history. Rewrite in your own words before the PDF goes on main. -->
 **Bryce:** Copying a project board doesn't show what came across with it, so it was worth checking before planning around it. A quick question was enough.

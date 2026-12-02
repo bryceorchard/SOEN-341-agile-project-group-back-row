@@ -45,9 +45,7 @@ target Tue 2026-11-10. It covers a status history table, `GET /applications/stat
 - Result: 150/150 backend tests passing (137 existing + 13 new).
 
 ## Decision
-<!-- Draft by Claude (2026-12-02) from this log and the repo history. Rewrite in your own words before the PDF goes on main. -->
 **Bryce:** Kept the status history table, the stats and history endpoints and the shared status-change helper. Merged in #179 with 13 new tests (150/150 passing).
 
 ## Reflection
-<!-- Draft by Claude (2026-12-02) from this log and the repo history. Rewrite in your own words before the PDF goes on main. -->
 **Bryce:** Sharing one status-change helper with the notifications code (#136) kept two features from changing the same route in different ways. Keeping the stats calculation a pure function made it easy to test with a fixed date.

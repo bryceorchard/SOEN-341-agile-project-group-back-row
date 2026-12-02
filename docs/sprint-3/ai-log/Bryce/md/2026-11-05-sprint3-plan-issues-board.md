@@ -106,9 +106,7 @@ against the repo's `.markdownlint.json`.
 - Ticked the first three boxes on #148: plan written, issues created, board ready.
 
 ## Decision
-<!-- Draft by Claude (2026-12-02) from this log and the repo history. Rewrite in your own words before the PDF goes on main. -->
 **Bryce:** Kept the 29 issues (#128–#156), the owner split and the Sprint 3 milestone. The plan itself went in later through #185.
 
 ## Reflection
-<!-- Draft by Claude (2026-12-02) from this log and the repo history. Rewrite in your own words before the PDF goes on main. -->
 **Bryce:** Writing acceptance tests and a Definition of Done into every issue up front took longer, but it gave each person a clear finish line and made the board easy to follow. The evaluation date and the owners still had to come from me, since the handout didn't have them.

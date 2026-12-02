@@ -16,6 +16,7 @@
    these?", with a screenshot of items 3–10 from the answer to prompt 3.
 5. (2026-12-02) "can you try to close them again? not sure what perms check you need" (#154 and #155).
 6. (2026-12-02) "you can rebuild the AI log pdfs now"
+7. (2026-12-02) "1." — keep the drafts as written: remove the markers, rebuild the PDFs, and merge #247.
 
 ## Context / Findings
 **Prompt 1**
@@ -159,10 +160,11 @@ session's own permission check on a batch of issue edits, not from GitHub.
 had no new commits and all 22 drafts were unchanged, and the local clone in iCloud still has the old
 folder layout. Asked Bryce where his edits are, or whether to keep the drafts as written.
 
+**Prompt 7**: Bryce kept Claude's drafts of the Decision and Reflection sections as written. Removed the
+draft markers from the 22 logs, rebuilt both PDFs, and merged #247.
+
 ## Decision
-<!-- Draft by Claude (2026-12-02) from this log and the repo history. Rewrite in your own words before the PDF goes on main. -->
-**Bryce:** Kept the five PRs (#238–#242) and merged them with the other open PRs on 2026-12-01 using an admin override instead of waiting for reviews, because of the presentation deadline. On 2026-12-02 I asked for drafts of my Decision and Reflection sections, and chose to send the team reminder myself.
+**Bryce:** Kept the five PRs (#238–#242) and merged them with the other open PRs on 2026-12-01 using an admin override instead of waiting for reviews, because of the presentation deadline. On 2026-12-02 I asked for drafts of my Decision and Reflection sections, and chose to send the team reminder myself. I kept Claude's drafts of those sections as written.
 
 ## Reflection
-<!-- Draft by Claude (2026-12-02) from this log and the repo history. Rewrite in your own words before the PDF goes on main. -->
 **Bryce:** Overriding reviews got everything onto `main` in time, but it costs us the code review criterion (#211), so reviews have to start earlier in the sprint, not on the last day. Testing all the PRs merged together locally first made the override much less risky.

@@ -61,9 +61,7 @@
   `ai-log/bryce-2026-11-16-pr166` branch.
 
 ## Decision
-<!-- Draft by Claude (2026-12-02) from this log and the repo history. Rewrite in your own words before the PDF goes on main. -->
 **Bryce:** Posted the request-changes review on #166 under my account and kept this log on its branch. The restructure was finished later in #166 (merged 2026-11-26) and #223.
 
 ## Reflection
-<!-- Draft by Claude (2026-12-02) from this log and the repo history. Rewrite in your own words before the PDF goes on main. -->
 **Bryce:** Agreeing with the direction but asking for a concrete plan (one Node version, one `git mv` PR) kept the move from breaking CI in the middle of a sprint.
