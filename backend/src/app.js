@@ -7,6 +7,7 @@ import profileRoutes from './routes/profile.js';
 import resumeRoutes from './routes/resumes.js';
 import resumeFeedbackRoutes from './routes/resume-feedback.js';
 import jobRoutes from './routes/jobs.js';
+import savedJobRoutes from './routes/saved-jobs.js';
 import applicationRoutes from './routes/applications.js';
 import notificationRoutes from './routes/notifications.js';
 
@@ -20,6 +21,7 @@ export function createApp(db) {
   app.use('/resumes', resumeRoutes(db));
   app.use('/resumes', resumeFeedbackRoutes(db));
   app.use('/jobs', jobRoutes(db));
+  app.use('/saved-jobs', savedJobRoutes(db));
   app.use('/applications', applicationRoutes(db));
   app.use('/notifications', notificationRoutes(db));
   app.use(notFound);

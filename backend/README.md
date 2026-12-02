@@ -49,6 +49,9 @@ Protected routes need `Authorization: Bearer <token>`.
 | PATCH  | `/jobs/:id/blind-mode` | `{ mode }` one of off/standard/strict          | 200 `{ job }` (owning recruiter only; 404 if not yours, 403 if not a recruiter, 400 for another mode) |
 | PATCH  | `/jobs/:id/archive` | –                                                | 200 `{ job }` (owning recruiter only; 404 if not yours, 403 if not a recruiter) |
 | PATCH  | `/jobs/:id/unarchive` | –                                              | 200 `{ job }` (owning recruiter only; 404 if not yours, 403 if not a recruiter) |
+| GET    | `/saved-jobs`  | –                                                     | 200 `{ savedJobs }` (job seeker's own, newest first; job details joined live, so a since-closed or archived posting still shows up) |
+| POST   | `/saved-jobs/:jobId` | –                                                | 201 `{ saved: true }` (job seeker only; 404 if the job doesn't exist; saving an already-saved posting is a no-op, not an error) |
+| DELETE | `/saved-jobs/:jobId` | –                                                | 204 (job seeker only; unsaving a posting that isn't saved is still a success) |
 | POST   | `/applications`     | `{ jobId, resumeId? }`                           | 201 `{ application }` (409 if already applied, 400 if the posting is closed or archived) |
 | GET    | `/applications`     | query: `status?`                                 | 200 `{ applications }` (current user's own) |
 | PATCH  | `/applications/:id` | `{ status }` one of Applied/Under Review/Interview/Offered/Rejected (recruiter who owns the job only) | 200 `{ application }` |
@@ -65,6 +68,7 @@ Protected routes need `Authorization: Bearer <token>`.
 `job` = `{ id, recruiterId, title, description, location, category, deadline, status, archivedAt, createdAt }` (`/jobs/mine` adds `applicationCount` and
 `statusCounts`, an object with every application status mapped to its count for that posting, e.g. `{ "Applied": 2, "Under Review": 0, ... }`);
 `application` = `{ id, jobId, jobTitle, jobLocation, jobCategory, jobDeadline, jobStatus, resumeId, resumeFilename, status, appliedAt, updatedAt }`.
+A saved-jobs entry (US-04) is `{ jobId, savedAt, job }`, where `job` = `{ id, title, description, location, category, deadline, status, archivedAt }`.
 Application analytics (#134, US-21): `stats` = `{ total, byStatus, submittedLast7Days, submittedLast30Days, responded, responseRate, perWeek, postings }`.
 `byStatus` is `[{ status, count, percent }]` for all five statuses in pipeline order; `responded` is how many applications have ever had a
 status other than Applied, and `responseRate` is that as a percentage of `total`; `perWeek` is `[{ weekStart, count }]` for the last 8
