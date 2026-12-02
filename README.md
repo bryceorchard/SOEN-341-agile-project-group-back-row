@@ -114,6 +114,7 @@ In progress (Sprint 3 → 4):
 
 - Application analytics and status history (US-21): API (`GET /applications/stats`, `GET /applications/:id/history`) and the Analytics page at `/applications/analytics` (#135) done; acceptance tests in #144
 - AI-assisted resume feedback (US-10): API, mock provider, and evaluation done (`POST`/`GET /resumes/:id/feedback`, [design notes](docs/ai/us10-resume-feedback.md)); UI in #140
+- Blind Resume Mode (US-23): recruiters hide applicants' identities until Interview, per posting, with Standard and Strict presets. API in #202 ([rules](backend/README.md#blind-resume-mode-us-23)); UI in #203
 
 Planned for later sprints:
 

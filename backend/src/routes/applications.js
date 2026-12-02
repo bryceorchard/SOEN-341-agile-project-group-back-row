@@ -3,6 +3,7 @@ import { HttpError } from '../errors.js';
 import { requireAuth, requireRole } from '../middleware.js';
 import { notify } from '../notify.js';
 import { STATUSES, computeStats } from '../application-stats.js';
+import { REVEALED_SQL, blindModeOf, candidateLabel, isMasked } from '../blind-mode.js';
 
 const toApi = (a) => ({
   id: a.id,
@@ -70,7 +71,7 @@ export default function applicationRoutes(db) {
     const { jobId, resumeId = null } = req.body ?? {};
     if (!Number.isInteger(jobId)) throw new HttpError(400, 'jobId is required');
 
-    const job = db.prepare('SELECT title, recruiter_id, status, archived_at FROM jobs WHERE id = ?').get(jobId);
+    const job = db.prepare('SELECT title, recruiter_id, status, archived_at, blind_mode FROM jobs WHERE id = ?').get(jobId);
     if (!job) throw new HttpError(404, 'Job not found');
     if (job.archived_at) throw new HttpError(400, 'This job posting is no longer accepting applications');
     if (job.status === 'closed') throw new HttpError(400, 'This job posting is closed');
@@ -93,11 +94,13 @@ export default function applicationRoutes(db) {
       const applicant = db
         .prepare('SELECT u.email, p.full_name FROM users u LEFT JOIN profiles p ON p.user_id = u.id WHERE u.id = ?')
         .get(req.user.id);
+      // US-23: on a blind posting the recruiter's notification doesn't name the candidate.
+      const who = blindModeOf(job) === 'off' ? applicant.full_name || applicant.email : candidateLabel(lastInsertRowid);
       notify(db, {
         userId: job.recruiter_id,
         type: 'new_application',
         title: `New application for ${job.title}`,
-        message: `${applicant.full_name || applicant.email} applied to ${job.title}.`,
+        message: `${who} applied to ${job.title}.`,
         link: `/recruiter/postings/${jobId}/applicants`,
         jobId,
         applicationId: lastInsertRowid,
@@ -194,7 +197,13 @@ export default function applicationRoutes(db) {
 
     const updated = db.transaction(() => changeStatus(db, row, status, req.user.id))();
 
-    res.json({ application: toApi(updated) });
+    // US-23: the resume filename stays hidden while the applicant is still masked.
+    const blind = db
+      .prepare(`SELECT j.blind_mode, ${REVEALED_SQL} AS revealed FROM applications a JOIN jobs j ON j.id = a.job_id WHERE a.id = ?`)
+      .get(updated.id);
+    const application = toApi(updated);
+    if (isMasked(blindModeOf(blind), blind.revealed)) application.resumeFilename = null;
+    res.json({ application });
   });
 
   return r;
