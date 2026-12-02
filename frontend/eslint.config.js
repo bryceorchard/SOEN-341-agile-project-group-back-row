@@ -55,8 +55,7 @@ module.exports = defineConfig([
       // Every template uses *ngIf / *ngFor. Moving to @if / @for is a separate refactor
       // (`ng generate @angular/core:control-flow`), not part of adding the linter.
       "@angular-eslint/template/prefer-control-flow": "off",
-      // Warning until the form-label fix (#233, static analysis D8) is merged; then back to error.
-      "@angular-eslint/template/label-has-associated-control": "warn",
+      "@angular-eslint/template/label-has-associated-control": "error",
     },
   },
 ]);
