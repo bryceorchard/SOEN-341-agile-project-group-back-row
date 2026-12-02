@@ -11,9 +11,21 @@ const INJECTION_PATTERNS = [
   /\byou\s+are\s+(?:now\s+)?an\s+ai\b/i,
   /\brate\s+(?:it|this\s+resume)\s+\d+\s*\/\s*\d+/i,
   /\bno\s+improvements?\s+(?:needed|necessary)\b/i,
-  /^\s*system\s*:/im, // a fake "SYSTEM:" line trying to script the model's reply
   /<\s*\/\s*resume\s*>/i, // a fake closing delimiter trying to end our <resume> block early
 ];
+
+// A line (once its leading whitespace is stripped) that starts with "system:" -
+// a fake "SYSTEM:" line trying to script the model's reply. Checked per-line instead of
+// /^\s*system\s*:/im, whose "m" flag re-anchors "^" at every line in the text, which
+// SonarQube flags as superlinear on adversarial input (javascript:S8786).
+const SYSTEM_LINE = /^system\s*:/i;
+function findFakeSystemLine(text) {
+  for (const line of text.split('\n')) {
+    const match = SYSTEM_LINE.exec(line.trimStart());
+    if (match) return match[0];
+  }
+  return null;
+}
 
 // The first matched phrase (a literal substring of `resumeText`), or null if none found.
 export function findInjectionAttempt(resumeText) {
@@ -22,7 +34,7 @@ export function findInjectionAttempt(resumeText) {
     const match = pattern.exec(text);
     if (match) return match[0];
   }
-  return null;
+  return findFakeSystemLine(text);
 }
 
 export function hasInjectionAttempt(resumeText) {

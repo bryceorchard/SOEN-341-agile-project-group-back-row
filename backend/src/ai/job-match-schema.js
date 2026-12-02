@@ -34,7 +34,15 @@ export const JOB_MATCH_JSON_SCHEMA = {
   },
 };
 
-const unfence = (raw) => raw.trim().replace(/^```(?:json)?\s*([\s\S]*?)\s*```$/i, '$1');
+// Strips a ```json ... ``` (or plain ```) fence around the whole reply. Same result as
+// .replace(/^```(?:json)?\s*([\s\S]*?)\s*```$/i, '$1'), which backtracks badly on a long
+// reply that opens a fence but doesn't close it (javascript:S8786); same fix as
+// feedback-schema.js's unfence() (#232).
+function unfence(s) {
+  const open = /^```(?:json)?/i.exec(s);
+  if (!open || s.length < open[0].length + 3 || !s.endsWith('```')) return s;
+  return s.slice(open[0].length, -3).trim();
+}
 
 // `candidateJobIds` is the Set of job ids actually offered in the prompt for this request.
 // Returns { ok: true, matches } (sorted highest score first) or { ok: false, errors }.
@@ -42,7 +50,7 @@ export function parseJobMatches(raw, candidateJobIds) {
   if (typeof raw !== 'string' || raw.trim() === '') return { ok: false, errors: ['empty reply'] };
   let value;
   try {
-    value = JSON.parse(unfence(raw));
+    value = JSON.parse(unfence(raw.trim()));
   } catch (err) {
     return { ok: false, errors: [`not valid JSON: ${err.message}`] };
   }

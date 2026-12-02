@@ -1,7 +1,7 @@
 import { Router } from 'express';
-import { existsSync } from 'node:fs';
 import { HttpError } from '../errors.js';
 import { requireAuth } from '../middleware.js';
+import { ownResumeOf, requireResumeFile } from '../resume-access.js';
 import { extractResumeText } from '../ai/extract-text.js';
 import { buildJobMatchPrompt, JOB_MATCH_PROMPT_VERSION } from '../ai/job-match-prompt.js';
 import { parseJobMatches } from '../ai/job-match-schema.js';
@@ -11,6 +11,12 @@ import { allowRequest } from '../ai/rate-limit.js';
 // Bounds the prompt regardless of how many postings exist; comfortably above what the
 // platform has at any point in this course project.
 const MAX_CANDIDATE_JOBS = 20;
+
+// Provider errors can carry text from the AI reply. Strip line breaks and other control
+// characters so one log call is always one log line (log injection), same as
+// resume-feedback.js's forLog().
+// eslint-disable-next-line no-control-regex -- matching control characters is the point
+const forLog = (s) => String(s).replace(/[\u0000-\u001f\u007f]+/g, ' ');
 
 function jobsById(db, ids) {
   if (!ids.length) return new Map();
@@ -47,15 +53,11 @@ export default function jobMatchRoutes(db, { extractText = extractResumeText, ge
   const r = Router();
   r.use(requireAuth);
 
-  const ownResume = (req) => {
-    const row = db.prepare('SELECT * FROM resumes WHERE id = ? AND user_id = ?').get(req.params.id, req.user.id);
-    if (!row) throw new HttpError(404, 'Resume not found');
-    return row;
-  };
+  const ownResume = ownResumeOf(db);
 
   r.post('/:id/job-matches', async (req, res) => {
     const resume = ownResume(req);
-    if (!existsSync(resume.file_path)) throw new HttpError(404, 'Resume file not found');
+    requireResumeFile(resume);
 
     if (!allowRequest(req.user.id)) {
       throw new HttpError(429, 'Too many match requests. Please wait a minute and try again.');
@@ -81,7 +83,7 @@ export default function jobMatchRoutes(db, { extractText = extractResumeText, ge
       reply = await getJobMatchReply(prompt);
     } catch (err) {
       if (err instanceof ProviderUnavailableError) {
-        console.error('AI job matching provider unavailable:', err.message);
+        console.error('AI job matching provider unavailable:', forLog(err.message));
         throw new HttpError(503, 'The AI service is unavailable right now. Please try again later.');
       }
       throw err;
@@ -90,7 +92,7 @@ export default function jobMatchRoutes(db, { extractText = extractResumeText, ge
     const candidateIds = new Set(candidates.map((c) => c.id));
     const parsed = parseJobMatches(reply, candidateIds);
     if (!parsed.ok) {
-      console.error('AI job matching failed validation:', parsed.errors);
+      console.error('AI job matching failed validation:', forLog(parsed.errors.join('; ')));
       throw new HttpError(502, 'The AI service returned an unexpected reply');
     }
 

@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import express from 'express';
 import request from 'supertest';
+import { freshDb, login } from './helpers/db-auth.js';
 
 // Route-level tests for US-11 AI job-matching suggestions, using the same injectable-DI
 // pattern as resume-feedback.js/ai-resume-hardening.test.js (US-10), so every path -
@@ -16,13 +17,10 @@ process.env.UPLOAD_DIR = join(tmp, 'uploads');
 delete process.env.AI_API_KEY;
 process.env.AI_PROVIDER = 'mock';
 
-const { default: Database } = await import('better-sqlite3');
-const { migrate } = await import('../db/migrate.js');
 const { default: authRoutes } = await import('../src/routes/auth.js');
 const { default: resumeRoutes } = await import('../src/routes/resumes.js');
 const { default: jobMatchRoutes } = await import('../src/routes/job-matches.js');
 const { notFound, errorHandler } = await import('../src/middleware.js');
-const { resetRateLimitForTests } = await import('../src/ai/rate-limit.js');
 const { ProviderUnavailableError } = await import('../src/ai/job-match-provider.js');
 
 function buildDiApp(db, overrides) {
@@ -35,19 +33,6 @@ function buildDiApp(db, overrides) {
   app.use(errorHandler);
   return app;
 }
-
-function freshDb() {
-  resetRateLimitForTests();
-  const db = new Database(':memory:');
-  db.pragma('foreign_keys = ON');
-  migrate(db);
-  return db;
-}
-
-const login = async (api, email) => {
-  await api.post('/auth/signup').send({ email, password: 'Password123!', role: 'job_seeker' }).expect(201);
-  return (await api.post('/auth/login').send({ email, password: 'Password123!' }).expect(200)).body.token;
-};
 
 // A job needs an owning recruiter; this recruiter never logs in, so a placeholder hash is fine.
 function seedOpenJob(db, overrides = {}) {

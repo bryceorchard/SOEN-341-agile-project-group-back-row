@@ -1,7 +1,7 @@
 import { Router } from 'express';
-import { existsSync } from 'node:fs';
 import { HttpError } from '../errors.js';
 import { requireAuth } from '../middleware.js';
+import { ownResumeOf, requireResumeFile } from '../resume-access.js';
 import { extractResumeText } from '../ai/extract-text.js';
 import { buildPrompt, PROMPT_VERSION } from '../ai/prompt.js';
 import { parseFeedback } from '../ai/feedback-schema.js';
@@ -36,16 +36,11 @@ export default function resumeFeedbackRoutes(db, { extractText = extractResumeTe
   const r = Router();
   r.use(requireAuth);
 
-  const ownResume = (req) => {
-    const row = db.prepare('SELECT * FROM resumes WHERE id = ? AND user_id = ?').get(req.params.id, req.user.id);
-    if (!row) throw new HttpError(404, 'Resume not found');
-    return row;
-  };
+  const ownResume = ownResumeOf(db);
 
   r.post('/:id/feedback', async (req, res) => {
     const resume = ownResume(req);
-    // Same answer as GET /resumes/:id/file when the record exists but its file doesn't.
-    if (!existsSync(resume.file_path)) throw new HttpError(404, 'Resume file not found');
+    requireResumeFile(resume);
 
     if (!allowRequest(req.user.id)) {
       throw new HttpError(429, 'Too many feedback requests. Please wait a minute and try again.');

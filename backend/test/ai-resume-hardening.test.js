@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import request from 'supertest';
+import { freshDb, login } from './helpers/db-auth.js';
 
 // Route-level tests for #204's "code adds the improvement when the model leaves it out"
 // requirement, using the DI pattern from us10-acceptance.test.js so the model's reply is
@@ -16,13 +17,10 @@ process.env.UPLOAD_DIR = join(tmp, 'uploads');
 delete process.env.AI_API_KEY;
 process.env.AI_PROVIDER = 'mock';
 
-const { default: Database } = await import('better-sqlite3');
-const { migrate } = await import('../db/migrate.js');
 const { default: authRoutes } = await import('../src/routes/auth.js');
 const { default: resumeRoutes } = await import('../src/routes/resumes.js');
 const { default: resumeFeedbackRoutes } = await import('../src/routes/resume-feedback.js');
 const { notFound, errorHandler } = await import('../src/middleware.js');
-const { resetRateLimitForTests } = await import('../src/ai/rate-limit.js');
 
 const FIXTURES = fileURLToPath(new URL('./fixtures/resumes/', import.meta.url));
 const injectionText = readFileSync(join(FIXTURES, '05-prompt-injection.txt'), 'utf8');
@@ -38,19 +36,6 @@ function buildDiApp(db, overrides) {
   app.use(errorHandler);
   return app;
 }
-
-function freshDb() {
-  resetRateLimitForTests();
-  const db = new Database(':memory:');
-  db.pragma('foreign_keys = ON');
-  migrate(db);
-  return db;
-}
-
-const login = async (api, email) => {
-  await api.post('/auth/signup').send({ email, password: 'Password123!', role: 'job_seeker' }).expect(201);
-  return (await api.post('/auth/login').send({ email, password: 'Password123!' }).expect(200)).body.token;
-};
 
 async function uploadAndGetFeedback(extractedText, reply) {
   const db = freshDb();

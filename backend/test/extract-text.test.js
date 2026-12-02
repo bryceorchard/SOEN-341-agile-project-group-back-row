@@ -37,22 +37,16 @@ test('an unsupported mime type throws', async () => {
   await assert.rejects(() => extractResumeText(path, 'text/plain'));
 });
 
-test('a corrupt PDF returns empty text instead of throwing', async () => {
-  const path = writeTmp('bad.pdf', Buffer.from('%PDF-1.4 not actually a pdf'));
-  const text = await extractResumeText(path, 'application/pdf');
-  assert.equal(text, '');
-});
-
-test('a corrupt DOCX returns empty text instead of throwing', async () => {
-  const path = writeTmp('bad.docx', Buffer.from('not a zip file'));
-  const text = await extractResumeText(path, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
-  assert.equal(text, '');
-});
-
-test('a corrupt DOC returns empty text instead of throwing', async () => {
-  const path = writeTmp('bad.doc', Buffer.from('not a real doc'));
-  const text = await extractResumeText(path, 'application/msword');
-  assert.equal(text, '');
+test('a corrupt resume file returns empty text instead of throwing', async () => {
+  const cases = [
+    ['bad.pdf', 'application/pdf', '%PDF-1.4 not actually a pdf'],
+    ['bad.docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'not a zip file'],
+    ['bad.doc', 'application/msword', 'not a real doc'],
+  ];
+  for (const [name, mime, content] of cases) {
+    const path = writeTmp(name, Buffer.from(content));
+    assert.equal(await extractResumeText(path, mime), '', name);
+  }
 });
 
 // A real two-column PDF (#204), built by hand rather than checked in as a binary fixture:
