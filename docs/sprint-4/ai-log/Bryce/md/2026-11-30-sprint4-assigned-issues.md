@@ -1,7 +1,7 @@
 # AI Interaction Log
 
 **Author:** Bryce
-**Date:** 2026-11-30 (continued 2026-12-01 and 2026-12-02)
+**Date:** 2026-11-30 (continued 2026-12-01 to 2026-12-03)
 **AI Tool:** Claude (Cowork)
 **chat url:** <https://claude.ai/code/session_01FY2WCThSM6NJ6jCPAwNvQ2>
 
@@ -17,6 +17,12 @@
 5. (2026-12-02) "can you try to close them again? not sure what perms check you need" (#154 and #155).
 6. (2026-12-02) "you can rebuild the AI log pdfs now"
 7. (2026-12-02) "1." — keep the drafts as written: remove the markers, rebuild the PDFs, and merge #247.
+8. (2026-12-02) "you can do the save" (the Timeline view's Sprint 4 filter).
+9. (2026-12-02) "what more is left for me to do?"
+10. (2026-12-02) "can you elaborate on what I need to do for #245?"
+11. (2026-12-03) "keep US-11 as a prototype. can you do the review please? also can you review #249
+    afterwards"
+12. (2026-12-03) "just use the ui" (post both reviews through the GitHub web UI).
 
 ## Context / Findings
 **Prompt 1**
@@ -161,7 +167,46 @@ had no new commits and all 22 drafts were unchanged, and the local clone in iClo
 folder layout. Asked Bryce where his edits are, or whether to keep the drafts as written.
 
 **Prompt 7**: Bryce kept Claude's drafts of the Decision and Reflection sections as written. Removed the
-draft markers from the 22 logs, rebuilt both PDFs, and merged #247.
+draft markers from the 22 logs, rebuilt both PDFs, and merged #247 (`1a866c2`) after taking it out of
+draft in the GitHub UI. Ticked Bryce's PDFs in #149 and #217.
+
+**Prompt 8**: in the GitHub UI, saved `sprint:"Sprint 4"` as the Sprint 4 board's Timeline filter (it
+was still `sprint:"Sprint 3"` from the copied board). The view now shows the 28 Sprint 4 items.
+
+**Prompt 9**: checked the state again. CI runs again since about 19:38 UTC; #245 has green `backend`
+and `frontend` checks but no review. Ticked "Close out the Sprint 3 leftovers" in #216 and listed the
+remaining work in chat: the #245 review and US-11 scope call, the final Groq run (#205), the team's
+logs and PDFs, the US-23 acceptance tests (#213), and the board on presentation day.
+
+**Prompt 10**: reviewed #245 at `c5d5d30` (Mahmoud: #204 hardening, US-11 backend, #209 report column,
+a SonarCloud coverage-exclusion fix). Merged locally with `main`: clean, 238/238 backend tests, lint
+clean, all four checks green, no review yet. Findings: the injection patterns flag legitimate resumes
+("Built automated reviewers…" adds a "remove this text" improvement); US-11 sends the profile bio and
+location to the provider without redaction and doesn't mark job descriptions as data; US-11 was never
+run on a real model, and one request can approach the free plan's per-minute token limit; the PDF
+library swap (`pdf-parse` → `pdfjs-dist`) changes extraction for US-10 and Blind Resume Mode the day
+before the demo. Laid out the US-11 scope decision, review comments for Bryce to post, and the merge
+steps in chat; nothing posted.
+
+**Prompt 11**: Bryce decided US-11 stays a backend-only prototype (#54 in the backlog). Posting the
+approving review on #245 under his account was blocked by the session's permission check, so nothing
+was posted. Reviewed #249 (Mahmoud, US-04 saved jobs) at `d3009a3`: clean merge with `main`, 205/205
+backend tests, lint clean, all checks green; findings were the scope question (US-04 was a P3 backlog
+story), a test-helper comment that refers to files from #245, a 201 on a no-op save, and a conflict
+with #245 in Mahmoud's AI log file. Both reviews written to `Assignment 1/Claude outputs/` for Bryce to
+post.
+
+**Prompt 12**: posted both reviews in the GitHub UI (the new Files changed view) under Bryce's account.
+- #245: Approve at `f44fcbc` (review 6176951161) with the summary and five line comments:
+  `injection.js` 10, `job-match-prompt.js` 61 and 29, `job-matches.js` 13, `sonar-project.properties`
+  16. The first comment landed on lines 10–13; it was deleted from the draft and re-added on line 10
+  before submitting.
+- #249: Approve at `d3009a3` (review 6177059525) with the summary and two line comments: `test-app.js`
+  5 and `saved-jobs.js` 46. The draft said line 45 (`INSERT … DO NOTHING`); the comment went on 46,
+  the `res.status(201)` line it is about.
+- Mahmoud merged #250 into `main` (`3e4e408`) at 19:35 UTC, a minute before the #249 review. #245
+  and #249 now each conflict with `main`, only in `docs/sprint-4/ai-log/Mahmoud/Mahmoud AI Log
+  Entries.md`.
 
 ## Decision
 **Bryce:** Kept the five PRs (#238–#242) and merged them with the other open PRs on 2026-12-01 using an admin override instead of waiting for reviews, because of the presentation deadline. On 2026-12-02 I asked for drafts of my Decision and Reflection sections, and chose to send the team reminder myself. I kept Claude's drafts of those sections as written.
