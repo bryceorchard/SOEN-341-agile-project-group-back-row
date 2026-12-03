@@ -1,7 +1,7 @@
 # AI Interaction Log
 
 **Author:** Bryce
-**Date:** 2026-11-30 (continued 2026-12-01 and 2026-12-02)
+**Date:** 2026-11-30 (continued 2026-12-01 to 2026-12-03)
 **AI Tool:** Claude (Cowork)
 **chat url:** <https://claude.ai/code/session_01FY2WCThSM6NJ6jCPAwNvQ2>
 
@@ -22,6 +22,7 @@
 10. (2026-12-02) "can you elaborate on what I need to do for #245?"
 11. (2026-12-03) "keep US-11 as a prototype. can you do the review please? also can you review #249
     afterwards"
+12. (2026-12-03) "just use the ui" (post both reviews through the GitHub web UI).
 
 ## Context / Findings
 **Prompt 1**
@@ -194,6 +195,18 @@ backend tests, lint clean, all checks green; findings were the scope question (U
 story), a test-helper comment that refers to files from #245, a 201 on a no-op save, and a conflict
 with #245 in Mahmoud's AI log file. Both reviews written to `Assignment 1/Claude outputs/` for Bryce to
 post.
+
+**Prompt 12**: posted both reviews in the GitHub UI (the new Files changed view) under Bryce's account.
+- #245: Approve at `f44fcbc` (review 6176951161) with the summary and five line comments:
+  `injection.js` 10, `job-match-prompt.js` 61 and 29, `job-matches.js` 13, `sonar-project.properties`
+  16. The first comment landed on lines 10–13; it was deleted from the draft and re-added on line 10
+  before submitting.
+- #249: Approve at `d3009a3` (review 6177059525) with the summary and two line comments: `test-app.js`
+  5 and `saved-jobs.js` 46. The draft said line 45 (`INSERT … DO NOTHING`); the comment went on 46,
+  the `res.status(201)` line it is about.
+- Mahmoud merged #250 into `main` (`3e4e408`) at 19:35 UTC, a minute before the #249 review. #245
+  and #249 now each conflict with `main`, only in `docs/sprint-4/ai-log/Mahmoud/Mahmoud AI Log
+  Entries.md`.
 
 ## Decision
 **Bryce:** Kept the five PRs (#238–#242) and merged them with the other open PRs on 2026-12-01 using an admin override instead of waiting for reviews, because of the presentation deadline. On 2026-12-02 I asked for drafts of my Decision and Reflection sections, and chose to send the team reminder myself. I kept Claude's drafts of those sections as written.
