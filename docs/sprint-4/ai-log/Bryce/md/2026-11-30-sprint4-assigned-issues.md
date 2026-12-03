@@ -23,6 +23,7 @@
 11. (2026-12-03) "keep US-11 as a prototype. can you do the review please? also can you review #249
     afterwards"
 12. (2026-12-03) "just use the ui" (post both reviews through the GitHub web UI).
+13. (2026-12-03) "can you fix the merge conflicts on #245 and #249?"
 
 ## Context / Findings
 **Prompt 1**
@@ -207,6 +208,16 @@ post.
 - Mahmoud merged #250 into `main` (`3e4e408`) at 19:35 UTC, a minute before the #249 review. #245
   and #249 now each conflict with `main`, only in `docs/sprint-4/ai-log/Mahmoud/Mahmoud AI Log
   Entries.md`.
+
+**Prompt 13**: merged `main` into both of Mahmoud's branches, at Bryce's request.
+- The only conflict on each was `docs/sprint-4/ai-log/Mahmoud/Mahmoud AI Log Entries.md`. Main's copy
+  (from #250) already had every entry from both branches, with newer Validation lines, so it was
+  taken as is. Nothing from either branch was lost, and the two branches now merge cleanly with each
+  other.
+- #245: `9b099b7`, 238/238 backend tests, lint clean. #249: `fbfcd4b`, 205/205 backend tests, lint
+  clean. All four checks green on both.
+- Branch protection dismisses stale approvals, so both pushes dismissed Bryce's approvals
+  (reviews 6176951161 and 6177059525).
 
 ## Decision
 **Bryce:** Kept the five PRs (#238–#242) and merged them with the other open PRs on 2026-12-01 using an admin override instead of waiting for reviews, because of the presentation deadline. On 2026-12-02 I asked for drafts of my Decision and Reflection sections, and chose to send the team reminder myself. I kept Claude's drafts of those sections as written.
