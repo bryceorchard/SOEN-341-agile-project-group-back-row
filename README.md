@@ -65,7 +65,7 @@ CareerConnect brings both sides into one platform. Job seekers create a profile,
 
 ```
 cd backend
-nvm install         # installs the version in .nvmrc (Windows: nvm install 24)
+nvm install         # Windows: nvm install 24
 nvm use             # Windows: nvm use 24
 npm install
 npm run db:migrate  # create tables
@@ -98,7 +98,7 @@ See [`backend/README.md`](backend/README.md) for the full API reference and data
 
 ## Features
 
-Implemented (Sprints 1–3):
+Implemented (Sprints 1 through 4):
 
 - Registration and login as a job seeker or a recruiter, and profile management
 - Resume upload, replace, view, and delete
@@ -108,6 +108,9 @@ Implemented (Sprints 1–3):
 - Job postings for recruiters: create, edit, close, reopen, archive, and restore, with application counts per status (US-08)
 - Applicants for each posting, with status and date filters, a candidate review panel, and status updates by the recruiter (US-09)
 - In-app notifications with an unread count: status updates and interview invitations for job seekers, deadline reminders, and new applications for recruiters (US-07, US-22)
+- Analytics & History: Job Seekers can see their recent application history frequency alongside a Sankey (Flow) Diagram displaying the status of recent applications (last 7 days, 30 days, & 1 year)
+- AI resume feedback: Allows job seekers to have a guided AI review and give feedback on their resumes
+- Blind resume mode: Allows recruiters to hide personal information of seekers applications to avoid biases when considering candidates.
 
 In progress (Sprint 3 → 4):
 
@@ -149,11 +152,11 @@ SOEN-341-agile-project-group-back-row/
 │   │   ├── deadline-reminders.js      # Deadline reminder notifications (#137)
 │   │   └── application-stats.js       # Application analytics and status history (#134)
 │   ├── test/                          # Backend tests (npm test)
-│   │   └── fixtures/                  # AI evaluation resumes and a sample AI reply (#141)
-│   ├── data/                          # SQLite database file (git-ignored)
-│   ├── eval-output/                   # AI evaluation runs (git-ignored)
+│   │   ├── fixtures/                  # AI evaluation resumes and a sample AI reply (#141)
+│   │   └── other .js test files       # User Story Acceptance Tests, Feature Tests, Feedback tests, etc.
+│   ├── package and package-lock.json  # npm packages and scripts                   
 │   ├── uploads/                       # Uploaded resumes (git-ignored)
-│   └── README.md                      # API reference and database notes
+│   └── README.md                      # API reference, database, & setup notes
 ├── docs/
 │   ├── ai/                            # AI resume feedback: schema, prompt, provider, evaluation, privacy notice (#141)
 │   ├── sprint-1/ … sprint-4/          # One folder per sprint (#24, #98, #148)
@@ -163,16 +166,21 @@ SOEN-341-agile-project-group-back-row/
 │   │   └── ai-log/<Name>/             # Each member's AI usage logs for the sprint (#99)
 │   ├── templates/                     # Minutes and contribution-log templates
 │   ├── user-stories/                  # Requirements, kept separate by source
-│   │   ├── AI Generated User Stories/
+│   │   ├── AI Generated User Stories/ 
 │   │   └── Team Generated User Stories/
-│   ├── CONTRIBUTING.md                # Team process: workflow, branching, PRs, review, DoR/DoD
+│   ├── CONTRIBUTING.md                # Established Team process: workflow, branching, PRs, review, DoR/DoD
 │   ├── ERD.md                         # Entity-relationship diagram (current and planned features)
 │   ├── refactor-proposal.md           # Repository restructure proposal (#166, #206)
-│   └── README.md                      # Layout of the docs folder
+│   └── README.md                      # Layout of the docs folder, Redundant but easy to access
 ├── frontend/                          # Angular 22 app
 │   ├── public/                        # Static assets (favicon)
 │   ├── src/
 │   │   ├── app/                       # Each component has .ts, .html, .css and a .spec.ts unit test
+│   │   │   ├── analytics/                 # analytics.component
+│   │   │   ├── application-history/       # application-history component
+│   │   │   ├── chart-view/                # chart label componenetfiles
+│   │   │   ├── metric-tile/               # bar chart column files 
+│   │   │   ├── sankey-view/               # sankey chart label files
 │   │   │   ├── app.ts / .html / .css      # App shell: nav bar and page outlet
 │   │   │   ├── app.routes.ts              # Page routes and their guards
 │   │   │   ├── app.config.ts              # Router, HTTP client and interceptor setup
