@@ -100,7 +100,7 @@ items. Each review sheet is in `AI-log/Bryce/md/`:
   Haiku comparison; French and not-a-resume fixtures; rerun #147 with v3.
 
 ## Decision
-**Bryce:**
+**Bryce:** Went with Groq `openai/gpt-oss-120b`, prompt v3, reasoning effort low and a 5,000-token completion limit. Merged in #181 with the four review sheets.
 
 ## Reflection
-**Bryce:**
+**Bryce:** The first run failed the bias pair, which I wouldn't have seen without a name-swapped fixture. Re-running the same set after every prompt change showed which rules actually helped, and that more reasoning effort didn't.
