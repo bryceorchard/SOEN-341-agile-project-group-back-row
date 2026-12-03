@@ -23,7 +23,7 @@
     "jsonwebtoken": "^9.0.3",
     "mammoth": "^1.13.0",
     "multer": "^2.4.0",
-    "pdf-parse": "^2.4.5",
+    "pdfjs-dist": "^5.4.296",
     "word-extractor": "^1.0.4"
   },
   "devDependencies": {
