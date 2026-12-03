@@ -114,6 +114,7 @@ describe('US-01 Manage profile (Profile page)', () => {
     fixture = TestBed.createComponent(Profile);
     fixture.detectChanges();
     http.expectOne(`${API_BASE}/resumes`).flush({ resumes: [] });
+    http.expectOne(`${API_BASE}/saved-jobs`).flush({ savedJobs: [] });
     http.expectOne(`${API_BASE}/profile`).flush({ profile: { fullName: null, headline: null, location: null, phone: null, bio: null, ...profile } });
     fixture.detectChanges();
     await fixture.whenStable();

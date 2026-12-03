@@ -41,6 +41,7 @@ describe('US-10 acceptance', () => {
     fixture = TestBed.createComponent(Profile);
     fixture.detectChanges();
     http.expectOne(`${API_BASE}/resumes`).flush({ resumes: [RESUME] });
+    http.expectOne(`${API_BASE}/saved-jobs`).flush({ savedJobs: [] });
     http.expectOne(`${API_BASE}/profile`).flush({ profile: {} });
     await render();
   });

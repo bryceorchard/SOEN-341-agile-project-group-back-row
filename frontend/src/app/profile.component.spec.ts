@@ -1,5 +1,6 @@
 import { signal } from '@angular/core';
 import { TestBed, ComponentFixture } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { Profile, validateResumeFile, fileTypeLabel, groupImprovements, splitPlaceholders, Feedback } from './profile.component';
@@ -71,6 +72,7 @@ describe('Profile details', () => {
     http = TestBed.inject(HttpTestingController);
     fixture.detectChanges();
     http.expectOne(`${API_BASE}/resumes`).flush({ resumes: [] });
+    http.expectOne(`${API_BASE}/saved-jobs`).flush({ savedJobs: [] });
     http.expectOne(`${API_BASE}/profile`).flush({ profile: SAVED });
     await render();
   });
@@ -130,6 +132,112 @@ describe('Profile details', () => {
     http.expectNone(`${API_BASE}/profile`);
     await render();
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('Bio: 2000 characters max.');
+  });
+});
+
+// Acceptance coverage for US-04 (#40): the saved-jobs list on the Profile page.
+describe('Profile saved jobs (US-04)', () => {
+  const SEEKER = { id: 1, email: 'seeker@test.com', role: 'job_seeker' as const, createdAt: '' };
+  let fixture: ComponentFixture<Profile>;
+  let http: HttpTestingController;
+
+  async function openProfile() {
+    await TestBed.configureTestingModule({
+      imports: [Profile],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideRouter([]),
+        { provide: AuthService, useValue: { currentUser: signal(SEEKER) } },
+      ],
+    }).compileComponents();
+    fixture = TestBed.createComponent(Profile);
+    http = TestBed.inject(HttpTestingController);
+    fixture.detectChanges();
+    http.expectOne(`${API_BASE}/resumes`).flush({ resumes: [] });
+  }
+
+  afterEach(() => http.verify());
+
+  const el = () => fixture.nativeElement as HTMLElement;
+  async function render() {
+    fixture.detectChanges();
+    await fixture.whenStable();
+  }
+
+  it('shows an empty state with no saved jobs', async () => {
+    await openProfile();
+    http.expectOne(`${API_BASE}/saved-jobs`).flush({ savedJobs: [] });
+    http.expectOne(`${API_BASE}/profile`).flush({ profile: {} });
+    await render();
+    expect(el().textContent).toContain('No saved jobs yet.');
+  });
+
+  it('lists each saved job with its title, location, category and a closed/archived badge', async () => {
+    await openProfile();
+    http.expectOne(`${API_BASE}/saved-jobs`).flush({
+      savedJobs: [
+        {
+          jobId: 7,
+          savedAt: '2026-12-01T00:00:00Z',
+          job: { id: 7, title: 'Backend Developer', description: '', location: 'Montreal', category: 'Engineering', deadline: null, status: 'open', archivedAt: null },
+        },
+        {
+          jobId: 8,
+          savedAt: '2026-12-01T00:00:00Z',
+          job: { id: 8, title: 'QA Analyst', description: '', location: null, category: null, deadline: null, status: 'closed', archivedAt: null },
+        },
+      ],
+    });
+    http.expectOne(`${API_BASE}/profile`).flush({ profile: {} });
+    await render();
+
+    const items = Array.from(el().querySelectorAll('.resume-item'));
+    expect(items).toHaveLength(2);
+    expect(items[0].textContent).toContain('Backend Developer');
+    expect(items[0].textContent).toContain('Montreal');
+    expect(items[0].textContent).toContain('Engineering');
+    expect(items[0].querySelector('.badge')).toBeNull();
+    expect(items[1].querySelector('.badge')?.textContent).toBe('Closed');
+  });
+
+  it('removing a saved job DELETEs /saved-jobs/:id and drops it from the list', async () => {
+    await openProfile();
+    http.expectOne(`${API_BASE}/saved-jobs`).flush({
+      savedJobs: [
+        {
+          jobId: 7,
+          savedAt: '2026-12-01T00:00:00Z',
+          job: { id: 7, title: 'Backend Developer', description: '', location: null, category: null, deadline: null, status: 'open', archivedAt: null },
+        },
+      ],
+    });
+    http.expectOne(`${API_BASE}/profile`).flush({ profile: {} });
+    await render();
+
+    (el().querySelector('.resume-item button.btn-danger') as HTMLButtonElement).click();
+    http.expectOne({ method: 'DELETE', url: `${API_BASE}/saved-jobs/7` }).flush({});
+    await render();
+
+    expect(el().textContent).toContain('No saved jobs yet.');
+  });
+
+  it('a failed load shows the server error instead of the list', async () => {
+    await openProfile();
+    http.expectOne(`${API_BASE}/saved-jobs`).flush({ error: 'Server error' }, { status: 500, statusText: 'Server Error' });
+    http.expectOne(`${API_BASE}/profile`).flush({ profile: {} });
+    await render();
+
+    expect(el().querySelector('.alert-error')?.textContent).toContain('Server error');
+  });
+
+  it('falls back to a generic message when the server sends no error detail', async () => {
+    await openProfile();
+    http.expectOne(`${API_BASE}/saved-jobs`).flush(null, { status: 500, statusText: 'Server Error' });
+    http.expectOne(`${API_BASE}/profile`).flush({ profile: {} });
+    await render();
+
+    expect(el().querySelector('.alert-error')?.textContent).toContain('Could not load saved jobs.');
   });
 });
 
@@ -214,6 +322,7 @@ describe('Profile AI Feedback', () => {
 
     fixture.detectChanges();
     http.expectOne(`${API_BASE}/resumes`).flush({ resumes: [RESUME_A, RESUME_B] });
+    http.expectOne(`${API_BASE}/saved-jobs`).flush({ savedJobs: [] });
     http.expectOne(`${API_BASE}/profile`).flush({ profile: {} });
     await render();
   });

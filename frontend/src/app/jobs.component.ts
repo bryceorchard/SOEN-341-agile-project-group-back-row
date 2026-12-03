@@ -122,7 +122,10 @@ export class Jobs implements OnInit {
         next: (res) => {
           this.saved_ids.set(new Set(res.savedJobs.map((item) => item.jobId)));
         },
-        error: () => {},
+        // Not critical: the list still renders, just without which jobs are already saved.
+        error: () => {
+          /* ignore */
+        },
       });
   }
 
