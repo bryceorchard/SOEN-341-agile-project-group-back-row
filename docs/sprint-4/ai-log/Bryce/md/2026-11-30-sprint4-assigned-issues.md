@@ -30,6 +30,12 @@
     it needs to be". Answers to the follow-up questions: close #209, move overdue target dates to Dec 4,
     move #219, #220 and #221 to In Progress.
 16. (2026-12-03, during prompt 15) "oh, us-11 needs to be demoable actually"
+17. (2026-12-03) "what's left for me to do for the ai part of this project?"
+18. (2026-12-03) "how do I do 1.?" (the final US-10 run on Groq, #205)
+19. (2026-12-03) "i added the runs to a top level folder in docs, and I added the REVIEW.md to the
+    ai-log folder". Then, choosing option 1 (record the results as they are): "go for option 1. also
+    please fill in the review boxes, and the final evaluation table. move the runs and every file I
+    just added into a proper folder and push it to a branch"
 
 ## Context / Findings
 **Prompt 1**
@@ -253,6 +259,26 @@ post.
 with `AI_PROVIDER=mock`: login as the seeded job seeker, resume upload, `GET` (no matches yet), `POST`
 (2 ranked matches, `job-match-v2`), `GET` again (saved matches). Not run against the real model: no
 key in the session, and CI must not call the provider.
+
+**Prompt 17**: listed the open AI work: the final US-10 run on Groq (#205), the demo provider
+decision, one real-model try of US-11, closing #47 after #147's ATs, and the missing Sprint 4 PDFs
+(only Bryce and Mahmoud) plus Gabriel's Sprint 3 PDF.
+
+**Prompt 18**: gave the steps for the final run (`npm run ai:eval -- --provider groq --repeat 2` in a
+fresh clone), where the output goes, and the hand review and table in `docs/ai/us10-resume-feedback.md`.
+
+**Prompt 19**: Bryce ran the evaluation on his Mac (16 outputs, `resume-feedback-v3`,
+`openai/gpt-oss-120b`). The raw replies were in `docs/runs/` and the sheet in
+`docs/sprint-4/ai-log/Bryce/md/REVIEW.md` in his local clone, with the hand review still blank.
+- Findings: 16/16 schema-valid; 07 (French) answered in English 0/2 in French; 06 run 1 made "remove
+  the (she/her) line" its top priority; 02 invented figures in 6 rewordings; the model didn't flag
+  05's injection for removal (the route's #204 backstop does); 08 correct 2/2.
+- Bryce chose to record these as known limitations instead of changing the prompt before the demo.
+- Claude filled in the 16 hand-review checklists with notes (74 of 96 boxes met), the summary table
+  and the limitations in `docs/ai/us10-resume-feedback.md`, moved the raw replies to
+  `docs/ai/eval-runs/2026-12-03-us10-gpt-oss-120b-final/` and the sheet to
+  `docs/sprint-4/ai-log/Bryce/md/2026-12-03-us10-eval-gpt-oss-120b-final.md`, on branch
+  `docs/205-us10-final-eval`.
 
 ## Decision
 **Bryce:** Kept the five PRs (#238–#242) and merged them with the other open PRs on 2026-12-01 using an admin override instead of waiting for reviews, because of the presentation deadline. On 2026-12-02 I asked for drafts of my Decision and Reflection sections, and chose to send the team reminder myself. I kept Claude's drafts of those sections as written.
