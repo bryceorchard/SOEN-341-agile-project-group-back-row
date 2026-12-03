@@ -1,0 +1,87 @@
+.matches-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.resume-picker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.resume-picker label {
+  font-weight: 500;
+}
+
+/* AI job matching (US-11, #54) */
+.matches-status {
+  margin: 0 0 8px;
+  color: var(--text-muted);
+}
+
+.matches-notice {
+  margin: 0 0 12px;
+  font-size: 0.86rem;
+}
+
+.matches-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.resume-meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.match-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.match-card {
+  display: block;
+}
+
+.match-score-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+}
+
+.match-score-bar {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  overflow: hidden;
+}
+
+.match-score-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primary-light);
+}
+
+.match-score-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+  white-space: nowrap;
+}
+
+.match-reason {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
