@@ -86,7 +86,7 @@ npm start
 
 ### Configuration
 
-The backend reads these environment variables (all optional in development). Put them in `backend/.env` (copy `backend/.env.example`): `npm start`, `npm run dev` and `npm run ai:eval` load it automatically; `npm test` does not.
+The backend reads these environment variables (all optional in development). Put them in `backend/.env` (copy `backend/.env.example`): `npm start`, `npm run dev`, `npm run ai:eval` and `npm run ai:eval:matches` load it automatically; `npm test` does not.
 
 - `PORT` — API port (default `3000`)
 - `CORS_ORIGIN` — allowed frontend origin (default `http://localhost:4200`)
@@ -142,7 +142,8 @@ SOEN-341-agile-project-group-back-row/
 │   │   ├── migrate.js                 # npm run db:migrate
 │   │   └── seed.js                    # npm run db:seed (demo users, profiles, jobs, applications)
 │   ├── scripts/
-│   │   └── eval-resume-feedback.js    # npm run ai:eval: runs the AI feedback evaluation set (#141)
+│   │   ├── eval-resume-feedback.js    # npm run ai:eval: runs the AI feedback evaluation set (#141)
+│   │   └── eval-job-matches.js        # npm run ai:eval:matches: runs the AI job-matching evaluation set (#54)
 │   ├── src/
 │   │   ├── ai/                        # AI resume feedback: prompt, response schema, output checks (#141)
 │   │   ├── routes/                    # auth, profile, resumes, jobs, applications, notifications, resume feedback

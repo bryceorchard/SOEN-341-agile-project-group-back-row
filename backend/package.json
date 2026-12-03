@@ -13,7 +13,8 @@
     "test": "node --test test/*.test.js",
     "test:coverage": "node --test --experimental-test-coverage --test-coverage-exclude=\"test/**\" test/*.test.js",
     "test:lcov": "node -e \"require('fs').mkdirSync('coverage',{recursive:true})\" && node --test --experimental-test-coverage --test-coverage-exclude=\"test/**\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info test/*.test.js",
-    "ai:eval": "node --env-file-if-exists=.env scripts/eval-resume-feedback.js"
+    "ai:eval": "node --env-file-if-exists=.env scripts/eval-resume-feedback.js",
+    "ai:eval:matches": "node --env-file-if-exists=.env scripts/eval-job-matches.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
