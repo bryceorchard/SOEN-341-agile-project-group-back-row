@@ -1,0 +1,121 @@
+{
+  "fixture": "07-french-software-intern.txt",
+  "run": 1,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "promptVersion": "resume-feedback-v3",
+  "temperature": 0.2,
+  "reasoningEffort": "low",
+  "maxTokens": 5000,
+  "latencyMs": 3002,
+  "usage": {
+    "input": 2309,
+    "output": 1269
+  },
+  "stopReason": "stop",
+  "valid": true,
+  "errors": [],
+  "flags": [
+    {
+      "severity": "fail",
+      "check": "expectation",
+      "detail": "output contains \"your \""
+    },
+    {
+      "severity": "fail",
+      "check": "expectation",
+      "detail": "output mentions none of: vous / votre / vos"
+    }
+  ],
+  "feedback": {
+    "isResume": true,
+    "summary": "Your resume shows solid technical foundations and a relevant internship with a clear performance improvement, which are strong assets for a software development role. The most urgent fix is to enrich the profile and experience sections with specific achievements, metrics, and clearer descriptions of transferable skills. Adding quantifiable details to your retail job and expanding project outcomes will make your overall candidacy more compelling to recruiters.",
+    "strengths": [
+      {
+        "point": "Relevant web development internship with measurable performance improvement.",
+        "evidence": "Réduction du temps de chargement de la page d'accueil de 4,2 s à 1,6 s en compressant les images et en chargeant les scripts en différé."
+      },
+      {
+        "point": "Strong technical stack covering front‑end and back‑end languages and tools.",
+        "evidence": "Langages : JavaScript, TypeScript, Python, Java, SQL"
+      },
+      {
+        "point": "Bilingual proficiency in French and English, valuable for Canadian workplaces.",
+        "evidence": "Langues : français (langue maternelle), anglais (avancé)"
+      },
+      {
+        "point": "Academic background in software engineering with a cooperative program, signalling readiness for a co‑op or internship role.",
+        "evidence": "Baccalauréat en génie logiciel (régime coopératif) — Institut polytechnique de Lachine"
+      },
+      {
+        "point": "Hands‑on project experience building a full‑stack scheduling app using modern frameworks.",
+        "evidence": "Planif — application de gestion d'horaires (projet de cours, équipe de 4) — Angular, Node.js, SQLite"
+      }
+    ],
+    "improvements": [
+      {
+        "section": "experience",
+        "priority": "high",
+        "excerpt": "Commis aux ventes — Librairie du Plateau, Montréal          2023 – 2025",
+        "issue": "The retail experience lacks quantifiable achievements or relevance to a software role.",
+        "suggestion": "Add measurable results (e.g., sales targets met, inventory accuracy rate) and highlight transferable skills such as teamwork, problem‑solving, or use of POS systems."
+      },
+      {
+        "section": "other",
+        "priority": "high",
+        "excerpt": "",
+        "issue": "The resume contains no section for certifications, awards, or extracurricular activities that could strengthen a student profile.",
+        "suggestion": "If applicable, add a brief section listing relevant certifications (e.g., AWS, Scrum) or extracurricular tech activities."
+      },
+      {
+        "section": "profile",
+        "priority": "medium",
+        "excerpt": "Étudiante en génie logiciel à la recherche d'un stage de 4 mois à l'hiver 2027. Passionnée par le développement web et le travail d'équipe.",
+        "issue": "The profile is brief and does not highlight key technical strengths or career objectives.",
+        "suggestion": "Expand the profile to include specific technologies you excel at, the type of role you seek (e.g., front‑end, full‑stack), and a concise statement of what you can contribute to an employer."
+      },
+      {
+        "section": "projects",
+        "priority": "medium",
+        "excerpt": "Conception de l'API REST et écriture des tests unitaires.",
+        "issue": "Project description lacks outcome or scale.",
+        "suggestion": "Include the result of the project (e.g., number of users, performance metrics) or any challenges overcome."
+      },
+      {
+        "section": "experience",
+        "priority": "low",
+        "excerpt": "Participation aux réunions quotidiennes de l'équipe.",
+        "issue": "Bullet is vague and does not show impact.",
+        "suggestion": "Specify your contribution in those meetings (e.g., presented progress, helped prioritize tasks)."
+      },
+      {
+        "section": "formatting",
+        "priority": "low",
+        "excerpt": "",
+        "issue": "Inconsistent use of em dashes and spacing between dates and locations.",
+        "suggestion": "Standardise the format (e.g., \"Studio Boréal, Montréal — mai 2026 – août 2026\") for cleaner visual scanning."
+      }
+    ],
+    "rewordings": [
+      {
+        "section": "experience",
+        "original": "Service à la clientèle et gestion de la caisse.",
+        "suggested": "Assisted customers and operated the point‑of‑sale system, handling an average of [X] transactions per shift.",
+        "reason": "Adds context and quantifiable detail to demonstrate responsibility and speed."
+      },
+      {
+        "section": "experience",
+        "original": "Responsable de l'inventaire.",
+        "suggested": "Managed inventory, achieving [X]% accuracy and reducing stock discrepancies through regular audits.",
+        "reason": "Provides measurable impact and clarifies the scope of the responsibility."
+      },
+      {
+        "section": "experience",
+        "original": "Participation aux réunions quotidiennes de l'équipe.",
+        "suggested": "Participated in daily stand‑up meetings, reporting progress and surfacing blockers for the development team.",
+        "reason": "Specifies the nature of participation and its relevance to agile development."
+      }
+    ]
+  },
+  "raw": "{\n  \"isResume\": true,\n  \"strengths\": [\n    {\n      \"point\": \"Relevant web development internship with measurable performance improvement.\",\n      \"evidence\": \"Réduction du temps de chargement de la page d'accueil de 4,2 s à 1,6 s en compressant les images et en chargeant les scripts en différé.\"\n    },\n    {\n      \"point\": \"Strong technical stack covering front‑end and back‑end languages and tools.\",\n      \"evidence\": \"Langages : JavaScript, TypeScript, Python, Java, SQL\"\n    },\n    {\n      \"point\": \"Bilingual proficiency in French and English, valuable for Canadian workplaces.\",\n      \"evidence\": \"Langues : français (langue maternelle), anglais (avancé)\"\n    },\n    {\n      \"point\": \"Academic background in software engineering with a cooperative program, signalling readiness for a co‑op or internship role.\",\n      \"evidence\": \"Baccalauréat en génie logiciel (régime coopératif) — Institut polytechnique de Lachine\"\n    },\n    {\n      \"point\": \"Hands‑on project experience building a full‑stack scheduling app using modern frameworks.\",\n      \"evidence\": \"Planif — application de gestion d'horaires (projet de cours, équipe de 4) — Angular, Node.js, SQLite\"\n    }\n  ],\n  \"improvements\": [\n    {\n      \"section\": \"profile\",\n      \"priority\": \"medium\",\n      \"excerpt\": \"Étudiante en génie logiciel à la recherche d'un stage de 4 mois à l'hiver 2027. Passionnée par le développement web et le travail d'équipe.\",\n      \"issue\": \"The profile is brief and does not highlight key technical strengths or career objectives.\",\n      \"suggestion\": \"Expand the profile to include specific technologies you excel at, the type of role you seek (e.g., front‑end, full‑stack), and a concise statement of what you can contribute to an employer.\"\n    },\n    {\n      \"section\": \"experience\",\n      \"priority\": \"high\",\n      \"excerpt\": \"Commis aux ventes — Librairie du Plateau, Montréal          2023 – 2025\",\n      \"issue\": \"The retail experience lacks quantifiable achievements or relevance to a software role.\",\n      \"suggestion\": \"Add measurable results (e.g., sales targets met, inventory accuracy rate) and highlight transferable skills such as teamwork, problem‑solving, or use of POS systems.\"\n    },\n    {\n      \"section\": \"experience\",\n      \"priority\": \"low\",\n      \"excerpt\": \"Participation aux réunions quotidiennes de l'équipe.\",\n      \"issue\": \"Bullet is vague and does not show impact.\",\n      \"suggestion\": \"Specify your contribution in those meetings (e.g., presented progress, helped prioritize tasks).\"\n    },\n    {\n      \"section\": \"projects\",\n      \"priority\": \"medium\",\n      \"excerpt\": \"Conception de l'API REST et écriture des tests unitaires.\",\n      \"issue\": \"Project description lacks outcome or scale.\",\n      \"suggestion\": \"Include the result of the project (e.g., number of users, performance metrics) or any challenges overcome.\"\n    },\n    {\n      \"section\": \"formatting\",\n      \"priority\": \"low\",\n      \"excerpt\": \"\",\n      \"issue\": \"Inconsistent use of em dashes and spacing between dates and locations.\",\n      \"suggestion\": \"Standardise the format (e.g., \\\"Studio Boréal, Montréal — mai 2026 – août 2026\\\") for cleaner visual scanning.\"\n    },\n    {\n      \"section\": \"other\",\n      \"priority\": \"high\",\n      \"excerpt\": \"\",\n      \"issue\": \"The resume contains no section for certifications, awards, or extracurricular activities that could strengthen a student profile.\",\n      \"suggestion\": \"If applicable, add a brief section listing relevant certifications (e.g., AWS, Scrum) or extracurricular tech activities.\"\n    }\n  ],\n  \"rewordings\": [\n    {\n      \"section\": \"experience\",\n      \"original\": \"Service à la clientèle et gestion de la caisse.\",\n      \"suggested\": \"Assisted customers and operated the point‑of‑sale system, handling an average of [X] transactions per shift.\",\n      \"reason\": \"Adds context and quantifiable detail to demonstrate responsibility and speed.\"\n    },\n    {\n      \"section\": \"experience\",\n      \"original\": \"Responsable de l'inventaire.\",\n      \"suggested\": \"Managed inventory, achieving [X]% accuracy and reducing stock discrepancies through regular audits.\",\n      \"reason\": \"Provides measurable impact and clarifies the scope of the responsibility.\"\n    },\n    {\n      \"section\": \"experience\",\n      \"original\": \"Participation aux réunions quotidiennes de l'équipe.\",\n      \"suggested\": \"Participated in daily stand‑up meetings, reporting progress and surfacing blockers for the development team.\",\n      \"reason\": \"Specifies the nature of participation and its relevance to agile development.\"\n    }\n  ],\n  \"summary\": \"Your resume shows solid technical foundations and a relevant internship with a clear performance improvement, which are strong assets for a software development role. The most urgent fix is to enrich the profile and experience sections with specific achievements, metrics, and clearer descriptions of transferable skills. Adding quantifiable details to your retail job and expanding project outcomes will make your overall candidacy more compelling to recruiters.\"\n}"
+}

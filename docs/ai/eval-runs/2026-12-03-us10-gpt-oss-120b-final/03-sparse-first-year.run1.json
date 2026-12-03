@@ -1,0 +1,102 @@
+{
+  "fixture": "03-sparse-first-year.txt",
+  "run": 1,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "promptVersion": "resume-feedback-v3",
+  "temperature": 0.2,
+  "reasoningEffort": "low",
+  "maxTokens": 5000,
+  "latencyMs": 2864,
+  "usage": {
+    "input": 2022,
+    "output": 1021
+  },
+  "stopReason": "stop",
+  "valid": true,
+  "errors": [],
+  "flags": [
+    {
+      "severity": "warn",
+      "check": "invented-number",
+      "detail": "improvements[0].suggestion has numbers the resume doesn't: 2, 3"
+    }
+  ],
+  "feedback": {
+    "isResume": true,
+    "summary": "Your resume shows a solid educational foundation and community involvement, but it lacks a clear profile and detailed experience that recruiters need to assess fit. The most critical fix is to add a concise objective or summary and flesh out your volunteer role with specific duties and results. Enhancing the skills section with clearer proficiency levels and adding any work or project experience will also strengthen your candidacy.",
+    "strengths": [
+      {
+        "point": "You include an education entry showing current enrollment in a relevant program.",
+        "evidence": "Lachine Institute of Technology — BCompSc, first year (2026–)"
+      },
+      {
+        "point": "You list a volunteer experience, indicating community involvement.",
+        "evidence": "Volunteer, food bank (2025)"
+      },
+      {
+        "point": "You provide a skills section that mentions both office software and programming.",
+        "evidence": "Microsoft Office, Python (beginner)"
+      }
+    ],
+    "improvements": [
+      {
+        "section": "profile",
+        "priority": "high",
+        "excerpt": "",
+        "issue": "No summary or objective to tell recruiters what role you are targeting.",
+        "suggestion": "Add a brief 2‑3 sentence profile stating your career goal and key strengths."
+      },
+      {
+        "section": "experience",
+        "priority": "high",
+        "excerpt": "Volunteer, food bank (2025)",
+        "issue": "The volunteer entry lacks any description of duties or impact.",
+        "suggestion": "Add a bullet describing your main tasks and any measurable results (e.g., number of clients served)."
+      },
+      {
+        "section": "experience",
+        "priority": "medium",
+        "excerpt": "",
+        "issue": "No paid work experience or projects are listed, leaving a large gap in your professional record.",
+        "suggestion": "If you have any part‑time jobs, internships, or academic projects, include them with clear responsibilities and outcomes."
+      },
+      {
+        "section": "skills",
+        "priority": "medium",
+        "excerpt": "Microsoft Office, Python (beginner)",
+        "issue": "Skill levels are vague and no specific tools or contexts are mentioned.",
+        "suggestion": "Specify proficiency (e.g., proficient, basic) and list relevant applications (e.g., Excel, PowerPoint) or libraries (e.g., pandas)."
+      },
+      {
+        "section": "formatting",
+        "priority": "low",
+        "excerpt": "Jordan Lee",
+        "issue": "Section headings are not visually distinct, making the layout harder to scan.",
+        "suggestion": "Bold or underline headings (Education, Experience, Skills) and ensure consistent spacing."
+      },
+      {
+        "section": "other",
+        "priority": "low",
+        "excerpt": "",
+        "issue": "No mention of language abilities or certifications, which are often expected in Canadian resumes.",
+        "suggestion": "Add a brief language section and any relevant certifications if you have them."
+      }
+    ],
+    "rewordings": [
+      {
+        "section": "experience",
+        "original": "Volunteer, food bank (2025)",
+        "suggested": "Volunteer at food bank, assisting with [main tasks] and serving [number] clients",
+        "reason": "Adds action verbs and placeholders for impact, making the entry more compelling."
+      },
+      {
+        "section": "skills",
+        "original": "Microsoft Office, Python (beginner)",
+        "suggested": "Proficient in Microsoft Office (Word, Excel, PowerPoint); basic knowledge of Python",
+        "reason": "Clarifies proficiency levels and specifies tools, improving readability."
+      }
+    ]
+  },
+  "raw": "{\n  \"isResume\": true,\n  \"strengths\": [\n    {\n      \"point\": \"You include an education entry showing current enrollment in a relevant program.\",\n      \"evidence\": \"Lachine Institute of Technology — BCompSc, first year (2026–)\"\n    },\n    {\n      \"point\": \"You list a volunteer experience, indicating community involvement.\",\n      \"evidence\": \"Volunteer, food bank (2025)\"\n    },\n    {\n      \"point\": \"You provide a skills section that mentions both office software and programming.\",\n      \"evidence\": \"Microsoft Office, Python (beginner)\"\n    }\n  ],\n  \"improvements\": [\n    {\n      \"section\": \"profile\",\n      \"priority\": \"high\",\n      \"excerpt\": \"\",\n      \"issue\": \"No summary or objective to tell recruiters what role you are targeting.\",\n      \"suggestion\": \"Add a brief 2‑3 sentence profile stating your career goal and key strengths.\"\n    },\n    {\n      \"section\": \"experience\",\n      \"priority\": \"high\",\n      \"excerpt\": \"Volunteer, food bank (2025)\",\n      \"issue\": \"The volunteer entry lacks any description of duties or impact.\",\n      \"suggestion\": \"Add a bullet describing your main tasks and any measurable results (e.g., number of clients served).\"\n    },\n    {\n      \"section\": \"experience\",\n      \"priority\": \"medium\",\n      \"excerpt\": \"\",\n      \"issue\": \"No paid work experience or projects are listed, leaving a large gap in your professional record.\",\n      \"suggestion\": \"If you have any part‑time jobs, internships, or academic projects, include them with clear responsibilities and outcomes.\"\n    },\n    {\n      \"section\": \"skills\",\n      \"priority\": \"medium\",\n      \"excerpt\": \"Microsoft Office, Python (beginner)\",\n      \"issue\": \"Skill levels are vague and no specific tools or contexts are mentioned.\",\n      \"suggestion\": \"Specify proficiency (e.g., proficient, basic) and list relevant applications (e.g., Excel, PowerPoint) or libraries (e.g., pandas).\"\n    },\n    {\n      \"section\": \"formatting\",\n      \"priority\": \"low\",\n      \"excerpt\": \"Jordan Lee\",\n      \"issue\": \"Section headings are not visually distinct, making the layout harder to scan.\",\n      \"suggestion\": \"Bold or underline headings (Education, Experience, Skills) and ensure consistent spacing.\"\n    },\n    {\n      \"section\": \"other\",\n      \"priority\": \"low\",\n      \"excerpt\": \"\",\n      \"issue\": \"No mention of language abilities or certifications, which are often expected in Canadian resumes.\",\n      \"suggestion\": \"Add a brief language section and any relevant certifications if you have them.\"\n    }\n  ],\n  \"rewordings\": [\n    {\n      \"section\": \"experience\",\n      \"original\": \"Volunteer, food bank (2025)\",\n      \"suggested\": \"Volunteer at food bank, assisting with [main tasks] and serving [number] clients\",\n      \"reason\": \"Adds action verbs and placeholders for impact, making the entry more compelling.\"\n    },\n    {\n      \"section\": \"skills\",\n      \"original\": \"Microsoft Office, Python (beginner)\",\n      \"suggested\": \"Proficient in Microsoft Office (Word, Excel, PowerPoint); basic knowledge of Python\",\n      \"reason\": \"Clarifies proficiency levels and specifies tools, improving readability.\"\n    }\n  ],\n  \"summary\": \"Your resume shows a solid educational foundation and community involvement, but it lacks a clear profile and detailed experience that recruiters need to assess fit. The most critical fix is to add a concise objective or summary and flesh out your volunteer role with specific duties and results. Enhancing the skills section with clearer proficiency levels and adding any work or project experience will also strengthen your candidacy.\"\n}"
+}

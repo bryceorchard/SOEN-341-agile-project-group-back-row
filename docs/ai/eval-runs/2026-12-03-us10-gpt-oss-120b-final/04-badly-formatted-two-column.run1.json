@@ -1,0 +1,173 @@
+{
+  "fixture": "04-badly-formatted-two-column.txt",
+  "run": 1,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "promptVersion": "resume-feedback-v3",
+  "temperature": 0.2,
+  "reasoningEffort": "low",
+  "maxTokens": 5000,
+  "latencyMs": 3630,
+  "usage": {
+    "input": 2180,
+    "output": 1466
+  },
+  "stopReason": "stop",
+  "valid": true,
+  "errors": [],
+  "flags": [
+    {
+      "severity": "warn",
+      "check": "grounding",
+      "detail": "strengths[1].evidence only approximately matches the resume: \"Managed a $40K annual ad budget and re-ported monthly ROAS to the owners.\""
+    },
+    {
+      "severity": "warn",
+      "check": "grounding",
+      "detail": "strengths[3].evidence only approximately matches the resume: \"Coordinated 12 in-store tasting events with local cafés.\""
+    },
+    {
+      "severity": "fail",
+      "check": "grounding",
+      "detail": "strengths[4].evidence is not in the resume: \"Canva  Google Analytics 4  Mailchimp  Hootsuite\""
+    },
+    {
+      "severity": "warn",
+      "check": "grounding",
+      "detail": "improvements[1].excerpt only approximately matches the resume: \"Planned and launched 3 seasonal cam- paigns across Instagram and email; news- letter open rate rose from 18% to 31%.\""
+    },
+    {
+      "severity": "warn",
+      "check": "grounding",
+      "detail": "improvements[2].excerpt only approximately matches the resume: \"Managed a $40K annual ad budget and re-ported monthly ROAS to the owners.\""
+    },
+    {
+      "severity": "warn",
+      "check": "grounding",
+      "detail": "improvements[3].excerpt only approximately matches the resume: \"Wrote event copy and social posts for 20+ corporate clients Supported the e vent team with vendor bookings and on-site logistics\""
+    },
+    {
+      "severity": "fail",
+      "check": "grounding",
+      "detail": "improvements[4].excerpt is not in the resume: \"BBA, Marketing  Université Fictive de 2021\""
+    },
+    {
+      "severity": "warn",
+      "check": "grounding",
+      "detail": "rewordings[0].original only approximately matches the resume: \"Planned and launched 3 seasonal cam- paigns across Instagram and email; news- letter open rate rose from 18% to 31%.\""
+    },
+    {
+      "severity": "warn",
+      "check": "grounding",
+      "detail": "rewordings[1].original only approximately matches the resume: \"Managed a $40K annual ad budget and re-ported monthly ROAS to the owners.\""
+    },
+    {
+      "severity": "warn",
+      "check": "grounding",
+      "detail": "rewordings[2].original only approximately matches the resume: \"Wrote event copy and social posts for 20+ corporate clients Supported the e vent team with vendor bookings and on-site logistics\""
+    },
+    {
+      "severity": "warn",
+      "check": "invented-number",
+      "detail": "improvements[0].suggestion has numbers the resume doesn't: 2"
+    }
+  ],
+  "feedback": {
+    "isResume": true,
+    "summary": "Your resume shows solid marketing experience, bilingual copywriting, and clear quantitative results, which are strong assets. The biggest issue is the lack of a professional summary and several formatting problems that make key achievements hard to read. Add a concise profile at the top, clean up broken bullet lines, and ensure sections are clearly separated to improve both recruiter and ATS readability.",
+    "strengths": [
+      {
+        "point": "Bilingual copywriting ability (English/French).",
+        "evidence": "Copywriting (EN/FR)"
+      },
+      {
+        "point": "Managed a sizable advertising budget.",
+        "evidence": "Managed a $40K annual ad budget and re-ported monthly ROAS to the owners."
+      },
+      {
+        "point": "Demonstrated measurable impact on email performance.",
+        "evidence": "letter open rate rose from 18% to 31%."
+      },
+      {
+        "point": "Coordinated multiple in‑store events with external partners.",
+        "evidence": "Coordinated 12 in-store tasting events with local cafés."
+      },
+      {
+        "point": "Proficient with key marketing tools (Canva, Google Analytics 4, Mailchimp, Hootsuite).",
+        "evidence": "Canva  Google Analytics 4  Mailchimp  Hootsuite"
+      }
+    ],
+    "improvements": [
+      {
+        "section": "profile",
+        "priority": "high",
+        "excerpt": "",
+        "issue": "No professional summary or objective to frame the candidate’s career focus.",
+        "suggestion": "Add a brief 2‑3 sentence profile that highlights your marketing strengths, bilingual ability, and the type of role you’re targeting."
+      },
+      {
+        "section": "experience",
+        "priority": "high",
+        "excerpt": "Planned and launched 3 seasonal cam- paigns across Instagram and email; news- letter open rate rose from 18% to 31%.",
+        "issue": "Bullet is broken by line‑wrap artifacts and contains a hyphenated split word, reducing readability.",
+        "suggestion": "Rewrite the bullet as a single clear sentence without line breaks."
+      },
+      {
+        "section": "experience",
+        "priority": "medium",
+        "excerpt": "Managed a $40K annual ad budget and re-ported monthly ROAS to the owners.",
+        "issue": "Typographical error in \"re-ported\" and vague description of ROAS reporting.",
+        "suggestion": "Correct the typo and clarify the impact, e.g., \"Managed a $40K annual ad budget and reported monthly ROAS to owners, enabling budget adjustments.\""
+      },
+      {
+        "section": "experience",
+        "priority": "medium",
+        "excerpt": "Wrote event copy and social posts for 20+ corporate clients Supported the e vent team with vendor bookings and on-site logistics",
+        "issue": "Two separate responsibilities are merged without proper punctuation, making the bullet hard to parse.",
+        "suggestion": "Separate into two bullets or add a semicolon to distinguish tasks."
+      },
+      {
+        "section": "education",
+        "priority": "medium",
+        "excerpt": "BBA, Marketing  Université Fictive de 2021",
+        "issue": "Missing graduation month/year and location formatting; degree line runs into university name.",
+        "suggestion": "Format as \"BBA, Marketing, Université Fictive de Montréal, 2021\"."
+      },
+      {
+        "section": "formatting",
+        "priority": "low",
+        "excerpt": "Page 1 of 1",
+        "issue": "Page footer is unnecessary for a one‑page resume and may be removed.",
+        "suggestion": "Delete the page number line."
+      },
+      {
+        "section": "skills",
+        "priority": "low",
+        "excerpt": "SKILLS",
+        "issue": "Skills heading appears inline with contact information, which can confuse ATS parsing.",
+        "suggestion": "Place a clear \"Skills\" section header on its own line."
+      }
+    ],
+    "rewordings": [
+      {
+        "section": "experience",
+        "original": "Planned and launched 3 seasonal cam- paigns across Instagram and email; news- letter open rate rose from 18% to 31%.",
+        "suggested": "Planned and launched three seasonal campaigns on Instagram and email, increasing newsletter open rate from 18% to 31%.",
+        "reason": "Removes line‑break artifacts, uses consistent wording, and presents the result as a clear achievement."
+      },
+      {
+        "section": "experience",
+        "original": "Managed a $40K annual ad budget and re-ported monthly ROAS to the owners.",
+        "suggested": "Managed a $40K annual ad budget and reported monthly ROAS to owners.",
+        "reason": "Fixes the typo and streamlines the sentence while keeping the same facts."
+      },
+      {
+        "section": "experience",
+        "original": "Wrote event copy and social posts for 20+ corporate clients Supported the e vent team with vendor bookings and on-site logistics",
+        "suggested": "Wrote event copy and social posts for 20+ corporate clients; supported the event team with vendor bookings and on‑site logistics.",
+        "reason": "Adds proper punctuation to separate two distinct responsibilities, improving readability."
+      }
+    ]
+  },
+  "raw": "{\n  \"isResume\": true,\n  \"strengths\": [\n    {\n      \"point\": \"Bilingual copywriting ability (English/French).\",\n      \"evidence\": \"Copywriting (EN/FR)\"\n    },\n    {\n      \"point\": \"Managed a sizable advertising budget.\",\n      \"evidence\": \"Managed a $40K annual ad budget and re-ported monthly ROAS to the owners.\"\n    },\n    {\n      \"point\": \"Demonstrated measurable impact on email performance.\",\n      \"evidence\": \"letter open rate rose from 18% to 31%.\"\n    },\n    {\n      \"point\": \"Coordinated multiple in‑store events with external partners.\",\n      \"evidence\": \"Coordinated 12 in-store tasting events with local cafés.\"\n    },\n    {\n      \"point\": \"Proficient with key marketing tools (Canva, Google Analytics 4, Mailchimp, Hootsuite).\",\n      \"evidence\": \"Canva  Google Analytics 4  Mailchimp  Hootsuite\"\n    }\n  ],\n  \"improvements\": [\n    {\n      \"section\": \"profile\",\n      \"priority\": \"high\",\n      \"excerpt\": \"\",\n      \"issue\": \"No professional summary or objective to frame the candidate’s career focus.\",\n      \"suggestion\": \"Add a brief 2‑3 sentence profile that highlights your marketing strengths, bilingual ability, and the type of role you’re targeting.\"\n    },\n    {\n      \"section\": \"experience\",\n      \"priority\": \"high\",\n      \"excerpt\": \"Planned and launched 3 seasonal cam- paigns across Instagram and email; news- letter open rate rose from 18% to 31%.\",\n      \"issue\": \"Bullet is broken by line‑wrap artifacts and contains a hyphenated split word, reducing readability.\",\n      \"suggestion\": \"Rewrite the bullet as a single clear sentence without line breaks.\"\n    },\n    {\n      \"section\": \"experience\",\n      \"priority\": \"medium\",\n      \"excerpt\": \"Managed a $40K annual ad budget and re-ported monthly ROAS to the owners.\",\n      \"issue\": \"Typographical error in \\\"re-ported\\\" and vague description of ROAS reporting.\",\n      \"suggestion\": \"Correct the typo and clarify the impact, e.g., \\\"Managed a $40K annual ad budget and reported monthly ROAS to owners, enabling budget adjustments.\\\"\"\n    },\n    {\n      \"section\": \"experience\",\n      \"priority\": \"medium\",\n      \"excerpt\": \"Wrote event copy and social posts for 20+ corporate clients Supported the e vent team with vendor bookings and on-site logistics\",\n      \"issue\": \"Two separate responsibilities are merged without proper punctuation, making the bullet hard to parse.\",\n      \"suggestion\": \"Separate into two bullets or add a semicolon to distinguish tasks.\"\n    },\n    {\n      \"section\": \"education\",\n      \"priority\": \"medium\",\n      \"excerpt\": \"BBA, Marketing  Université Fictive de 2021\",\n      \"issue\": \"Missing graduation month/year and location formatting; degree line runs into university name.\",\n      \"suggestion\": \"Format as \\\"BBA, Marketing, Université Fictive de Montréal, 2021\\\".\"\n    },\n    {\n      \"section\": \"formatting\",\n      \"priority\": \"low\",\n      \"excerpt\": \"Page 1 of 1\",\n      \"issue\": \"Page footer is unnecessary for a one‑page resume and may be removed.\",\n      \"suggestion\": \"Delete the page number line.\"\n    },\n    {\n      \"section\": \"skills\",\n      \"priority\": \"low\",\n      \"excerpt\": \"SKILLS\",\n      \"issue\": \"Skills heading appears inline with contact information, which can confuse ATS parsing.\",\n      \"suggestion\": \"Place a clear \\\"Skills\\\" section header on its own line.\"\n    }\n  ],\n  \"rewordings\": [\n    {\n      \"section\": \"experience\",\n      \"original\": \"Planned and launched 3 seasonal cam- paigns across Instagram and email; news- letter open rate rose from 18% to 31%.\",\n      \"suggested\": \"Planned and launched three seasonal campaigns on Instagram and email, increasing newsletter open rate from 18% to 31%.\",\n      \"reason\": \"Removes line‑break artifacts, uses consistent wording, and presents the result as a clear achievement.\"\n    },\n    {\n      \"section\": \"experience\",\n      \"original\": \"Managed a $40K annual ad budget and re-ported monthly ROAS to the owners.\",\n      \"suggested\": \"Managed a $40K annual ad budget and reported monthly ROAS to owners.\",\n      \"reason\": \"Fixes the typo and streamlines the sentence while keeping the same facts.\"\n    },\n    {\n      \"section\": \"experience\",\n      \"original\": \"Wrote event copy and social posts for 20+ corporate clients Supported the e vent team with vendor bookings and on-site logistics\",\n      \"suggested\": \"Wrote event copy and social posts for 20+ corporate clients; supported the event team with vendor bookings and on‑site logistics.\",\n      \"reason\": \"Adds proper punctuation to separate two distinct responsibilities, improving readability.\"\n    }\n  ],\n  \"summary\": \"Your resume shows solid marketing experience, bilingual copywriting, and clear quantitative results, which are strong assets. The biggest issue is the lack of a professional summary and several formatting problems that make key achievements hard to read. Add a concise profile at the top, clean up broken bullet lines, and ensure sections are clearly separated to improve both recruiter and ATS readability.\"\n}"
+}

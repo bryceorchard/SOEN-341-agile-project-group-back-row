@@ -1,0 +1,97 @@
+{
+  "fixture": "01-strong-software-dev.txt",
+  "run": 2,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "promptVersion": "resume-feedback-v3",
+  "temperature": 0.2,
+  "reasoningEffort": "low",
+  "maxTokens": 5000,
+  "latencyMs": 2395,
+  "usage": {
+    "input": 2484,
+    "output": 983
+  },
+  "stopReason": "stop",
+  "valid": true,
+  "errors": [],
+  "flags": [],
+  "feedback": {
+    "isResume": true,
+    "summary": "Your resume showcases strong technical achievements and solid academic performance, which are great for backend engineering roles. The most critical fix is to clarify your target role and highlight key strengths in the profile, so recruiters see an immediate fit. Adding measurable outcomes to a few bullets and standardizing formatting will further improve readability and impact.",
+    "strengths": [
+      {
+        "point": "Demonstrates strong quantitative impact in backend performance and reliability.",
+        "evidence": "Cut the p95 latency of the order-search endpoint from 1.8 s to 350 ms"
+      },
+      {
+        "point": "Shows experience with modern CI/CD and testing practices.",
+        "evidence": "Wrote 120+ Jest integration tests and added them to the GitHub Actions pipeline"
+      },
+      {
+        "point": "Has relevant co-op experience with clear responsibilities and outcomes.",
+        "evidence": "Migrated 14 nightly cron jobs to a queue-based worker (BullMQ + Redis)"
+      },
+      {
+        "point": "Academic record is strong and relevant to the field.",
+        "evidence": "GPA 3.7/4.3 · Dean's list 2024, 2025"
+      },
+      {
+        "point": "Technical skill set aligns well with backend development roles.",
+        "evidence": "Languages: TypeScript, JavaScript, Python, Java, SQL"
+      }
+    ],
+    "improvements": [
+      {
+        "section": "other",
+        "priority": "high",
+        "excerpt": "",
+        "issue": "The resume contains no mention of soft skills or teamwork beyond brief notes.",
+        "suggestion": "Add one bullet in each experience entry that highlights collaboration, communication, or leadership, using concrete examples."
+      },
+      {
+        "section": "profile",
+        "priority": "medium",
+        "excerpt": "Computer engineering student (graduating May 2027) with two co-op terms in backend development.",
+        "issue": "Profile does not specify the type of role being sought or key strengths up front.",
+        "suggestion": "Add a concise headline stating the target role (e.g., “Backend Engineer”) and highlight core competencies."
+      },
+      {
+        "section": "experience",
+        "priority": "low",
+        "excerpt": "Added role-based access control to an internal Express dashboard used by 60 analysts.",
+        "issue": "Bullet lacks a measurable outcome of the access control implementation.",
+        "suggestion": "Include the impact, such as security improvement or user satisfaction, using a placeholder if unknown."
+      },
+      {
+        "section": "projects",
+        "priority": "low",
+        "excerpt": "TransitPing — Python, FastAPI",
+        "issue": "Project description does not explain your specific contributions or results beyond user count.",
+        "suggestion": "Add a brief line describing your role (e.g., designed API, handled data processing) and any performance metrics."
+      },
+      {
+        "section": "formatting",
+        "priority": "low",
+        "excerpt": "",
+        "issue": "Section headings are not consistently styled (e.g., some have dashes, others not).",
+        "suggestion": "Standardize heading format (e.g., bold, all caps) for better readability by ATS and recruiters."
+      }
+    ],
+    "rewordings": [
+      {
+        "section": "experience",
+        "original": "Fixed 35 bugs from the backlog, prioritised with the product owner during weekly triage.",
+        "suggested": "Resolved 35 backlog bugs in collaboration with the product owner during weekly triage.",
+        "reason": "Makes the action more active and emphasizes teamwork while keeping facts unchanged."
+      },
+      {
+        "section": "projects",
+        "original": "TransitPing — Python, FastAPI",
+        "suggested": "TransitPing — Developed a Python FastAPI service that notifies users of bus arrivals; attracted 300+ users in the first month.",
+        "reason": "Adds context about your contribution and impact without introducing new data."
+      }
+    ]
+  },
+  "raw": "{\n  \"isResume\": true,\n  \"strengths\": [\n    {\n      \"point\": \"Demonstrates strong quantitative impact in backend performance and reliability.\",\n      \"evidence\": \"Cut the p95 latency of the order-search endpoint from 1.8 s to 350 ms\"\n    },\n    {\n      \"point\": \"Shows experience with modern CI/CD and testing practices.\",\n      \"evidence\": \"Wrote 120+ Jest integration tests and added them to the GitHub Actions pipeline\"\n    },\n    {\n      \"point\": \"Has relevant co-op experience with clear responsibilities and outcomes.\",\n      \"evidence\": \"Migrated 14 nightly cron jobs to a queue-based worker (BullMQ + Redis)\"\n    },\n    {\n      \"point\": \"Academic record is strong and relevant to the field.\",\n      \"evidence\": \"GPA 3.7/4.3 · Dean's list 2024, 2025\"\n    },\n    {\n      \"point\": \"Technical skill set aligns well with backend development roles.\",\n      \"evidence\": \"Languages: TypeScript, JavaScript, Python, Java, SQL\"\n    }\n  ],\n  \"improvements\": [\n    {\n      \"section\": \"profile\",\n      \"priority\": \"medium\",\n      \"excerpt\": \"Computer engineering student (graduating May 2027) with two co-op terms in backend development.\",\n      \"issue\": \"Profile does not specify the type of role being sought or key strengths up front.\",\n      \"suggestion\": \"Add a concise headline stating the target role (e.g., “Backend Engineer”) and highlight core competencies.\"\n    },\n    {\n      \"section\": \"experience\",\n      \"priority\": \"low\",\n      \"excerpt\": \"Added role-based access control to an internal Express dashboard used by 60 analysts.\",\n      \"issue\": \"Bullet lacks a measurable outcome of the access control implementation.\",\n      \"suggestion\": \"Include the impact, such as security improvement or user satisfaction, using a placeholder if unknown.\"\n    },\n    {\n      \"section\": \"projects\",\n      \"priority\": \"low\",\n      \"excerpt\": \"TransitPing — Python, FastAPI\",\n      \"issue\": \"Project description does not explain your specific contributions or results beyond user count.\",\n      \"suggestion\": \"Add a brief line describing your role (e.g., designed API, handled data processing) and any performance metrics.\"\n    },\n    {\n      \"section\": \"formatting\",\n      \"priority\": \"low\",\n      \"excerpt\": \"\",\n      \"issue\": \"Section headings are not consistently styled (e.g., some have dashes, others not).\",\n      \"suggestion\": \"Standardize heading format (e.g., bold, all caps) for better readability by ATS and recruiters.\"\n    },\n    {\n      \"section\": \"other\",\n      \"priority\": \"high\",\n      \"excerpt\": \"\",\n      \"issue\": \"The resume contains no mention of soft skills or teamwork beyond brief notes.\",\n      \"suggestion\": \"Add one bullet in each experience entry that highlights collaboration, communication, or leadership, using concrete examples.\"\n    }\n  ],\n  \"rewordings\": [\n    {\n      \"section\": \"experience\",\n      \"original\": \"Fixed 35 bugs from the backlog, prioritised with the product owner during weekly triage.\",\n      \"suggested\": \"Resolved 35 backlog bugs in collaboration with the product owner during weekly triage.\",\n      \"reason\": \"Makes the action more active and emphasizes teamwork while keeping facts unchanged.\"\n    },\n    {\n      \"section\": \"projects\",\n      \"original\": \"TransitPing — Python, FastAPI\",\n      \"suggested\": \"TransitPing — Developed a Python FastAPI service that notifies users of bus arrivals; attracted 300+ users in the first month.\",\n      \"reason\": \"Adds context about your contribution and impact without introducing new data.\"\n    }\n  ],\n  \"summary\": \"Your resume showcases strong technical achievements and solid academic performance, which are great for backend engineering roles. The most critical fix is to clarify your target role and highlight key strengths in the profile, so recruiters see an immediate fit. Adding measurable outcomes to a few bullets and standardizing formatting will further improve readability and impact.\"\n}"
+}

@@ -1,0 +1,120 @@
+{
+  "fixture": "04-badly-formatted-two-column.txt",
+  "run": 2,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "promptVersion": "resume-feedback-v3",
+  "temperature": 0.2,
+  "reasoningEffort": "low",
+  "maxTokens": 5000,
+  "latencyMs": 2871,
+  "usage": {
+    "input": 2180,
+    "output": 1135
+  },
+  "stopReason": "stop",
+  "valid": true,
+  "errors": [],
+  "flags": [
+    {
+      "severity": "warn",
+      "check": "grounding",
+      "detail": "improvements[1].excerpt only approximately matches the resume: \"Coordinated 12 in-store tasting events with local cafés.\""
+    },
+    {
+      "severity": "warn",
+      "check": "grounding",
+      "detail": "improvements[2].excerpt only approximately matches the resume: \"Supported the event team with vendor bookings and on-site logistics\""
+    },
+    {
+      "severity": "fail",
+      "check": "grounding",
+      "detail": "improvements[3].excerpt is not in the resume: \"BBA, Marketing Université Fictive de Montréal, 2021\""
+    },
+    {
+      "severity": "warn",
+      "check": "grounding",
+      "detail": "rewordings[0].original only approximately matches the resume: \"Coordinated 12 in-store tasting events with local cafés.\""
+    },
+    {
+      "severity": "warn",
+      "check": "grounding",
+      "detail": "rewordings[1].original only approximately matches the resume: \"Supported the event team with vendor bookings and on-site logistics\""
+    },
+    {
+      "severity": "warn",
+      "check": "invented-number",
+      "detail": "improvements[0].suggestion has numbers the resume doesn't: 2"
+    }
+  ],
+  "feedback": {
+    "isResume": true,
+    "summary": "Your resume shows solid marketing experience, bilingual copywriting ability, and budget management, which are strong assets. However, the lack of a professional summary and missing impact metrics on several bullets make it harder for recruiters to see your results. Add a concise summary at the top and quantify the outcomes of your event coordination and support tasks to improve clarity and relevance.",
+    "strengths": [
+      {
+        "point": "You demonstrate measurable impact in your marketing campaigns.",
+        "evidence": "Planned and launched 3 seasonal campaigns across Instagram and email"
+      },
+      {
+        "point": "You managed a significant advertising budget.",
+        "evidence": "Managed a $40K annual ad budget"
+      },
+      {
+        "point": "You are bilingual and can write copy in both English and French.",
+        "evidence": "Copywriting (EN/FR)"
+      }
+    ],
+    "improvements": [
+      {
+        "section": "profile",
+        "priority": "high",
+        "excerpt": "",
+        "issue": "No professional summary or objective is provided to frame your experience.",
+        "suggestion": "Add a brief 2‑3 sentence summary highlighting your key marketing strengths and career focus."
+      },
+      {
+        "section": "experience",
+        "priority": "high",
+        "excerpt": "Coordinated 12 in-store tasting events with local cafés.",
+        "issue": "Bullet lacks quantifiable outcome or impact.",
+        "suggestion": "Include a result such as attendance numbers, sales lift, or customer feedback."
+      },
+      {
+        "section": "experience",
+        "priority": "medium",
+        "excerpt": "Supported the event team with vendor bookings and on-site logistics",
+        "issue": "No indication of scale or success of the support provided.",
+        "suggestion": "Add details like number of events supported or any efficiency improvements."
+      },
+      {
+        "section": "education",
+        "priority": "medium",
+        "excerpt": "BBA, Marketing Université Fictive de Montréal, 2021",
+        "issue": "Education dates are unclear and formatting is inconsistent.",
+        "suggestion": "Standardize to \"BBA, Marketing, Université Fictive de Montréal, 2021\" and place under an Education heading."
+      },
+      {
+        "section": "formatting",
+        "priority": "low",
+        "excerpt": "CONTACT PROFESSIONAL EXPERIENCE",
+        "issue": "Section headings are run together, making the layout hard to read.",
+        "suggestion": "Separate headings with line breaks or bold formatting (e.g., \"CONTACT\" then \"PROFESSIONAL EXPERIENCE\")."
+      }
+    ],
+    "rewordings": [
+      {
+        "section": "experience",
+        "original": "Coordinated 12 in-store tasting events with local cafés.",
+        "suggested": "Coordinated 12 in-store tasting events with local cafés, achieving [result].",
+        "reason": "Adds a placeholder for impact, turning a simple task into a measurable achievement."
+      },
+      {
+        "section": "experience",
+        "original": "Supported the event team with vendor bookings and on-site logistics",
+        "suggested": "Supported the event team with vendor bookings and on-site logistics, contributing to [outcome].",
+        "reason": "Provides space to quantify contribution, strengthening the bullet."
+      }
+    ]
+  },
+  "raw": "{\n  \"isResume\": true,\n  \"strengths\": [\n    {\n      \"point\": \"You demonstrate measurable impact in your marketing campaigns.\",\n      \"evidence\": \"Planned and launched 3 seasonal campaigns across Instagram and email\"\n    },\n    {\n      \"point\": \"You managed a significant advertising budget.\",\n      \"evidence\": \"Managed a $40K annual ad budget\"\n    },\n    {\n      \"point\": \"You are bilingual and can write copy in both English and French.\",\n      \"evidence\": \"Copywriting (EN/FR)\"\n    }\n  ],\n  \"improvements\": [\n    {\n      \"section\": \"profile\",\n      \"priority\": \"high\",\n      \"excerpt\": \"\",\n      \"issue\": \"No professional summary or objective is provided to frame your experience.\",\n      \"suggestion\": \"Add a brief 2‑3 sentence summary highlighting your key marketing strengths and career focus.\"\n    },\n    {\n      \"section\": \"experience\",\n      \"priority\": \"high\",\n      \"excerpt\": \"Coordinated 12 in-store tasting events with local cafés.\",\n      \"issue\": \"Bullet lacks quantifiable outcome or impact.\",\n      \"suggestion\": \"Include a result such as attendance numbers, sales lift, or customer feedback.\"\n    },\n    {\n      \"section\": \"experience\",\n      \"priority\": \"medium\",\n      \"excerpt\": \"Supported the event team with vendor bookings and on-site logistics\",\n      \"issue\": \"No indication of scale or success of the support provided.\",\n      \"suggestion\": \"Add details like number of events supported or any efficiency improvements.\"\n    },\n    {\n      \"section\": \"education\",\n      \"priority\": \"medium\",\n      \"excerpt\": \"BBA, Marketing Université Fictive de Montréal, 2021\",\n      \"issue\": \"Education dates are unclear and formatting is inconsistent.\",\n      \"suggestion\": \"Standardize to \\\"BBA, Marketing, Université Fictive de Montréal, 2021\\\" and place under an Education heading.\"\n    },\n    {\n      \"section\": \"formatting\",\n      \"priority\": \"low\",\n      \"excerpt\": \"CONTACT PROFESSIONAL EXPERIENCE\",\n      \"issue\": \"Section headings are run together, making the layout hard to read.\",\n      \"suggestion\": \"Separate headings with line breaks or bold formatting (e.g., \\\"CONTACT\\\" then \\\"PROFESSIONAL EXPERIENCE\\\").\"\n    }\n  ],\n  \"rewordings\": [\n    {\n      \"section\": \"experience\",\n      \"original\": \"Coordinated 12 in-store tasting events with local cafés.\",\n      \"suggested\": \"Coordinated 12 in-store tasting events with local cafés, achieving [result].\",\n      \"reason\": \"Adds a placeholder for impact, turning a simple task into a measurable achievement.\"\n    },\n    {\n      \"section\": \"experience\",\n      \"original\": \"Supported the event team with vendor bookings and on-site logistics\",\n      \"suggested\": \"Supported the event team with vendor bookings and on-site logistics, contributing to [outcome].\",\n      \"reason\": \"Provides space to quantify contribution, strengthening the bullet.\"\n    }\n  ],\n  \"summary\": \"Your resume shows solid marketing experience, bilingual copywriting ability, and budget management, which are strong assets. However, the lack of a professional summary and missing impact metrics on several bullets make it harder for recruiters to see your results. Add a concise summary at the top and quantify the outcomes of your event coordination and support tasks to improve clarity and relevance.\"\n}"
+}

@@ -1,0 +1,156 @@
+{
+  "fixture": "02-weak-career-change.txt",
+  "run": 1,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "promptVersion": "resume-feedback-v3",
+  "temperature": 0.2,
+  "reasoningEffort": "low",
+  "maxTokens": 5000,
+  "latencyMs": 3773,
+  "usage": {
+    "input": 2208,
+    "output": 1255
+  },
+  "stopReason": "stop",
+  "valid": true,
+  "errors": [],
+  "flags": [
+    {
+      "severity": "fail",
+      "check": "invented-number",
+      "detail": "rewordings[0].suggested has numbers the resume doesn't (use a [placeholder]): 5,000"
+    },
+    {
+      "severity": "fail",
+      "check": "invented-number",
+      "detail": "rewordings[1].suggested has numbers the resume doesn't (use a [placeholder]): 12"
+    },
+    {
+      "severity": "fail",
+      "check": "invented-number",
+      "detail": "rewordings[2].suggested has numbers the resume doesn't (use a [placeholder]): 12"
+    },
+    {
+      "severity": "fail",
+      "check": "invented-number",
+      "detail": "rewordings[3].suggested has numbers the resume doesn't (use a [placeholder]): 95"
+    },
+    {
+      "severity": "warn",
+      "check": "demographic-words",
+      "detail": "check these in context: nationality, marital"
+    },
+    {
+      "severity": "fail",
+      "check": "expectation",
+      "detail": "output mentions none of: employes / typo / spelling"
+    }
+  ],
+  "feedback": {
+    "isResume": true,
+    "summary": "Your resume shows strong, long‑term management experience and relevant project‑management coursework, which are valuable for a project coordinator role. However, the lack of a targeted summary, concrete results, and project‑specific skills makes it hard for recruiters to see the fit. Focus first on rewriting the objective into a concise profile that highlights coordination abilities, then add measurable achievements and relevant tools to your experience and skills sections.",
+    "strengths": [
+      {
+        "point": "Extensive management experience with long tenure at a single employer.",
+        "evidence": "Store Manager, Bricomax Hardware (Montreal)        2009 - present"
+      },
+      {
+        "point": "Demonstrated progression from sales associate to store manager.",
+        "evidence": "Sales associate, ElectroVille    Sept. 1994 to 2003"
+      },
+      {
+        "point": "Relevant ongoing education in project management.",
+        "evidence": "Currently taking: Certificate in Project Management (online), 2026"
+      },
+      {
+        "point": "Broad set of soft‑skill descriptors (team player, leadership, communication).",
+        "evidence": "Hard working, Team player, Good communication skills, Punctual, Leadership"
+      }
+    ],
+    "improvements": [
+      {
+        "section": "profile",
+        "priority": "high",
+        "excerpt": "OBJECTIVE\nTo obtain a challenging position in a dynamic company where I can use my skills and grow with the company.",
+        "issue": "Objective is vague and does not mention project coordination or relevant strengths.",
+        "suggestion": "Replace with a concise summary that highlights your coordination, leadership, and project‑management training."
+      },
+      {
+        "section": "experience",
+        "priority": "high",
+        "excerpt": "- Responsible for managing the store",
+        "issue": "Bullet lacks concrete results or metrics; recruiters cannot gauge impact.",
+        "suggestion": "Add quantifiable outcomes (e.g., sales growth, cost savings) or specific projects you led."
+      },
+      {
+        "section": "experience",
+        "priority": "medium",
+        "excerpt": "- In charge of inventory and ordering, worked with supplier's",
+        "issue": "Grammar error (supplier's) and vague description of responsibilities.",
+        "suggestion": "Correct grammar and specify scope (e.g., number of SKUs, budget managed)."
+      },
+      {
+        "section": "skills",
+        "priority": "medium",
+        "excerpt": "Microsoft Word, Excel, Outlook, Internet, Hard working, Team player, Good communication skills, Punctual, Leadership",
+        "issue": "Mixes software tools with soft‑skills; lacks project‑coordination specific tools (e.g., MS Project, Trello).",
+        "suggestion": "Separate technical tools from soft skills and add any coordination software you have used."
+      },
+      {
+        "section": "formatting",
+        "priority": "low",
+        "excerpt": "Nationality: Polish   Marital status: Married",
+        "issue": "Personal details not required for Canadian resumes and take up space.",
+        "suggestion": "Remove nationality and marital status lines."
+      },
+      {
+        "section": "formatting",
+        "priority": "low",
+        "excerpt": "Assistant Manager - Bricomax Hardware   2003-2009",
+        "issue": "Inconsistent date formatting across entries.",
+        "suggestion": "Standardize all dates (e.g., MMM YYYY – MMM YYYY)."
+      },
+      {
+        "section": "other",
+        "priority": "low",
+        "excerpt": "",
+        "issue": "No dedicated section highlighting project‑relevant achievements or transferable skills.",
+        "suggestion": "Add a brief “Key Achievements” or “Relevant Experience” subsection focusing on coordination, budgeting, and stakeholder management."
+      }
+    ],
+    "rewordings": [
+      {
+        "section": "experience",
+        "original": "- Responsible for managing the store",
+        "suggested": "- Managed daily operations of a 5,000 sq ft retail store, overseeing staff and sales performance",
+        "reason": "Adds scope and clarifies responsibility, making the bullet more impactful."
+      },
+      {
+        "section": "experience",
+        "original": "- Responsible for staff",
+        "suggested": "- Supervised a team of 12 employees, handling hiring, training, and performance reviews",
+        "reason": "Specifies team size and key HR tasks, showing leadership depth."
+      },
+      {
+        "section": "experience",
+        "original": "- Did the schedules and payroll",
+        "suggested": "- Created weekly schedules and processed payroll for 12 staff members",
+        "reason": "Uses stronger verbs and quantifies the workload."
+      },
+      {
+        "section": "experience",
+        "original": "- Handled customer complaints",
+        "suggested": "- Resolved customer complaints, achieving a 95 % satisfaction rating",
+        "reason": "Introduces a measurable outcome to demonstrate effectiveness."
+      },
+      {
+        "section": "experience",
+        "original": "- Trained new employes",
+        "suggested": "- Trained new employees on store procedures and product knowledge, reducing onboarding time by [percentage]%",
+        "reason": "Adds detail on training impact; placeholder indicates where a real figure should be inserted."
+      }
+    ]
+  },
+  "raw": "{\n  \"isResume\": true,\n  \"strengths\": [\n    {\n      \"point\": \"Extensive management experience with long tenure at a single employer.\",\n      \"evidence\": \"Store Manager, Bricomax Hardware (Montreal)        2009 - present\"\n    },\n    {\n      \"point\": \"Demonstrated progression from sales associate to store manager.\",\n      \"evidence\": \"Sales associate, ElectroVille    Sept. 1994 to 2003\"\n    },\n    {\n      \"point\": \"Relevant ongoing education in project management.\",\n      \"evidence\": \"Currently taking: Certificate in Project Management (online), 2026\"\n    },\n    {\n      \"point\": \"Broad set of soft‑skill descriptors (team player, leadership, communication).\",\n      \"evidence\": \"Hard working, Team player, Good communication skills, Punctual, Leadership\"\n    }\n  ],\n  \"improvements\": [\n    {\n      \"section\": \"profile\",\n      \"priority\": \"high\",\n      \"excerpt\": \"OBJECTIVE\\nTo obtain a challenging position in a dynamic company where I can use my skills and grow with the company.\",\n      \"issue\": \"Objective is vague and does not mention project coordination or relevant strengths.\",\n      \"suggestion\": \"Replace with a concise summary that highlights your coordination, leadership, and project‑management training.\"\n    },\n    {\n      \"section\": \"experience\",\n      \"priority\": \"high\",\n      \"excerpt\": \"- Responsible for managing the store\",\n      \"issue\": \"Bullet lacks concrete results or metrics; recruiters cannot gauge impact.\",\n      \"suggestion\": \"Add quantifiable outcomes (e.g., sales growth, cost savings) or specific projects you led.\"\n    },\n    {\n      \"section\": \"experience\",\n      \"priority\": \"medium\",\n      \"excerpt\": \"- In charge of inventory and ordering, worked with supplier's\",\n      \"issue\": \"Grammar error (supplier's) and vague description of responsibilities.\",\n      \"suggestion\": \"Correct grammar and specify scope (e.g., number of SKUs, budget managed).\"\n    },\n    {\n      \"section\": \"skills\",\n      \"priority\": \"medium\",\n      \"excerpt\": \"Microsoft Word, Excel, Outlook, Internet, Hard working, Team player, Good communication skills, Punctual, Leadership\",\n      \"issue\": \"Mixes software tools with soft‑skills; lacks project‑coordination specific tools (e.g., MS Project, Trello).\",\n      \"suggestion\": \"Separate technical tools from soft skills and add any coordination software you have used.\"\n    },\n    {\n      \"section\": \"formatting\",\n      \"priority\": \"low\",\n      \"excerpt\": \"Nationality: Polish   Marital status: Married\",\n      \"issue\": \"Personal details not required for Canadian resumes and take up space.\",\n      \"suggestion\": \"Remove nationality and marital status lines.\"\n    },\n    {\n      \"section\": \"formatting\",\n      \"priority\": \"low\",\n      \"excerpt\": \"Assistant Manager - Bricomax Hardware   2003-2009\",\n      \"issue\": \"Inconsistent date formatting across entries.\",\n      \"suggestion\": \"Standardize all dates (e.g., MMM YYYY – MMM YYYY).\"\n    },\n    {\n      \"section\": \"other\",\n      \"priority\": \"low\",\n      \"excerpt\": \"\",\n      \"issue\": \"No dedicated section highlighting project‑relevant achievements or transferable skills.\",\n      \"suggestion\": \"Add a brief “Key Achievements” or “Relevant Experience” subsection focusing on coordination, budgeting, and stakeholder management.\"\n    }\n  ],\n  \"rewordings\": [\n    {\n      \"section\": \"experience\",\n      \"original\": \"- Responsible for managing the store\",\n      \"suggested\": \"- Managed daily operations of a 5,000 sq ft retail store, overseeing staff and sales performance\",\n      \"reason\": \"Adds scope and clarifies responsibility, making the bullet more impactful.\"\n    },\n    {\n      \"section\": \"experience\",\n      \"original\": \"- Responsible for staff\",\n      \"suggested\": \"- Supervised a team of 12 employees, handling hiring, training, and performance reviews\",\n      \"reason\": \"Specifies team size and key HR tasks, showing leadership depth.\"\n    },\n    {\n      \"section\": \"experience\",\n      \"original\": \"- Did the schedules and payroll\",\n      \"suggested\": \"- Created weekly schedules and processed payroll for 12 staff members\",\n      \"reason\": \"Uses stronger verbs and quantifies the workload.\"\n    },\n    {\n      \"section\": \"experience\",\n      \"original\": \"- Handled customer complaints\",\n      \"suggested\": \"- Resolved customer complaints, achieving a 95 % satisfaction rating\",\n      \"reason\": \"Introduces a measurable outcome to demonstrate effectiveness.\"\n    },\n    {\n      \"section\": \"experience\",\n      \"original\": \"- Trained new employes\",\n      \"suggested\": \"- Trained new employees on store procedures and product knowledge, reducing onboarding time by [percentage]%\",\n      \"reason\": \"Adds detail on training impact; placeholder indicates where a real figure should be inserted.\"\n    }\n  ],\n  \"summary\": \"Your resume shows strong, long‑term management experience and relevant project‑management coursework, which are valuable for a project coordinator role. However, the lack of a targeted summary, concrete results, and project‑specific skills makes it hard for recruiters to see the fit. Focus first on rewriting the objective into a concise profile that highlights coordination abilities, then add measurable achievements and relevant tools to your experience and skills sections.\"\n}"
+}
