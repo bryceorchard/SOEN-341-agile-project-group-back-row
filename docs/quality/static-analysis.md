@@ -82,69 +82,91 @@ Decision refers to the table above. The fixing commit is added once the fix is o
 | 14 | [javascript:S8786](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkAF9baHMF1NsNTC) | Code smell / Medium | `backend/src/routes/auth.js:8` | D6 | #209 | f21ec8b |
 | 15 | [jssecurity:S5145](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPj-y9baHMF1NsNTB) | Vulnerability / Low | `backend/src/routes/resume-feedback.js:59` | D3 | #209 | 03923e1 |
 | 16 | [Web:S6845](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIahZ1BukwRRjkoZtMW) | Code smell / Medium | `frontend/src/app/analytics/analytics.component.html:30` | D9 | #210 | |
-| 17 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkAy9baHMF1NsNTP) | Code smell / Medium | `frontend/src/app/job-detail.component.html:36` | D8 | #210 | |
-| 18 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkAy9baHMF1NsNTQ) | Bug / Medium | `frontend/src/app/job-detail.component.html:37` | D8 | #210 | |
-| 19 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA89baHMF1NsNT2) | Code smell / Medium | `frontend/src/app/jobs.component.html:12` | D8 | #210 | |
-| 20 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA89baHMF1NsNT3) | Bug / Medium | `frontend/src/app/jobs.component.html:13` | D8 | #210 | |
-| 21 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA89baHMF1NsNT4) | Code smell / Medium | `frontend/src/app/jobs.component.html:16` | D8 | #210 | |
-| 22 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA89baHMF1NsNT5) | Bug / Medium | `frontend/src/app/jobs.component.html:17` | D8 | #210 | |
-| 23 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA89baHMF1NsNT6) | Code smell / Medium | `frontend/src/app/jobs.component.html:20` | D8 | #210 | |
-| 24 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA89baHMF1NsNT7) | Bug / Medium | `frontend/src/app/jobs.component.html:21` | D8 | #210 | |
-| 25 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA29baHMF1NsNTl) | Code smell / Medium | `frontend/src/app/login.component.html:11` | D8 | #210 | |
-| 26 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA39baHMF1NsNTm) | Bug / Medium | `frontend/src/app/login.component.html:12` | D8 | #210 | |
-| 27 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA39baHMF1NsNTn) | Code smell / Medium | `frontend/src/app/login.component.html:17` | D8 | #210 | |
-| 28 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA39baHMF1NsNTo) | Bug / Medium | `frontend/src/app/login.component.html:18` | D8 | #210 | |
-| 29 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA39baHMF1NsNTp) | Code smell / Medium | `frontend/src/app/login.component.html:24` | D8 | #210 | |
-| 30 | [typescript:S8786](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkAx9baHMF1NsNTO) | Code smell / Medium | `frontend/src/app/login.component.ts:32` | D6 | #210 | |
-| 31 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkBA9baHMF1NsNT8) | Bug / Medium | `frontend/src/app/posting-applicants.component.html:82` | D8 | #210 | |
-| 32 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkBA9baHMF1NsNT9) | Bug / Medium | `frontend/src/app/posting-applicants.component.html:112` | D8 | #210 | |
-| 33 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA69baHMF1NsNTq) | Code smell / Medium | `frontend/src/app/profile.component.html:12` | D8 | #210 | |
-| 34 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA69baHMF1NsNTr) | Bug / Medium | `frontend/src/app/profile.component.html:13` | D8 | #210 | |
-| 35 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA69baHMF1NsNTs) | Code smell / Medium | `frontend/src/app/profile.component.html:16` | D8 | #210 | |
-| 36 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA69baHMF1NsNTt) | Bug / Medium | `frontend/src/app/profile.component.html:17` | D8 | #210 | |
-| 37 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA69baHMF1NsNTu) | Code smell / Medium | `frontend/src/app/profile.component.html:20` | D8 | #210 | |
-| 38 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA69baHMF1NsNTv) | Bug / Medium | `frontend/src/app/profile.component.html:21` | D8 | #210 | |
-| 39 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA69baHMF1NsNTw) | Code smell / Medium | `frontend/src/app/profile.component.html:24` | D8 | #210 | |
-| 40 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA69baHMF1NsNTx) | Bug / Medium | `frontend/src/app/profile.component.html:25` | D8 | #210 | |
-| 41 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA69baHMF1NsNTy) | Code smell / Medium | `frontend/src/app/profile.component.html:28` | D8 | #210 | |
-| 42 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA69baHMF1NsNTz) | Bug / Medium | `frontend/src/app/profile.component.html:29` | D8 | #210 | |
-| 43 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA69baHMF1NsNT0) | Bug / Medium | `frontend/src/app/profile.component.html:44` | D8 | #210 | |
-| 44 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA69baHMF1NsNT1) | Bug / Medium | `frontend/src/app/profile.component.html:61` | D8 | #210 | |
-| 45 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTR) | Code smell / Medium | `frontend/src/app/recruiter-postings.component.html:26` | D8 | #210 | |
-| 46 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTS) | Bug / Medium | `frontend/src/app/recruiter-postings.component.html:27` | D8 | #210 | |
-| 47 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTT) | Code smell / Medium | `frontend/src/app/recruiter-postings.component.html:30` | D8 | #210 | |
-| 48 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTU) | Bug / Medium | `frontend/src/app/recruiter-postings.component.html:31` | D8 | #210 | |
-| 49 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTV) | Code smell / Medium | `frontend/src/app/recruiter-postings.component.html:35` | D8 | #210 | |
-| 50 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTW) | Bug / Medium | `frontend/src/app/recruiter-postings.component.html:36` | D8 | #210 | |
-| 51 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTX) | Code smell / Medium | `frontend/src/app/recruiter-postings.component.html:39` | D8 | #210 | |
-| 52 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTY) | Bug / Medium | `frontend/src/app/recruiter-postings.component.html:40` | D8 | #210 | |
-| 53 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTZ) | Code smell / Medium | `frontend/src/app/recruiter-postings.component.html:43` | D8 | #210 | |
-| 54 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTa) | Bug / Medium | `frontend/src/app/recruiter-postings.component.html:44` | D8 | #210 | |
-| 55 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTb) | Code smell / Medium | `frontend/src/app/recruiter-postings.component.html:57` | D8 | #210 | |
-| 56 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTc) | Bug / Medium | `frontend/src/app/recruiter-postings.component.html:58` | D8 | #210 | |
-| 57 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTd) | Code smell / Medium | `frontend/src/app/recruiter-postings.component.html:61` | D8 | #210 | |
-| 58 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTe) | Bug / Medium | `frontend/src/app/recruiter-postings.component.html:62` | D8 | #210 | |
-| 59 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTf) | Code smell / Medium | `frontend/src/app/recruiter-postings.component.html:66` | D8 | #210 | |
-| 60 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTg) | Bug / Medium | `frontend/src/app/recruiter-postings.component.html:67` | D8 | #210 | |
-| 61 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTh) | Code smell / Medium | `frontend/src/app/recruiter-postings.component.html:70` | D8 | #210 | |
-| 62 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTi) | Bug / Medium | `frontend/src/app/recruiter-postings.component.html:71` | D8 | #210 | |
-| 63 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTj) | Code smell / Medium | `frontend/src/app/recruiter-postings.component.html:74` | D8 | #210 | |
-| 64 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTk) | Bug / Medium | `frontend/src/app/recruiter-postings.component.html:75` | D8 | #210 | |
-| 65 | [Web:S6843](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIahZ2QukwRRjkoZtMX) | Code smell / Medium | `frontend/src/app/sankey-view/sankey-view.html:4` | D10 | #210 | |
+| 17 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkAy9baHMF1NsNTP) | Code smell / Medium | `frontend/src/app/job-detail.component.html:36` | D8 | #210 | fb5c43a |
+| 18 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkAy9baHMF1NsNTQ) | Bug / Medium | `frontend/src/app/job-detail.component.html:37` | D8 | #210 | fb5c43a |
+| 19 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA89baHMF1NsNT2) | Code smell / Medium | `frontend/src/app/jobs.component.html:12` | D8 | #210 | fb5c43a |
+| 20 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA89baHMF1NsNT3) | Bug / Medium | `frontend/src/app/jobs.component.html:13` | D8 | #210 | fb5c43a |
+| 21 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA89baHMF1NsNT4) | Code smell / Medium | `frontend/src/app/jobs.component.html:16` | D8 | #210 | fb5c43a |
+| 22 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA89baHMF1NsNT5) | Bug / Medium | `frontend/src/app/jobs.component.html:17` | D8 | #210 | fb5c43a |
+| 23 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA89baHMF1NsNT6) | Code smell / Medium | `frontend/src/app/jobs.component.html:20` | D8 | #210 | fb5c43a |
+| 24 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA89baHMF1NsNT7) | Bug / Medium | `frontend/src/app/jobs.component.html:21` | D8 | #210 | fb5c43a |
+| 25 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA29baHMF1NsNTl) | Code smell / Medium | `frontend/src/app/login.component.html:11` | D8 | #210 | fb5c43a |
+| 26 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA39baHMF1NsNTm) | Bug / Medium | `frontend/src/app/login.component.html:12` | D8 | #210 | fb5c43a |
+| 27 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA39baHMF1NsNTn) | Code smell / Medium | `frontend/src/app/login.component.html:17` | D8 | #210 | fb5c43a |
+| 28 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA39baHMF1NsNTo) | Bug / Medium | `frontend/src/app/login.component.html:18` | D8 | #210 | fb5c43a |
+| 29 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA39baHMF1NsNTp) | Code smell / Medium | `frontend/src/app/login.component.html:24` | D8 | #210 | fb5c43a |
+| 30 | [typescript:S8786](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkAx9baHMF1NsNTO) | Code smell / Medium | `frontend/src/app/login.component.ts:32` | D6 | #210 | f21ec8b |
+| 31 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkBA9baHMF1NsNT8) | Bug / Medium | `frontend/src/app/posting-applicants.component.html:82` | D8 | #210 | fb5c43a |
+| 32 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkBA9baHMF1NsNT9) | Bug / Medium | `frontend/src/app/posting-applicants.component.html:112` | D8 | #210 | fb5c43a |
+| 33 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA69baHMF1NsNTq) | Code smell / Medium | `frontend/src/app/profile.component.html:12` | D8 | #210 | fb5c43a |
+| 34 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA69baHMF1NsNTr) | Bug / Medium | `frontend/src/app/profile.component.html:13` | D8 | #210 | fb5c43a |
+| 35 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA69baHMF1NsNTs) | Code smell / Medium | `frontend/src/app/profile.component.html:16` | D8 | #210 | fb5c43a |
+| 36 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA69baHMF1NsNTt) | Bug / Medium | `frontend/src/app/profile.component.html:17` | D8 | #210 | fb5c43a |
+| 37 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA69baHMF1NsNTu) | Code smell / Medium | `frontend/src/app/profile.component.html:20` | D8 | #210 | fb5c43a |
+| 38 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA69baHMF1NsNTv) | Bug / Medium | `frontend/src/app/profile.component.html:21` | D8 | #210 | fb5c43a |
+| 39 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA69baHMF1NsNTw) | Code smell / Medium | `frontend/src/app/profile.component.html:24` | D8 | #210 | fb5c43a |
+| 40 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA69baHMF1NsNTx) | Bug / Medium | `frontend/src/app/profile.component.html:25` | D8 | #210 | fb5c43a |
+| 41 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA69baHMF1NsNTy) | Code smell / Medium | `frontend/src/app/profile.component.html:28` | D8 | #210 | fb5c43a |
+| 42 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA69baHMF1NsNTz) | Bug / Medium | `frontend/src/app/profile.component.html:29` | D8 | #210 | fb5c43a |
+| 43 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA69baHMF1NsNT0) | Bug / Medium | `frontend/src/app/profile.component.html:44` | D8 | #210 | fb5c43a |
+| 44 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA69baHMF1NsNT1) | Bug / Medium | `frontend/src/app/profile.component.html:61` | D8 | #210 | fb5c43a |
+| 45 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTR) | Code smell / Medium | `frontend/src/app/recruiter-postings.component.html:26` | D8 | #210 | fb5c43a |
+| 46 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTS) | Bug / Medium | `frontend/src/app/recruiter-postings.component.html:27` | D8 | #210 | fb5c43a |
+| 47 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTT) | Code smell / Medium | `frontend/src/app/recruiter-postings.component.html:30` | D8 | #210 | fb5c43a |
+| 48 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTU) | Bug / Medium | `frontend/src/app/recruiter-postings.component.html:31` | D8 | #210 | fb5c43a |
+| 49 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTV) | Code smell / Medium | `frontend/src/app/recruiter-postings.component.html:35` | D8 | #210 | fb5c43a |
+| 50 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTW) | Bug / Medium | `frontend/src/app/recruiter-postings.component.html:36` | D8 | #210 | fb5c43a |
+| 51 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTX) | Code smell / Medium | `frontend/src/app/recruiter-postings.component.html:39` | D8 | #210 | fb5c43a |
+| 52 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTY) | Bug / Medium | `frontend/src/app/recruiter-postings.component.html:40` | D8 | #210 | fb5c43a |
+| 53 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTZ) | Code smell / Medium | `frontend/src/app/recruiter-postings.component.html:43` | D8 | #210 | fb5c43a |
+| 54 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTa) | Bug / Medium | `frontend/src/app/recruiter-postings.component.html:44` | D8 | #210 | fb5c43a |
+| 55 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTb) | Code smell / Medium | `frontend/src/app/recruiter-postings.component.html:57` | D8 | #210 | fb5c43a |
+| 56 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTc) | Bug / Medium | `frontend/src/app/recruiter-postings.component.html:58` | D8 | #210 | fb5c43a |
+| 57 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTd) | Code smell / Medium | `frontend/src/app/recruiter-postings.component.html:61` | D8 | #210 | fb5c43a |
+| 58 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTe) | Bug / Medium | `frontend/src/app/recruiter-postings.component.html:62` | D8 | #210 | fb5c43a |
+| 59 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTf) | Code smell / Medium | `frontend/src/app/recruiter-postings.component.html:66` | D8 | #210 | fb5c43a |
+| 60 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTg) | Bug / Medium | `frontend/src/app/recruiter-postings.component.html:67` | D8 | #210 | fb5c43a |
+| 61 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTh) | Code smell / Medium | `frontend/src/app/recruiter-postings.component.html:70` | D8 | #210 | fb5c43a |
+| 62 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTi) | Bug / Medium | `frontend/src/app/recruiter-postings.component.html:71` | D8 | #210 | fb5c43a |
+| 63 | [Web:S6853](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTj) | Code smell / Medium | `frontend/src/app/recruiter-postings.component.html:74` | D8 | #210 | fb5c43a |
+| 64 | [Web:InputWithoutLabelCheck](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkA19baHMF1NsNTk) | Bug / Medium | `frontend/src/app/recruiter-postings.component.html:75` | D8 | #210 | fb5c43a |
+| 65 | [Web:S6843](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIahZ2QukwRRjkoZtMX) | Code smell / Medium | `frontend/src/app/sankey-view/sankey-view.html:4` | D10 | #210 | 422ad10 |
 
-## Final report — YYYY-MM-DD
+## Final report — 2026-12-03
+
+Analysis of `main`, queried live from the SonarCloud API (`api/measures/component`,
+`api/issues/search`) rather than re-copied from a CI log, so these numbers reflect the project as
+it stands right now.
 
 ### Before and after
 
-| Type | First report | Final report | Change |
+| Type | First report (2026-11-26) | Final report (2026-12-03) | Change |
 | --- | --- | --- | --- |
-| Bugs | | | |
-| Vulnerabilities | | | |
-| Security hotspots | | | |
-| Code smells | | | |
-| Coverage | | | |
-| Duplications | | | |
+| Bugs | 28 | 0 | -28 |
+| Vulnerabilities | 3 | 0 | -3 |
+| Security hotspots | 0 | 0 | 0 |
+| Code smells | 34 | 5 | -29 |
+| Coverage | 60.7% | 92.7% | +32.0 pts |
+| Duplications | 1.5% | 1.2% | -0.3 pts |
+
+Ratings: Reliability D → A, Security C → A, Maintainability A → A, Security review A → A.
 
 ### Summary
 
-What was fixed, what was accepted as won't fix and why, and what's left.
+All 65 findings from the first report (D1–D10) are fixed or decided. 63 fixed via #209 (backend)
+and #210 (frontend); 2 won't-fix (D5, a false positive on a recursive-schema null check — resolved
+in SonarQube Cloud; D9, `tabindex` on the Application-flow carousel, needed for Safari keyboard
+scrolling per WCAG 2.1.1 — decision recorded above, not yet marked resolved in SonarQube Cloud since
+that needs the project's SonarQube Cloud admin).
+
+**What's left — 5 open code smells, all introduced by Sprint 4 work after the first report, none
+part of D1–D10:**
+
+| Rule | File | Note |
+| --- | --- | --- |
+| `javascript:S8786` | `backend/src/ai/job-match-checks.js:25` | Same regex-backtracking family as D7; introduced by #262 (US-11 evaluation set), after the first report |
+| `javascript:S2699` (×3) | `backend/test/saved-jobs.test.js:21,37,43` | "Add at least one assertion" — these tests assert through a shared helper SonarQube doesn't recognize as an assertion, from #249/#252 |
+| `Web:S6845` | `frontend/src/app/analytics/analytics.component.html:30` | D9 above — tracked, not re-counted here |
+
+Out of scope for #210 (backend, not frontend) and not blocking the demo (CI's quality gate checks
+new code only and is green); flagged here rather than silently excluded from the count.
