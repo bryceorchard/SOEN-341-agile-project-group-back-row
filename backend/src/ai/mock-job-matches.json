@@ -1,0 +1,6 @@
+{
+  "matches": [
+    { "jobId": 1, "score": 82, "reason": "Resume experience matches an entry-level developer role, and the posting is in the same city as the profile's location." },
+    { "jobId": 3, "score": 58, "reason": "Related engineering skills, but the posting asks for senior-level experience the resume does not show." }
+  ]
+}

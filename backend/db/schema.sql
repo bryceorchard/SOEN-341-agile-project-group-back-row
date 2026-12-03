@@ -47,6 +47,19 @@ CREATE TABLE IF NOT EXISTS resume_feedback (
   created_at     TEXT    NOT NULL DEFAULT (datetime('now'))
 );
 
+-- One row per resume (US-11): POST /resumes/:id/job-matches replaces it rather than
+-- accumulating history. `matches` is the JSON array from parseJobMatches() -
+-- [{ jobId, score, reason }], most relevant first; job details are joined live on read so a
+-- posting that has since closed or been archived is never shown as a recommendation.
+CREATE TABLE IF NOT EXISTS job_matches (
+  id             INTEGER PRIMARY KEY AUTOINCREMENT,
+  resume_id      INTEGER NOT NULL UNIQUE REFERENCES resumes(id) ON DELETE CASCADE,
+  matches        TEXT    NOT NULL,
+  model          TEXT    NOT NULL,
+  prompt_version TEXT    NOT NULL,
+  created_at     TEXT    NOT NULL DEFAULT (datetime('now'))
+);
+
 CREATE TABLE IF NOT EXISTS jobs (
   id            INTEGER PRIMARY KEY AUTOINCREMENT,
   recruiter_id  INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
