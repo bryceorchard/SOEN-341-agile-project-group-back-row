@@ -356,7 +356,7 @@ can click again.
 
 ## Demo plan (Sprint 4)
 
-Proposed in #205. Bryce confirms or changes this before the demo is recorded.
+Proposed in #205; confirmed by Bryce on 2026-12-03. The step-by-step demo is `docs/sprint-4/demo-script.md` (#221).
 
 - **Provider:** Groq free plan, `openai/gpt-oss-120b`, prompt `resume-feedback-v3`, the settings
   above. It is the configuration that was evaluated, it costs nothing, and Groq doesn't train on
