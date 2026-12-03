@@ -66,8 +66,8 @@ Decision refers to the table above. The fixing commit is added once the fix is o
 
 | # | Finding (link) | Type / severity | File | Decision | Tracked in | Fixing commit |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [githubactions:S6505](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkBZ9baHMF1NsNT-) | Vulnerability / Medium | `.github/workflows/ci.yml:30` | D1 | #208 | |
-| 2 | [githubactions:S6505](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkBZ9baHMF1NsNT_) | Vulnerability / Medium | `.github/workflows/ci.yml:59` | D2 | #208 | |
+| 1 | [githubactions:S6505](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkBZ9baHMF1NsNT-) | Vulnerability / Medium | `.github/workflows/ci.yml:30` | D1 | #208 | 9df1d0a |
+| 2 | [githubactions:S6505](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkBZ9baHMF1NsNT_) | Vulnerability / Medium | `.github/workflows/ci.yml:59` | D2 | #208 | 9df1d0a |
 | 3 | [javascript:S8786](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkAt9baHMF1NsNTM) | Code smell / Medium | `backend/scripts/eval-resume-feedback.js:131` | D7 | #209 | de93579 |
 | 4 | [javascript:S2871](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkAt9baHMF1NsNTN) | Bug / High | `backend/scripts/eval-resume-feedback.js:306` | D4 | #209 | 1d40fcc |
 | 5 | [javascript:S8786](https://sonarcloud.io/project/issues?id=bryceorchard_SOEN-341-agile-project-group-back-row&open=AaIaPkAj9baHMF1NsNTI) | Code smell / Medium | `backend/src/ai/checks.js:25` | D7 | #209 | de93579 |
@@ -153,20 +153,21 @@ Ratings: Reliability D → A, Security C → A, Maintainability A → A, Securit
 
 ### Summary
 
-All 65 findings from the first report (D1–D10) are fixed or decided. 63 fixed via #209 (backend)
-and #210 (frontend); 2 won't-fix (D5, a false positive on a recursive-schema null check — resolved
+All 65 findings from the first report (D1–D10) are fixed or decided. 63 fixed via #208 (CI), #209
+(backend) and #210 (frontend); 2 won't-fix (D5, a false positive on a recursive-schema null check — resolved
 in SonarQube Cloud; D9, `tabindex` on the Application-flow carousel, needed for Safari keyboard
 scrolling per WCAG 2.1.1 — decision recorded above, not yet marked resolved in SonarQube Cloud since
 that needs the project's SonarQube Cloud admin).
 
-**What's left — 5 open code smells, all introduced by Sprint 4 work after the first report, none
-part of D1–D10:**
+**What's left — 5 open code smells.** 4 were introduced by Sprint 4 work after the first report and
+are not part of D1–D10. The fifth is D9, the won't-fix above, still open in SonarQube Cloud.
 
 | Rule | File | Note |
 | --- | --- | --- |
-| `javascript:S8786` | `backend/src/ai/job-match-checks.js:25` | Same regex-backtracking family as D7; introduced by #262 (US-11 evaluation set), after the first report |
-| `javascript:S2699` (×3) | `backend/test/saved-jobs.test.js:21,37,43` | "Add at least one assertion" — these tests assert through a shared helper SonarQube doesn't recognize as an assertion, from #249/#252 |
-| `Web:S6845` | `frontend/src/app/analytics/analytics.component.html:30` | D9 above — tracked, not re-counted here |
+| `javascript:S8786` | `backend/src/ai/job-match-checks.js:25` | New. Same regex-backtracking family as D7; introduced by #262 (US-11 evaluation set) |
+| `javascript:S2699` (×3) | `backend/test/saved-jobs.test.js:21,37,43` | New. "Add at least one assertion": these tests check results with supertest's `.expect(status)`, which SonarQube doesn't count as an assertion; introduced by #249 |
+| `Web:S6845` | `frontend/src/app/analytics/analytics.component.html:30` | D9 (won't fix, see above) |
 
-Out of scope for #210 (backend, not frontend) and not blocking the demo (CI's quality gate checks
-new code only and is green); flagged here rather than silently excluded from the count.
+The 4 new findings are outside #210's scope (3 are backend tests, 1 is backend source) and don't block
+the demo (CI's quality gate checks new code only and is green). They are flagged here rather than
+silently excluded from the count.
