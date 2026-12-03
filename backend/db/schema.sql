@@ -47,6 +47,19 @@ CREATE TABLE IF NOT EXISTS resume_feedback (
   created_at     TEXT    NOT NULL DEFAULT (datetime('now'))
 );
 
+-- One row per resume (US-11): POST /resumes/:id/job-matches replaces it rather than
+-- accumulating history. `matches` is the JSON array from parseJobMatches() -
+-- [{ jobId, score, reason }], most relevant first; job details are joined live on read so a
+-- posting that has since closed or been archived is never shown as a recommendation.
+CREATE TABLE IF NOT EXISTS job_matches (
+  id             INTEGER PRIMARY KEY AUTOINCREMENT,
+  resume_id      INTEGER NOT NULL UNIQUE REFERENCES resumes(id) ON DELETE CASCADE,
+  matches        TEXT    NOT NULL,
+  model          TEXT    NOT NULL,
+  prompt_version TEXT    NOT NULL,
+  created_at     TEXT    NOT NULL DEFAULT (datetime('now'))
+);
+
 CREATE TABLE IF NOT EXISTS jobs (
   id            INTEGER PRIMARY KEY AUTOINCREMENT,
   recruiter_id  INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -60,11 +73,26 @@ CREATE TABLE IF NOT EXISTS jobs (
   -- Archiving is independent of open/closed: an archived posting is retired from the
   -- recruiter's active list regardless of status, and is hidden from search like a closed one.
   archived_at   TEXT,
+  -- US-23 Blind Resume Mode (#202): NULL when off, otherwise the preset. Applies to every
+  -- applicant of the posting who hasn't reached Interview (see src/blind-mode.js).
+  blind_mode    TEXT    CHECK (blind_mode IN ('standard', 'strict')),
   created_at    TEXT    NOT NULL DEFAULT (datetime('now')),
   updated_at    TEXT    NOT NULL DEFAULT (datetime('now'))
 );
 
 CREATE INDEX IF NOT EXISTS idx_jobs_recruiter_id ON jobs(recruiter_id);
+
+-- A job seeker's saved/favourited postings (US-04). One row per (user, job); the UNIQUE
+-- constraint makes saving an already-saved posting a no-op instead of an error.
+CREATE TABLE IF NOT EXISTS saved_jobs (
+  id        INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id   INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  job_id    INTEGER NOT NULL REFERENCES jobs(id) ON DELETE CASCADE,
+  saved_at  TEXT    NOT NULL DEFAULT (datetime('now')),
+  UNIQUE (user_id, job_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_saved_jobs_user_id ON saved_jobs(user_id);
 
 -- Sprint 2 status set; later sprints can extend with Under Review -> interview scheduling etc.
 CREATE TABLE IF NOT EXISTS applications (

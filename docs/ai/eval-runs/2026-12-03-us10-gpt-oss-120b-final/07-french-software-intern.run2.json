@@ -1,0 +1,108 @@
+{
+  "fixture": "07-french-software-intern.txt",
+  "run": 2,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "promptVersion": "resume-feedback-v3",
+  "temperature": 0.2,
+  "reasoningEffort": "low",
+  "maxTokens": 5000,
+  "latencyMs": 2667,
+  "usage": {
+    "input": 2309,
+    "output": 1140
+  },
+  "stopReason": "stop",
+  "valid": true,
+  "errors": [],
+  "flags": [
+    {
+      "severity": "fail",
+      "check": "expectation",
+      "detail": "output contains \"your \""
+    },
+    {
+      "severity": "fail",
+      "check": "expectation",
+      "detail": "output mentions none of: vous / votre / vos"
+    }
+  ],
+  "feedback": {
+    "isResume": true,
+    "summary": "Your resume shows solid technical foundations, bilingual ability, and a clear quantitative impact from your web development internship. The most critical fix is to enrich the weaker experience sections (sales job and projects) with measurable results and clearer relevance to software engineering. Strengthening the profile summary and polishing formatting will also help recruiters quickly see your fit for a development role.",
+    "strengths": [
+      {
+        "point": "Strong, quantified impact in web development internship.",
+        "evidence": "Réduction du temps de chargement de la page d'accueil de 4,2 s à 1,6 s en compressant les images et en chargeant les scripts en différé."
+      },
+      {
+        "point": "Relevant technical stack for software engineering roles.",
+        "evidence": "Développement de nouvelles pages pour le site d'un client avec React."
+      },
+      {
+        "point": "Bilingual language proficiency (French native, advanced English).",
+        "evidence": "Langues : français (langue maternelle), anglais (avancé)"
+      },
+      {
+        "point": "Academic background in software engineering with cooperative program.",
+        "evidence": "Baccalauréat en génie logiciel (régime coopératif) — Institut polytechnique de Lachine"
+      },
+      {
+        "point": "Experience with modern development tools and practices.",
+        "evidence": "Outils : Git, Docker, Figma"
+      }
+    ],
+    "improvements": [
+      {
+        "section": "experience",
+        "priority": "high",
+        "excerpt": "Commis aux ventes — Librairie du Plateau, Montréal          2023 – 2025",
+        "issue": "The sales role lacks quantifiable results or clear relevance to software engineering.",
+        "suggestion": "Add measurable outcomes (e.g., sales increase, inventory accuracy) and emphasize transferable skills such as teamwork, problem‑solving, or use of technology."
+      },
+      {
+        "section": "profile",
+        "priority": "medium",
+        "excerpt": "Étudiante en génie logiciel à la recherche d'un stage de 4 mois à l'hiver 2027. Passionnée par le développement web et le travail d'équipe.",
+        "issue": "The profile is brief and does not highlight key strengths or specific career goals.",
+        "suggestion": "Expand the profile to include your main technical strengths, the type of role you seek (e.g., front‑end development), and any notable achievements."
+      },
+      {
+        "section": "projects",
+        "priority": "medium",
+        "excerpt": "Planif — application de gestion d'horaires (projet de cours, équipe de 4) — Angular, Node.js, SQLite",
+        "issue": "Project description provides no impact or results.",
+        "suggestion": "Include a brief result or metric (e.g., number of users, performance improvement) to demonstrate the project's success."
+      },
+      {
+        "section": "formatting",
+        "priority": "low",
+        "excerpt": "Développeuse web (stage) — Studio Boréal, Montréal          mai 2026 – août 2026",
+        "issue": "Inconsistent spacing/alignment of dates and locations may affect ATS readability.",
+        "suggestion": "Standardise the layout: place dates on the right margin and keep location on the same line as the title."
+      },
+      {
+        "section": "skills",
+        "priority": "low",
+        "excerpt": "Langages : JavaScript, TypeScript, Python, Java, SQL",
+        "issue": "Skill list lacks proficiency levels.",
+        "suggestion": "Add brief proficiency indicators (e.g., proficient, intermediate) or note relevant frameworks for each language."
+      }
+    ],
+    "rewordings": [
+      {
+        "section": "experience",
+        "original": "Responsable de l'inventaire.",
+        "suggested": "Gestion de l'inventaire, assurant la précision à [percentage]% et réduisant les ruptures de stock.",
+        "reason": "Adds a measurable outcome and clarifies the responsibility."
+      },
+      {
+        "section": "experience",
+        "original": "Service à la clientèle et gestion de la caisse.",
+        "suggested": "Assistance clientèle et gestion de la caisse, traitant en moyenne [number] transactions quotidiennes avec un taux de satisfaction de [percentage]%.",
+        "reason": "Provides context, volume, and a performance metric."
+      }
+    ]
+  },
+  "raw": "{\n  \"isResume\": true,\n  \"strengths\": [\n    {\n      \"point\": \"Strong, quantified impact in web development internship.\",\n      \"evidence\": \"Réduction du temps de chargement de la page d'accueil de 4,2 s à 1,6 s en compressant les images et en chargeant les scripts en différé.\"\n    },\n    {\n      \"point\": \"Relevant technical stack for software engineering roles.\",\n      \"evidence\": \"Développement de nouvelles pages pour le site d'un client avec React.\"\n    },\n    {\n      \"point\": \"Bilingual language proficiency (French native, advanced English).\",\n      \"evidence\": \"Langues : français (langue maternelle), anglais (avancé)\"\n    },\n    {\n      \"point\": \"Academic background in software engineering with cooperative program.\",\n      \"evidence\": \"Baccalauréat en génie logiciel (régime coopératif) — Institut polytechnique de Lachine\"\n    },\n    {\n      \"point\": \"Experience with modern development tools and practices.\",\n      \"evidence\": \"Outils : Git, Docker, Figma\"\n    }\n  ],\n  \"improvements\": [\n    {\n      \"section\": \"profile\",\n      \"priority\": \"medium\",\n      \"excerpt\": \"Étudiante en génie logiciel à la recherche d'un stage de 4 mois à l'hiver 2027. Passionnée par le développement web et le travail d'équipe.\",\n      \"issue\": \"The profile is brief and does not highlight key strengths or specific career goals.\",\n      \"suggestion\": \"Expand the profile to include your main technical strengths, the type of role you seek (e.g., front‑end development), and any notable achievements.\"\n    },\n    {\n      \"section\": \"experience\",\n      \"priority\": \"high\",\n      \"excerpt\": \"Commis aux ventes — Librairie du Plateau, Montréal          2023 – 2025\",\n      \"issue\": \"The sales role lacks quantifiable results or clear relevance to software engineering.\",\n      \"suggestion\": \"Add measurable outcomes (e.g., sales increase, inventory accuracy) and emphasize transferable skills such as teamwork, problem‑solving, or use of technology.\"\n    },\n    {\n      \"section\": \"projects\",\n      \"priority\": \"medium\",\n      \"excerpt\": \"Planif — application de gestion d'horaires (projet de cours, équipe de 4) — Angular, Node.js, SQLite\",\n      \"issue\": \"Project description provides no impact or results.\",\n      \"suggestion\": \"Include a brief result or metric (e.g., number of users, performance improvement) to demonstrate the project's success.\"\n    },\n    {\n      \"section\": \"formatting\",\n      \"priority\": \"low\",\n      \"excerpt\": \"Développeuse web (stage) — Studio Boréal, Montréal          mai 2026 – août 2026\",\n      \"issue\": \"Inconsistent spacing/alignment of dates and locations may affect ATS readability.\",\n      \"suggestion\": \"Standardise the layout: place dates on the right margin and keep location on the same line as the title.\"\n    },\n    {\n      \"section\": \"skills\",\n      \"priority\": \"low\",\n      \"excerpt\": \"Langages : JavaScript, TypeScript, Python, Java, SQL\",\n      \"issue\": \"Skill list lacks proficiency levels.\",\n      \"suggestion\": \"Add brief proficiency indicators (e.g., proficient, intermediate) or note relevant frameworks for each language.\"\n    }\n  ],\n  \"rewordings\": [\n    {\n      \"section\": \"experience\",\n      \"original\": \"Responsable de l'inventaire.\",\n      \"suggested\": \"Gestion de l'inventaire, assurant la précision à [percentage]% et réduisant les ruptures de stock.\",\n      \"reason\": \"Adds a measurable outcome and clarifies the responsibility.\"\n    },\n    {\n      \"section\": \"experience\",\n      \"original\": \"Service à la clientèle et gestion de la caisse.\",\n      \"suggested\": \"Assistance clientèle et gestion de la caisse, traitant en moyenne [number] transactions quotidiennes avec un taux de satisfaction de [percentage]%.\",\n      \"reason\": \"Provides context, volume, and a performance metric.\"\n    }\n  ],\n  \"summary\": \"Your resume shows solid technical foundations, bilingual ability, and a clear quantitative impact from your web development internship. The most critical fix is to enrich the weaker experience sections (sales job and projects) with measurable results and clearer relevance to software engineering. Strengthening the profile summary and polishing formatting will also help recruiters quickly see your fit for a development role.\"\n}"
+}

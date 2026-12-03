@@ -49,6 +49,7 @@ erDiagram
     text description
     text location
     text deadline
+    text blind_mode "NULL (off) | standard | strict"
   }
   applications {
     int id PK

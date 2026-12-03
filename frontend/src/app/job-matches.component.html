@@ -1,0 +1,74 @@
+<div class="page-header">
+  <div>
+    <h1>Job matches</h1>
+    <p>AI-suggested postings based on your resume and profile</p>
+  </div>
+</div>
+
+<div class="alert alert-error" *ngIf="resumes_loaded() && !resumes().length">
+  You need a resume before you can get job matches. <a routerLink="/profile">Upload one on your profile</a>.
+</div>
+
+<div class="card matches-card" *ngIf="resumes().length">
+  <div class="resume-picker" *ngIf="resumes().length > 1">
+    <label for="job-matches-resume">Resume</label>
+    <select id="job-matches-resume" [value]="selected_resume_id()" (change)="selectResume(+$any($event.target).value)">
+      <option *ngFor="let r of resumes()" [value]="r.id">{{ r.originalFilename }}</option>
+    </select>
+  </div>
+
+  <p *ngIf="loading() === 'load'" class="matches-status" role="status">Loading saved matches…</p>
+  <p *ngIf="loading() === 'generate'" class="matches-status" role="status">
+    Finding matching jobs… This can take several seconds.
+  </p>
+
+  <div *ngIf="error()" class="alert alert-error" role="alert">{{ error() }}</div>
+
+  <ng-container *ngIf="!loading()">
+    <button *ngIf="error_kind() === 'load'" class="btn btn-secondary btn-sm" (click)="loadMatches(selected_resume_id()!)">
+      Try again
+    </button>
+
+    <div *ngIf="!current_matches() && error_kind() !== 'load'" class="matches-start">
+      <p class="matches-notice">
+        <strong>Before you start:</strong> the text of your selected resume, along with your profile headline,
+        location and bio, is sent to an external AI service to find the best-fitting open postings. Your email,
+        phone number and postal code are removed first. Matches are saved against this resume and deleted if you
+        replace or delete it. AI suggestions can be wrong or miss a good fit; keep browsing
+        <a routerLink="/jobs">all postings</a> too.
+      </p>
+      <button class="btn btn-primary btn-sm" (click)="generateMatches()">
+        {{ error_kind() === 'generate' ? 'Try again' : 'Find matching jobs' }}
+      </button>
+    </div>
+
+    <div *ngIf="current_matches() as result" class="matches-body">
+      <div class="matches-header">
+        <span class="resume-meta">Generated {{ generatedAt(result.createdAt) | date: 'medium' }}</span>
+        <button class="btn btn-secondary btn-sm" (click)="generateMatches()">Refresh matches</button>
+      </div>
+
+      <ul class="match-list" *ngIf="result.matches.length; else noMatches">
+        <li *ngFor="let m of result.matches">
+          <a class="card job-card match-card" [routerLink]="['/jobs', m.jobId]">
+            <div class="job-card-header">
+              <h2>{{ m.title }}</h2>
+              <span class="badge badge-neutral" *ngIf="m.category">{{ m.category }}</span>
+            </div>
+            <p class="job-meta" *ngIf="m.location">{{ m.location }}</p>
+            <div class="match-score-row">
+              <div class="match-score-bar" [attr.aria-label]="'Match score ' + m.score + ' out of 100'">
+                <div class="match-score-fill" [style.width.%]="m.score"></div>
+              </div>
+              <span class="match-score-label">{{ m.score }}% match</span>
+            </div>
+            <p class="match-reason">{{ m.reason }}</p>
+          </a>
+        </li>
+      </ul>
+      <ng-template #noMatches>
+        <p class="empty-state">No open postings looked like a good fit this time.</p>
+      </ng-template>
+    </div>
+  </ng-container>
+</div>

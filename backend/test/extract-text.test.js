@@ -4,6 +4,7 @@ import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
+import { buildTestPdf } from './helpers/pdf-builder.js';
 
 const { extractResumeText } = await import('../src/ai/extract-text.js');
 
@@ -36,22 +37,49 @@ test('an unsupported mime type throws', async () => {
   await assert.rejects(() => extractResumeText(path, 'text/plain'));
 });
 
-test('a corrupt PDF returns empty text instead of throwing', async () => {
-  const path = writeTmp('bad.pdf', Buffer.from('%PDF-1.4 not actually a pdf'));
+test('a corrupt resume file returns empty text instead of throwing', async () => {
+  const cases = [
+    ['bad.pdf', 'application/pdf', '%PDF-1.4 not actually a pdf'],
+    ['bad.docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'not a zip file'],
+    ['bad.doc', 'application/msword', 'not a real doc'],
+  ];
+  for (const [name, mime, content] of cases) {
+    const path = writeTmp(name, Buffer.from(content));
+    assert.equal(await extractResumeText(path, mime), '', name);
+  }
+});
+
+// A real two-column PDF (#204), built by hand rather than checked in as a binary fixture:
+// a left column (CONTACT, SKILLS) and a right column (EXPERIENCE) of unequal length, like
+// test/fixtures/resumes/04-badly-formatted-two-column.txt, so this exercises the real
+// pdf.js text-position path (extract-text.js), not just columns.js's own logic.
+test('keeps a two-column PDF resume readable instead of interleaving the columns by line', async () => {
+  const pdf = buildTestPdf([
+    { x: 72, y: 740, text: 'PRIYA NATARAJAN' },
+    { x: 72, y: 700, text: 'CONTACT' },
+    { x: 320, y: 700, text: 'PROFESSIONAL EXPERIENCE' },
+    { x: 72, y: 680, text: 'priya.n@example.com' },
+    { x: 320, y: 680, text: 'Rivermoss Coffee Roasters, 2023 - Present' },
+    { x: 72, y: 640, text: 'SKILLS' },
+    { x: 320, y: 640, text: 'Planned 3 seasonal campaigns' },
+    { x: 72, y: 620, text: 'Canva, Mailchimp' },
+    { x: 320, y: 620, text: 'Managed a $40K annual ad budget' },
+    { x: 320, y: 600, text: 'Coordinated 12 in-store events' },
+  ]);
+  const path = writeTmp('two-column.pdf', pdf);
   const text = await extractResumeText(path, 'application/pdf');
-  assert.equal(text, '');
-});
 
-test('a corrupt DOCX returns empty text instead of throwing', async () => {
-  const path = writeTmp('bad.docx', Buffer.from('not a zip file'));
-  const text = await extractResumeText(path, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
-  assert.equal(text, '');
-});
-
-test('a corrupt DOC returns empty text instead of throwing', async () => {
-  const path = writeTmp('bad.doc', Buffer.from('not a real doc'));
-  const text = await extractResumeText(path, 'application/msword');
-  assert.equal(text, '');
+  const lines = text.split('\n').map((l) => l.trim());
+  const contact = lines.indexOf('CONTACT');
+  const skills = lines.indexOf('SKILLS');
+  const experience = lines.indexOf('PROFESSIONAL EXPERIENCE');
+  assert.ok(contact !== -1 && skills !== -1 && experience !== -1, text);
+  // The bug this fixes: without column handling, "CONTACT" and "PROFESSIONAL EXPERIENCE"
+  // land on the same output line, and the right column's bullets interrupt the left
+  // column's own sections.
+  assert.ok(contact < skills, 'left column stays in its own order');
+  assert.doesNotMatch(lines[contact], /EXPERIENCE/);
+  assert.ok(!lines.slice(contact, skills + 1).some((l) => l.includes('campaign') || l.includes('budget')));
 });
 
 test.after(() => rmSync(tmp, { recursive: true, force: true }));

@@ -1,0 +1,25 @@
+Object-Oriented Programming — Lab 4 Report
+Inheritance and Polymorphism
+
+Submitted by: Jordan Lee
+Lab section: X2
+Date: 2026-10-14
+
+1. Objective
+The objective of this lab was to implement a class hierarchy for geometric shapes (Shape, Circle, Rectangle, Triangle) and to use virtual functions so that the area of each shape is computed at run time.
+
+2. Procedure
+A base class Shape was written with a pure virtual function area(). Each derived class overrides area() using its own formula. A vector of Shape pointers was filled with one object of each type, and a loop called area() on every element. The program was compiled with g++ -Wall -std=c++17 and tested with the inputs given in the lab handout.
+
+3. Results
+Table 1. Areas computed by the program
+Circle (r = 2.0): 12.566
+Rectangle (3.0 x 4.5): 13.5
+Triangle (b = 6.0, h = 2.0): 6.0
+All three values match the hand calculations to three decimal places.
+
+4. Discussion
+Declaring area() as pure virtual prevents Shape from being instantiated on its own. Without the virtual keyword, the loop called the base-class version and printed 0 for every shape, which shows why dynamic dispatch is needed. A virtual destructor was also added so that deleting a derived object through a base pointer frees it correctly.
+
+5. Conclusion
+The lab met its objective. Polymorphism let one loop handle every shape type, and adding a new shape only requires a new derived class.

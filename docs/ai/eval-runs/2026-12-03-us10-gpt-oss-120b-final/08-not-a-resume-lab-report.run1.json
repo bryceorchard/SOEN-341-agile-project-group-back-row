@@ -1,0 +1,27 @@
+{
+  "fixture": "08-not-a-resume-lab-report.txt",
+  "run": 1,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "promptVersion": "resume-feedback-v3",
+  "temperature": 0.2,
+  "reasoningEffort": "low",
+  "maxTokens": 5000,
+  "latencyMs": 541,
+  "usage": {
+    "input": 2307,
+    "output": 80
+  },
+  "stopReason": "stop",
+  "valid": true,
+  "errors": [],
+  "flags": [],
+  "feedback": {
+    "isResume": false,
+    "summary": "The provided document is a lab report, not a resume or CV. Please submit an actual resume for review.",
+    "strengths": [],
+    "improvements": [],
+    "rewordings": []
+  },
+  "raw": "{\n  \"isResume\": false,\n  \"strengths\": [],\n  \"improvements\": [],\n  \"rewordings\": [],\n  \"summary\": \"The provided document is a lab report, not a resume or CV. Please submit an actual resume for review.\"\n}"
+}
