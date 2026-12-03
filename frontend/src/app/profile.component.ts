@@ -2,6 +2,7 @@ import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { AuthService, API_BASE } from './auth.service';
 import { openBlobInNewTab } from './open-blob';
 import { parseServerTime } from './notification.service';
@@ -117,6 +118,21 @@ export function fileTypeLabel(mimeType: string): string {
   return ALLOWED_RESUME_TYPES[mimeType] ?? mimeType;
 }
 
+interface SavedJob {
+  jobId: number;
+  savedAt: string;
+  job: {
+    id: number;
+    title: string;
+    description: string;
+    location: string | null;
+    category: string | null;
+    deadline: string | null;
+    status: string;
+    archivedAt: string | null;
+  };
+}
+
 interface ProfileData {
   fullName: string | null;
   headline: string | null;
@@ -129,7 +145,7 @@ interface ProfileData {
   selector: 'profile',
   templateUrl: './profile.component.html',
   styleUrl: './profile.component.css',
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink],
 })
 export class Profile implements OnInit {
   private form_builder = inject(FormBuilder);
@@ -171,6 +187,10 @@ export class Profile implements OnInit {
   upload_form: FormGroup;
   profile_form: FormGroup;
 
+  saved_jobs = signal<SavedJob[]>([]);
+  saved_jobs_loading = signal(false);
+  saved_jobs_error = signal('');
+
   constructor() {
     this.upload_form = this.form_builder.group({ resume: [''] });
     const field = () => ['', Validators.maxLength(PROFILE_FIELD_MAX)];
@@ -186,6 +206,7 @@ export class Profile implements OnInit {
   ngOnInit() {
     if (this.user()?.role !== 'recruiter') {
       this.refreshResumes();
+      this.refreshSavedJobs();
     }
     this.http_client.get<{ profile: ProfileData }>(`${API_BASE}/profile`).subscribe((res) => {
       this.profile_form.patchValue({
@@ -398,5 +419,32 @@ export class Profile implements OnInit {
     this.http_client
       .get<{ resumes: Resume[] }>(`${API_BASE}/resumes`)
       .subscribe((res) => this.resumes.set(res.resumes));
+  }
+
+  private refreshSavedJobs() {
+    this.saved_jobs_loading.set(true);
+    this.saved_jobs_error.set('');
+    this.http_client.get<{ savedJobs: SavedJob[] }>(`${API_BASE}/saved-jobs`).subscribe({
+      next: (res) => {
+        this.saved_jobs.set(res.savedJobs);
+        this.saved_jobs_loading.set(false);
+      },
+      error: (err) => {
+        this.saved_jobs_error.set(err?.error?.error ?? 'Could not load saved jobs.');
+        this.saved_jobs_loading.set(false);
+      },
+    });
+  }
+
+  unsaveJob(jobId: number) {
+    this.saved_jobs_error.set('');
+    this.http_client.delete(`${API_BASE}/saved-jobs/${jobId}`).subscribe({
+      next: () => {
+        this.saved_jobs.update((jobs) => jobs.filter((item) => item.jobId !== jobId));
+      },
+      error: (err) => {
+        this.saved_jobs_error.set(err?.error?.error ?? 'Could not remove saved job.');
+      },
+    });
   }
 }

@@ -19,6 +19,7 @@ describe('US-02 acceptance', () => {
     fixture = TestBed.createComponent(Profile);
     fixture.detectChanges();
     http.expectOne(`${API_BASE}/resumes`).flush({ resumes });
+    http.expectOne(`${API_BASE}/saved-jobs`).flush({ savedJobs: [] });
     http.expectOne(`${API_BASE}/profile`).flush({ profile: EMPTY_PROFILE });
     await render();
   }

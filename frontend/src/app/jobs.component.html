@@ -33,12 +33,27 @@
 
 <p class="empty-state" *ngIf="loading()">Loading postings…</p>
 <div class="alert alert-error" *ngIf="error()">{{ error() }}</div>
+<div class="alert alert-error" *ngIf="save_error()" role="alert">{{ save_error() }}</div>
 
 <div class="job-list" *ngIf="!loading() && !error() && jobs().length; else noJobs">
   <a class="card job-card" *ngFor="let j of jobs()" [routerLink]="['/jobs', j.id]" queryParamsHandling="preserve">
     <div class="job-card-header">
       <h2>{{ j.title }}</h2>
-      <span class="badge badge-neutral" *ngIf="j.category">{{ j.category }}</span>
+      <div class="job-card-header-actions">
+        <span class="badge badge-neutral" *ngIf="j.category">{{ j.category }}</span>
+        <button
+          *ngIf="is_job_seeker()"
+          type="button"
+          class="btn btn-sm"
+          style="margin-left: 10px;"
+          [ngClass]="isSaved(j.id) ? 'btn-primary' : 'btn-secondary'"
+          [attr.aria-pressed]="isSaved(j.id)"
+          [disabled]="isSaving(j.id)"
+          (click)="toggleSave($event, j.id)"
+        >
+          {{ isSaved(j.id) ? 'Saved' : 'Save' }}
+        </button>
+      </div>
     </div>
     <p class="job-meta" *ngIf="j.location">{{ j.location }}</p>
     <p class="job-excerpt">{{ excerpt(j.description) }}</p>
