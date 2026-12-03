@@ -90,10 +90,12 @@ protect the team's shared AI provider quota, which both features draw from, not 
 feature independently. A consequence: heavy use of one feature counts against the other's budget
 too. Worth splitting into separate buckets if that turns out to surprise users in the demo.
 
-## Prompt design (v1)
+## Prompt design (v2)
 
 The full text is `JOB_MATCH_SYSTEM_PROMPT` in `backend/src/ai/job-match-prompt.js`. Mirrors
-US-10's prompt structure where the same concern applies:
+US-10's prompt structure where the same concern applies. v2 (`job-match-v2`) redacts the profile
+fields the same way as the resume (see Privacy considerations); the instructions are unchanged
+from v1.
 
 | Rule | Why |
 | --- | --- |
@@ -146,7 +148,8 @@ list adds roughly 100-700 characters per candidate job, bounded by `MAX_CANDIDAT
 Same resume-privacy posture as US-10: resume text is sent to the AI service only on an explicit
 `POST` request (never automatically), through the same `prepareResumeText()` redaction (email,
 phone, postal code removed before sending). This feature additionally sends three profile fields
-(headline, location, bio) and the open job postings' own title/description/location/category,
+(headline, location, bio), each passed through the same redaction first, and the open job
+postings' own title/description/location/category,
 which are already public (shown in the public job search) or the user's own self-reported profile
 text, so no new category of private data leaves the server beyond what US-10 already established.
 Only the resume's owner can request or view its matches (`ownResume()` check, same pattern as
@@ -156,8 +159,8 @@ Suggested UI notice, next to wherever "Recommended for you" is shown (to be writ
 builds the frontend for this, and reviewed against US-10's actual privacy notice in
 `us10-resume-feedback.md` once that's finalized):
 
-> Clicking **Find matching jobs** sends this resume's text (with your email, phone number and
-> postal code removed) and your profile's headline, location and bio to an external AI service, to
+> Clicking **Find matching jobs** sends this resume's text and your profile's headline, location
+> and bio (with your email, phone number and postal code removed) to an external AI service, to
 > compare against the platform's current open postings. Only you can see your matches.
 
 ## Failure-handling behavior

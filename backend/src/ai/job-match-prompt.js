@@ -8,7 +8,7 @@
 import { prepareResumeText } from './prompt.js';
 import { JOB_MATCH_JSON_SCHEMA } from './job-match-schema.js';
 
-export const JOB_MATCH_PROMPT_VERSION = 'job-match-v1';
+export const JOB_MATCH_PROMPT_VERSION = 'job-match-v2';
 // A posting's own description rarely needs more than this to judge fit; keeps the prompt
 // bounded regardless of how verbose a recruiter's listing is.
 const MAX_JOB_DESCRIPTION_CHARS = 600;
@@ -52,15 +52,24 @@ function buildJobsBlock(jobs) {
     .join('\n\n');
 }
 
+// The profile fields are typed by the job seeker, so they get the same redaction as the
+// resume (email, phone number, postal code, look-alike <resume> tags) before they go to the
+// AI service. A field that is empty after cleaning is left out.
+function buildProfileLines(profile) {
+  const fields = [
+    ['Headline', profile?.headline],
+    ['Location', profile?.location],
+    ['Bio', profile?.bio],
+  ]
+    .map(([label, value]) => [label, value ? prepareResumeText(value).text : ''])
+    .filter(([, value]) => value);
+  if (!fields.length) return [];
+  return ['', '<profile>', ...fields.map(([label, value]) => `${label}: ${value}`), '</profile>'];
+}
+
 function buildUserPrompt(resumeText, { truncated, profile, jobs }) {
   const lines = ['Match this job seeker to the open job postings below, most relevant first.'];
-  if (profile?.headline || profile?.location || profile?.bio) {
-    lines.push('', '<profile>');
-    if (profile.headline) lines.push(`Headline: ${profile.headline}`);
-    if (profile.location) lines.push(`Location: ${profile.location}`);
-    if (profile.bio) lines.push(`Bio: ${profile.bio}`);
-    lines.push('</profile>');
-  }
+  lines.push(...buildProfileLines(profile));
   if (truncated) lines.push('', 'The resume below was cut off for length; match on what is shown.');
   lines.push('', '<resume>', resumeText, '</resume>', '', '<jobs>', buildJobsBlock(jobs), '</jobs>');
   return lines.join('\n');
