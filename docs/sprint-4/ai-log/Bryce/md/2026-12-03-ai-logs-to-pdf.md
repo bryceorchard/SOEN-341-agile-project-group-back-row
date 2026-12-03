@@ -26,7 +26,7 @@
   - wide tables (eval reports) given proportional column widths and smaller text.
 - Checked page renders of a review log and an eval report. Remaining overflow is at most 33 pt into the margin in 7 files; nothing is cut off.
 - Result: md and PDF counts match in every sprint: 14/14, 19/19, 17/17, 15/15 (sprint 4 includes `pr270-review` and this log).
-- Prompt 2: copied the 51 new PDFs and this log into a fresh clone, committed on `ai-log/bryce-2026-12-03-ai-logs-to-pdf`, opened a PR against `main`. Not merged.
+- Prompt 2: copied the 51 new PDFs and this log into a fresh clone, committed `8351e7b` on `ai-log/bryce-2026-12-03-ai-logs-to-pdf`, opened PR #279 (related to #217; labels `documentation`, `sprint-4`, `priority: low`; milestone Sprint 4). Not merged.
 
 ## Decision
 
