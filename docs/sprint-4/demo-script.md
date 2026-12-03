@@ -23,7 +23,7 @@ Files to upload during the demo are in `docs/sprint-4/demo/`:
 
 1. `git pull` on `main`. Node 24 (`nvm use`).
 2. `backend/.env` has `AI_API_KEY`, `AI_PROVIDER=groq` and the Groq model and base URL (see
-   `backend/.env.example`). `npm start` loads it once #260 is merged. `# AI_PROVIDER=mock` stays commented out unless Groq is down.
+   `backend/.env.example`). `npm start` loads it (#260). `# AI_PROVIDER=mock` stays commented out unless Groq is down.
 3. Reset the data: `cd backend && npm ci && npm run db:reset`. This also moves "Junior QA Automation Tester"
    (job 15) to two days from today, so the deadline reminder fires.
 4. Start both: `npm start` in `backend/`, `npm start` in `frontend/`. Open http://localhost:4200.
@@ -33,8 +33,7 @@ Files to upload during the demo are in `docs/sprint-4/demo/`:
 6. Nobody on the team requests AI feedback, job matches or runs `npm run ai:eval` in the 10 minutes
    before recording.
 7. Have a second browser window (or a private window) ready for the recruiter.
-8. Open in tabs, for the end: the GitHub Actions page for `main`, the SonarCloud report, the project
-   board, the acceptance-test issues and `docs/sprint-4/ai-log/`.
+8. Open the GitHub tabs listed in [`github-demo-plan.md`](github-demo-plan.md) for the GitHub part.
 
 ## Script
 
@@ -85,7 +84,7 @@ backend, and say on camera that it is the fixed sample reply, not real AI output
 ### 6. Notifications (Feature 5) — 1 min
 
 1. Seeker window: the bell's unread count goes up on the next page change, or within
-   15 seconds once #254 is merged (60 before).
+   15 seconds (#254).
    Open Notifications: the interview invite.
 2. The deadline reminders, including "Junior QA Automation Tester" (job 15), which `db:reset` always sets to close in two days.
 3. Recruiter window: the bell shows "New application" for Sam's application from step 4.
@@ -109,11 +108,9 @@ Only if at least a minute has passed since the last AI request. As `seeker@examp
 matches → choose the resume → privacy notice → **Find matching jobs**. US-11 is not part of
 Feature 6 (US-23 fills the second slot), so skip it if time is short.
 
-### 10. Process and quality — 2 min
+### 10. Process and quality
 
-1. GitHub Actions on `main`: `backend`, `frontend` and SonarCloud green; the static-analysis report.
-2. A reviewed PR (the reviewer checklist from #211), the project board, the acceptance-test issues
-   with their evidence (#147, #213), and the AI usage logs.
+Covered in the GitHub part of the presentation: see [`github-demo-plan.md`](github-demo-plan.md).
 
 ## Who presents what
 
