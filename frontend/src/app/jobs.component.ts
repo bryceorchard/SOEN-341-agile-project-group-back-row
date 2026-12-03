@@ -1,9 +1,9 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { API_BASE } from './auth.service';
+import { API_BASE, AuthService } from './auth.service';
 
 export interface JobSummary {
   id: number;
@@ -49,12 +49,21 @@ export class Jobs implements OnInit {
   private form_builder = inject(FormBuilder);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
+  private auth = inject(AuthService);
 
   jobs = signal<JobSummary[]>([]);
   categories = signal<string[]>([]);
   loading = signal(false);
   error = signal('');
+  save_error = signal('');
+  saved_ids = signal<Set<number>>(new Set());
+  saving_ids = signal<Set<number>>(new Set());
   filter_form: FormGroup;
+
+  is_job_seeker = computed(() => {
+    const user = this.auth.currentUser();
+    return !!user && user.role !== 'recruiter';
+  });
 
   constructor() {
     this.filter_form = this.form_builder.group({ keyword: '', location: '', category: '' });
@@ -64,6 +73,10 @@ export class Jobs implements OnInit {
     this.http_client
       .get<{ categories: string[] }>(`${API_BASE}/jobs/categories`)
       .subscribe((res) => this.categories.set(res.categories));
+
+    if (this.is_job_seeker()) {
+      this.loadSavedJobs();
+    }
 
     // Seed the form from the URL so a shared link or a page reload keeps the same filters.
     const params = this.route.snapshot.queryParams;
@@ -100,5 +113,69 @@ export class Jobs implements OnInit {
 
   excerpt(description: string): string {
     return description.length > 140 ? `${description.slice(0, 140)}…` : description;
+  }
+
+  private loadSavedJobs() {
+    this.http_client
+      .get<{ savedJobs: { jobId: number }[] }>(`${API_BASE}/saved-jobs`)
+      .subscribe({
+        next: (res) => {
+          this.saved_ids.set(new Set(res.savedJobs.map((item) => item.jobId)));
+        },
+        error: () => {},
+      });
+  }
+
+  isSaved(jobId: number): boolean {
+    return this.saved_ids().has(jobId);
+  }
+
+  isSaving(jobId: number): boolean {
+    return this.saving_ids().has(jobId);
+  }
+
+  toggleSave(event: Event, jobId: number) {
+    event.preventDefault();
+    event.stopPropagation();
+    if (this.saving_ids().has(jobId)) return;
+
+    const currentlySaved = this.saved_ids().has(jobId);
+    this.save_error.set('');
+    this.setSaving(jobId, true);
+
+    const request$ = currentlySaved
+      ? this.http_client.delete(`${API_BASE}/saved-jobs/${jobId}`)
+      : this.http_client.post(`${API_BASE}/saved-jobs/${jobId}`, {});
+
+    request$.subscribe({
+      next: () => {
+        this.saved_ids.update((prev) => {
+          const next = new Set(prev);
+          if (currentlySaved) {
+            next.delete(jobId);
+          } else {
+            next.add(jobId);
+          }
+          return next;
+        });
+        this.setSaving(jobId, false);
+      },
+      error: (err) => {
+        this.save_error.set(err?.error?.error ?? 'Could not update saved job.');
+        this.setSaving(jobId, false);
+      },
+    });
+  }
+
+  private setSaving(jobId: number, saving: boolean) {
+    this.saving_ids.update((prev) => {
+      const next = new Set(prev);
+      if (saving) {
+        next.add(jobId);
+      } else {
+        next.delete(jobId);
+      }
+      return next;
+    });
   }
 }

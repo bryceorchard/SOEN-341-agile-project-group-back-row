@@ -179,3 +179,39 @@
     <p class="empty-state">No resumes uploaded yet.</p>
   </ng-template>
 </div>
+
+<div class="card resumes-card" style="margin-top: 20px;" *ngIf="user()?.role !== 'recruiter'">
+  <h2>Saved jobs</h2>
+
+  <div *ngIf="saved_jobs_error()" class="alert alert-error" role="alert">{{ saved_jobs_error() }}</div>
+  <p *ngIf="saved_jobs_loading()" class="resume-meta" role="status">Loading saved jobs…</p>
+
+  <ng-container *ngIf="!saved_jobs_loading()">
+    <ul class="resume-list" *ngIf="saved_jobs().length; else noSavedJobs">
+      <li *ngFor="let item of saved_jobs()" class="resume-item">
+        <div class="resume-row">
+          <div class="resume-info">
+            <span class="resume-name">
+              <a [routerLink]="['/jobs', item.jobId]">{{ item.job.title }}</a>
+              <span *ngIf="item.job.archivedAt" class="badge">Archived</span>
+              <span *ngIf="!item.job.archivedAt && item.job.status !== 'open'" class="badge">Closed</span>
+            </span>
+            <span class="resume-meta">
+              <ng-container *ngIf="item.job.location">{{ item.job.location }} · </ng-container>
+              <ng-container *ngIf="item.job.category">{{ item.job.category }} · </ng-container>
+              Saved {{ item.savedAt | date: 'mediumDate' }}
+              <ng-container *ngIf="item.job.deadline"> · Deadline {{ item.job.deadline | date: 'mediumDate' }}</ng-container>
+            </span>
+          </div>
+          <div class="resume-actions">
+            <a class="btn btn-secondary btn-sm" [routerLink]="['/jobs', item.jobId]">View</a>
+            <button class="btn btn-danger btn-sm" type="button" (click)="unsaveJob(item.jobId)">Remove</button>
+          </div>
+        </div>
+      </li>
+    </ul>
+    <ng-template #noSavedJobs>
+      <p class="empty-state">No saved jobs yet.</p>
+    </ng-template>
+  </ng-container>
+</div>
