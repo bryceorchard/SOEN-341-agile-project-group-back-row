@@ -24,6 +24,12 @@
     afterwards"
 12. (2026-12-03) "just use the ui" (post both reviews through the GitHub web UI).
 13. (2026-12-03) "can you fix the merge conflicts on #245 and #249?"
+14. (2026-12-03) "great. can you review these and try to merge where possible?", with a screenshot of
+    the open PRs #251, #249 and #245. Answer to the follow-up question on #251: "Ship UI, fix bio first".
+15. (2026-12-03, during prompt 14) "after, do an overview of the sprint 4 board and put everything where
+    it needs to be". Answers to the follow-up questions: close #209, move overdue target dates to Dec 4,
+    move #219, #220 and #221 to In Progress.
+16. (2026-12-03, during prompt 15) "oh, us-11 needs to be demoable actually"
 
 ## Context / Findings
 **Prompt 1**
@@ -218,6 +224,35 @@ post.
   clean. All four checks green on both.
 - Branch protection dismisses stale approvals, so both pushes dismissed Bryce's approvals
   (reviews 6176951161 and 6177059525).
+
+**Prompt 14**
+- #251 (Mahmoud, US-11 job-matching UI) was stacked on #245's branch and contradicted the "backend-only
+  prototype" scope in the #245 review. Merged locally with #245 and `main`: frontend 205/205, lint
+  clean, development build OK; backend 246/246. Its privacy notice said email, phone and postal code are
+  removed, but the profile headline, location and bio went to the provider as typed.
+- #249: re-approved at `fbfcd4b` (review 6177386956) and squash-merged as `b4f3127`.
+- `2588ef7` on #245's branch: the profile fields now get the same redaction as the resume, prompt
+  `job-match-v2`, a new test (fails on the old code, 2 failures), and `docs/ai/us11-job-matching.md`
+  updated. Backend 247/247.
+- #251: approved at `3213f7c` (review 6177485257, one nit: no error handler on `GET /resumes`), then
+  merged into #245's branch (`e5fc213`, both AI log entries kept); GitHub marked #251 merged.
+- #245: CI green at `e5fc213`, re-approved (review 6177595019), squash-merged as `81b41c2`; it closed
+  #204. `main` CI green after the merge.
+
+**Prompt 15**: Sprint 4 board, in the GitHub UI.
+- #40 and #54: Sprint 4 milestone and `sprint-4` label (REST), shipped items ticked, Mahmoud assigned to
+  #54; on the board In Progress, Sprint 4, start Dec 3 (#40) and Dec 2 (#54), target Dec 4.
+- #209: all five boxes ticked and closed as completed (all 13 backend findings fixed or won't fix).
+- Target date moved to Dec 4 on the 18 open Sprint 4 items that had passed ones. One click set #214 to
+  Nov 21 by mistake; corrected to Dec 4.
+- #219, #220 and #221: Todo to In Progress.
+- Result: Done has the 14 closed items, In Progress the 20 open Sprint 4 items, Backlog only US-12 to
+  US-19; Todo and In Review are empty. Every open Sprint 4 item targets Dec 4.
+
+**Prompt 16**: US-11 was already on `main` (`81b41c2`). Ran it end to end against a fresh seeded database
+with `AI_PROVIDER=mock`: login as the seeded job seeker, resume upload, `GET` (no matches yet), `POST`
+(2 ranked matches, `job-match-v2`), `GET` again (saved matches). Not run against the real model: no
+key in the session, and CI must not call the provider.
 
 ## Decision
 **Bryce:** Kept the five PRs (#238–#242) and merged them with the other open PRs on 2026-12-01 using an admin override instead of waiting for reviews, because of the presentation deadline. On 2026-12-02 I asked for drafts of my Decision and Reflection sections, and chose to send the team reminder myself. I kept Claude's drafts of those sections as written.
