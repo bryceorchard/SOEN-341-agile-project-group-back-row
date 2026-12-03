@@ -8,6 +8,7 @@
 ## Task / Prompt
 1. Verify that the setup commands in the root `README.md` still work.
 2. Apply the recommended fix for the problem found in prompt 1.
+3. Add #255 and #256 to the Sprint 4 board, using the browser.
 
 ## Context / Findings
 - Checked against `main` at `a41fece` in a fresh shallow clone on Linux (sandbox, Node 24.22.3).
@@ -39,7 +40,12 @@
   - Node 24.22.3: clean `npm ci` downloads the prebuild (no `node-gyp`); `db:migrate`, `db:seed`, `lint` OK; `npm test` 247 pass, 0 fail
   - Node 22.23.5: `npm test` 247 pass, 0 fail
   - CI install path (`npm ci --ignore-scripts && npm rebuild better-sqlite3`) works on both, with no compile
-- Opened a PR that closes #255, with this log on the same branch.
+- Opened #256 (closes #255), with this log on the same branch. CI: `backend`, `frontend`, SonarCloud all passed.
+
+### Prompt 3: sprint board
+- The Sprint 4 board (user project 9) tracks issues only; PRs show in its "Linked pull requests" column. So #255 was added and #256 was not given its own row.
+- Added #255 through the GitHub UI (built-in browser) and set its fields: Status In Review, Priority P2 ("Sprint 4 improvements: cut first if time runs out"), Sprint "Sprint 4", Start Dec 3, 2026, Target Dec 4, 2026 (same target as the other Sprint 4 items).
+- Status was briefly set to Done by a mis-click, then corrected to In Review.
 
 ## Decision
 
