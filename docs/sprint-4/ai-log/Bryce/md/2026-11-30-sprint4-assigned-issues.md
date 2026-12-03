@@ -20,6 +20,8 @@
 8. (2026-12-02) "you can do the save" (the Timeline view's Sprint 4 filter).
 9. (2026-12-02) "what more is left for me to do?"
 10. (2026-12-02) "can you elaborate on what I need to do for #245?"
+11. (2026-12-03) "keep US-11 as a prototype. can you do the review please? also can you review #249
+    afterwards"
 
 ## Context / Findings
 **Prompt 1**
@@ -184,6 +186,14 @@ run on a real model, and one request can approach the free plan's per-minute tok
 library swap (`pdf-parse` → `pdfjs-dist`) changes extraction for US-10 and Blind Resume Mode the day
 before the demo. Laid out the US-11 scope decision, review comments for Bryce to post, and the merge
 steps in chat; nothing posted.
+
+**Prompt 11**: Bryce decided US-11 stays a backend-only prototype (#54 in the backlog). Posting the
+approving review on #245 under his account was blocked by the session's permission check, so nothing
+was posted. Reviewed #249 (Mahmoud, US-04 saved jobs) at `d3009a3`: clean merge with `main`, 205/205
+backend tests, lint clean, all checks green; findings were the scope question (US-04 was a P3 backlog
+story), a test-helper comment that refers to files from #245, a 201 on a no-op save, and a conflict
+with #245 in Mahmoud's AI log file. Both reviews written to `Assignment 1/Claude outputs/` for Bryce to
+post.
 
 ## Decision
 **Bryce:** Kept the five PRs (#238–#242) and merged them with the other open PRs on 2026-12-01 using an admin override instead of waiting for reviews, because of the presentation deadline. On 2026-12-02 I asked for drafts of my Decision and Reflection sections, and chose to send the team reminder myself. I kept Claude's drafts of those sections as written.
