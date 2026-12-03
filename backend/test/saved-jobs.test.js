@@ -1,26 +1,14 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import request from 'supertest';
+import { rmSync } from 'node:fs';
+import { createTestApp } from './helpers/test-app.js';
 
 // Route-level tests for US-04: saving/favouriting job postings.
 
-const tmp = mkdtempSync(join(tmpdir(), 'cc-saved-jobs-'));
-process.env.UPLOAD_DIR = join(tmp, 'uploads');
-
-const { default: Database } = await import('better-sqlite3');
-const { migrate } = await import('../db/migrate.js');
-const { createApp } = await import('../src/app.js');
-
 let api;
-let db;
-before(() => {
-  db = new Database(':memory:');
-  db.pragma('foreign_keys = ON');
-  migrate(db);
-  api = request(createApp(db));
+let tmp;
+before(async () => {
+  ({ api, tmp } = await createTestApp('cc-saved-jobs-'));
 });
 after(() => rmSync(tmp, { recursive: true, force: true }));
 
