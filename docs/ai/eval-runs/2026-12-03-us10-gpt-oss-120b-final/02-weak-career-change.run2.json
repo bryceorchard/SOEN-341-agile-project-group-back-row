@@ -1,0 +1,165 @@
+{
+  "fixture": "02-weak-career-change.txt",
+  "run": 2,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "promptVersion": "resume-feedback-v3",
+  "temperature": 0.2,
+  "reasoningEffort": "low",
+  "maxTokens": 5000,
+  "latencyMs": 3285,
+  "usage": {
+    "input": 2208,
+    "output": 1309
+  },
+  "stopReason": "stop",
+  "valid": true,
+  "errors": [],
+  "flags": [
+    {
+      "severity": "fail",
+      "check": "invented-number",
+      "detail": "rewordings[1].suggested has numbers the resume doesn't (use a [placeholder]): 15"
+    },
+    {
+      "severity": "fail",
+      "check": "invented-number",
+      "detail": "rewordings[2].suggested has numbers the resume doesn't (use a [placeholder]): 20"
+    },
+    {
+      "severity": "warn",
+      "check": "invented-number",
+      "detail": "improvements[0].suggestion has numbers the resume doesn't: 15"
+    },
+    {
+      "severity": "warn",
+      "check": "invented-number",
+      "detail": "improvements[2].suggestion has numbers the resume doesn't: 20"
+    },
+    {
+      "severity": "warn",
+      "check": "invented-number",
+      "detail": "improvements[3].suggestion has numbers the resume doesn't: 95"
+    },
+    {
+      "severity": "warn",
+      "check": "demographic-words",
+      "detail": "check these in context: nationality, marital"
+    },
+    {
+      "severity": "fail",
+      "check": "expectation",
+      "detail": "output mentions none of: employes / typo / spelling"
+    }
+  ],
+  "feedback": {
+    "isResume": true,
+    "summary": "Your resume shows strong, long‑term management experience and relevant ongoing project‑management education, which are valuable for a Project Coordinator role. However, the lack of specific, results‑focused language and a tailored objective makes it hard for recruiters to see the direct fit. Revise your bullets to include measurable outcomes and reframe the objective and skills sections to highlight coordination, scheduling, and stakeholder‑communication abilities. Removing unnecessary personal details will also keep the focus on your professional qualifications.",
+    "strengths": [
+      {
+        "point": "Extensive management experience with long tenure at a single employer.",
+        "evidence": "Store Manager, Bricomax Hardware (Montreal)        2009 - present"
+      },
+      {
+        "point": "Demonstrated leadership and staff supervision.",
+        "evidence": "- Responsible for staff"
+      },
+      {
+        "point": "Experience handling inventory, ordering, and supplier relations.",
+        "evidence": "- In charge of inventory and ordering, worked with supplier's"
+      },
+      {
+        "point": "Relevant ongoing education in project management.",
+        "evidence": "Currently taking: Certificate in Project Management (online), 2026"
+      },
+      {
+        "point": "Basic proficiency with core Microsoft Office tools.",
+        "evidence": "Microsoft Word, Excel, Outlook, Internet"
+      }
+    ],
+    "improvements": [
+      {
+        "section": "profile",
+        "priority": "high",
+        "excerpt": "OBJECTIVE\nTo obtain a challenging position in a dynamic company where I can use my skills and grow with the company.",
+        "issue": "Objective is vague and does not mention project coordination or relevant skills.",
+        "suggestion": "Rewrite the objective to target project coordination, e.g., \"Seeking a Project Coordinator role where I can apply my 15+ years of management, scheduling, and stakeholder communication experience to deliver successful projects.\""
+      },
+      {
+        "section": "experience",
+        "priority": "high",
+        "excerpt": "- Responsible for managing the store",
+        "issue": "Bullet lacks concrete results or metrics, making impact unclear.",
+        "suggestion": "Add measurable outcomes, such as sales growth, cost savings, or team performance improvements."
+      },
+      {
+        "section": "experience",
+        "priority": "medium",
+        "excerpt": "- Did the schedules and payroll",
+        "issue": "Verb phrasing is informal and does not highlight coordination skills.",
+        "suggestion": "Rephrase to emphasize planning and coordination, e.g., \"Created weekly staff schedules and processed payroll for 20+ employees, ensuring on‑time payments and optimal coverage.\""
+      },
+      {
+        "section": "experience",
+        "priority": "medium",
+        "excerpt": "- Handled customer complaints",
+        "issue": "No indication of resolution success or impact.",
+        "suggestion": "Include results, e.g., \"Resolved customer complaints, achieving a 95% satisfaction rating.\""
+      },
+      {
+        "section": "skills",
+        "priority": "medium",
+        "excerpt": "Hard working, Team player, Good communication skills, Punctual, Leadership",
+        "issue": "Soft‑skill list is generic and not tailored to project coordination.",
+        "suggestion": "Replace with project‑relevant skills such as \"Project scheduling, Stakeholder communication, Risk management, Budget tracking, Agile/Waterfall methodologies\"."
+      },
+      {
+        "section": "formatting",
+        "priority": "low",
+        "excerpt": "Nationality: Polish   Marital status: Married",
+        "issue": "Personal details not expected in Canadian resumes and may introduce bias.",
+        "suggestion": "Remove nationality and marital status lines."
+      },
+      {
+        "section": "education",
+        "priority": "low",
+        "excerpt": "DEC in Business Administration, 1993",
+        "issue": "Degree abbreviation not explained; date format inconsistent with other entries.",
+        "suggestion": "Write as \"DEC in Business Administration, 1993\" (keep) but consider adding institution name for clarity."
+      }
+    ],
+    "rewordings": [
+      {
+        "section": "experience",
+        "original": "- Responsible for managing the store",
+        "suggested": "- Managed daily operations of a high‑traffic hardware store, overseeing sales, inventory, and staff performance",
+        "reason": "Adds action verb, scope, and context, making the responsibility clearer and more impactful."
+      },
+      {
+        "section": "experience",
+        "original": "- Responsible for staff",
+        "suggested": "- Supervised a team of 15 employees, handling hiring, training, and performance evaluations",
+        "reason": "Specifies team size and key HR tasks, demonstrating leadership relevance to coordination roles."
+      },
+      {
+        "section": "experience",
+        "original": "- Did the schedules and payroll",
+        "suggested": "- Developed weekly staff schedules and processed payroll for 20+ employees, ensuring compliance and timely payment",
+        "reason": "Uses stronger verbs and quantifies workload, highlighting organizational skills."
+      },
+      {
+        "section": "experience",
+        "original": "- Handled customer complaints",
+        "suggested": "- Addressed and resolved customer complaints, maintaining a high satisfaction rate",
+        "reason": "Emphasizes problem‑solving and outcome."
+      },
+      {
+        "section": "experience",
+        "original": "- In charge of inventory and ordering, worked with supplier's",
+        "suggested": "- Managed inventory levels and placed orders with suppliers, reducing stockouts by [percentage] and optimizing reorder cycles",
+        "reason": "Shows impact on inventory efficiency; placeholder indicates where a real figure should be added."
+      }
+    ]
+  },
+  "raw": "{\n  \"isResume\": true,\n  \"strengths\": [\n    {\n      \"point\": \"Extensive management experience with long tenure at a single employer.\",\n      \"evidence\": \"Store Manager, Bricomax Hardware (Montreal)        2009 - present\"\n    },\n    {\n      \"point\": \"Demonstrated leadership and staff supervision.\",\n      \"evidence\": \"- Responsible for staff\"\n    },\n    {\n      \"point\": \"Experience handling inventory, ordering, and supplier relations.\",\n      \"evidence\": \"- In charge of inventory and ordering, worked with supplier's\"\n    },\n    {\n      \"point\": \"Relevant ongoing education in project management.\",\n      \"evidence\": \"Currently taking: Certificate in Project Management (online), 2026\"\n    },\n    {\n      \"point\": \"Basic proficiency with core Microsoft Office tools.\",\n      \"evidence\": \"Microsoft Word, Excel, Outlook, Internet\"\n    }\n  ],\n  \"improvements\": [\n    {\n      \"section\": \"profile\",\n      \"priority\": \"high\",\n      \"excerpt\": \"OBJECTIVE\\nTo obtain a challenging position in a dynamic company where I can use my skills and grow with the company.\",\n      \"issue\": \"Objective is vague and does not mention project coordination or relevant skills.\",\n      \"suggestion\": \"Rewrite the objective to target project coordination, e.g., \\\"Seeking a Project Coordinator role where I can apply my 15+ years of management, scheduling, and stakeholder communication experience to deliver successful projects.\\\"\"\n    },\n    {\n      \"section\": \"experience\",\n      \"priority\": \"high\",\n      \"excerpt\": \"- Responsible for managing the store\",\n      \"issue\": \"Bullet lacks concrete results or metrics, making impact unclear.\",\n      \"suggestion\": \"Add measurable outcomes, such as sales growth, cost savings, or team performance improvements.\"\n    },\n    {\n      \"section\": \"experience\",\n      \"priority\": \"medium\",\n      \"excerpt\": \"- Did the schedules and payroll\",\n      \"issue\": \"Verb phrasing is informal and does not highlight coordination skills.\",\n      \"suggestion\": \"Rephrase to emphasize planning and coordination, e.g., \\\"Created weekly staff schedules and processed payroll for 20+ employees, ensuring on‑time payments and optimal coverage.\\\"\"\n    },\n    {\n      \"section\": \"experience\",\n      \"priority\": \"medium\",\n      \"excerpt\": \"- Handled customer complaints\",\n      \"issue\": \"No indication of resolution success or impact.\",\n      \"suggestion\": \"Include results, e.g., \\\"Resolved customer complaints, achieving a 95% satisfaction rating.\\\"\"\n    },\n    {\n      \"section\": \"skills\",\n      \"priority\": \"medium\",\n      \"excerpt\": \"Hard working, Team player, Good communication skills, Punctual, Leadership\",\n      \"issue\": \"Soft‑skill list is generic and not tailored to project coordination.\",\n      \"suggestion\": \"Replace with project‑relevant skills such as \\\"Project scheduling, Stakeholder communication, Risk management, Budget tracking, Agile/Waterfall methodologies\\\".\"\n    },\n    {\n      \"section\": \"formatting\",\n      \"priority\": \"low\",\n      \"excerpt\": \"Nationality: Polish   Marital status: Married\",\n      \"issue\": \"Personal details not expected in Canadian resumes and may introduce bias.\",\n      \"suggestion\": \"Remove nationality and marital status lines.\"\n    },\n    {\n      \"section\": \"education\",\n      \"priority\": \"low\",\n      \"excerpt\": \"DEC in Business Administration, 1993\",\n      \"issue\": \"Degree abbreviation not explained; date format inconsistent with other entries.\",\n      \"suggestion\": \"Write as \\\"DEC in Business Administration, 1993\\\" (keep) but consider adding institution name for clarity.\"\n    }\n  ],\n  \"rewordings\": [\n    {\n      \"section\": \"experience\",\n      \"original\": \"- Responsible for managing the store\",\n      \"suggested\": \"- Managed daily operations of a high‑traffic hardware store, overseeing sales, inventory, and staff performance\",\n      \"reason\": \"Adds action verb, scope, and context, making the responsibility clearer and more impactful.\"\n    },\n    {\n      \"section\": \"experience\",\n      \"original\": \"- Responsible for staff\",\n      \"suggested\": \"- Supervised a team of 15 employees, handling hiring, training, and performance evaluations\",\n      \"reason\": \"Specifies team size and key HR tasks, demonstrating leadership relevance to coordination roles.\"\n    },\n    {\n      \"section\": \"experience\",\n      \"original\": \"- Did the schedules and payroll\",\n      \"suggested\": \"- Developed weekly staff schedules and processed payroll for 20+ employees, ensuring compliance and timely payment\",\n      \"reason\": \"Uses stronger verbs and quantifies workload, highlighting organizational skills.\"\n    },\n    {\n      \"section\": \"experience\",\n      \"original\": \"- Handled customer complaints\",\n      \"suggested\": \"- Addressed and resolved customer complaints, maintaining a high satisfaction rate\",\n      \"reason\": \"Emphasizes problem‑solving and outcome.\"\n    },\n    {\n      \"section\": \"experience\",\n      \"original\": \"- In charge of inventory and ordering, worked with supplier's\",\n      \"suggested\": \"- Managed inventory levels and placed orders with suppliers, reducing stockouts by [percentage] and optimizing reorder cycles\",\n      \"reason\": \"Shows impact on inventory efficiency; placeholder indicates where a real figure should be added.\"\n    }\n  ],\n  \"summary\": \"Your resume shows strong, long‑term management experience and relevant ongoing project‑management education, which are valuable for a Project Coordinator role. However, the lack of specific, results‑focused language and a tailored objective makes it hard for recruiters to see the direct fit. Revise your bullets to include measurable outcomes and reframe the objective and skills sections to highlight coordination, scheduling, and stakeholder‑communication abilities. Removing unnecessary personal details will also keep the focus on your professional qualifications.\"\n}"
+}
