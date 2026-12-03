@@ -7,7 +7,7 @@
 | Meeting Minutes |   #218    | 2 Hrs    | DR    |      [Jump to Task](#task-1-meeting-minutes)       |
 |  Application Analytics & Dashboard |  None  | 2 Hrs | DR |  [Jump to Task](#task-2-analytics-dashboard)   |
 |  Submission Document |  #152  |  1Hr   |  2026-11-15   | [Jump to Task](#task-3-Submission-Document)  |
-|  AI & Contribution Logs |  DNA  |  2Hr   | 2026-12-01   | [Jump to Task](#task-4-ai-and-contribution-logs)  |
+|  AI & Contribution Logs |  #220  |  2Hr   | 2026-12-01   | [Jump to Task](#task-4-ai-and-contribution-logs)  |
 |  README adjustment |  DNA  |  0.4Hr   | 2026-12-02   | [Jump to Task](#task-4-readme)  |
 
 ## Task #1 - Meeting Minutes
