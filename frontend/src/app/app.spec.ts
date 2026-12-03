@@ -3,8 +3,10 @@ import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { vi } from 'vitest';
 import { App } from './app';
 import { API_BASE, AuthService } from './auth.service';
+import { NotificationService } from './notification.service';
 
 describe('App', () => {
   beforeEach(async () => {
@@ -79,5 +81,37 @@ describe('App nav active link', () => {
 
   it('keeps Jobs highlighted when the search has query params', async () => {
     expect((await navLinksAt('/jobs?keyword=backend'))['Jobs']).toBe(true);
+  });
+});
+
+describe('Notification count polling', () => {
+  const SEEKER = { id: 1, email: 'seeker@test.com', role: 'job_seeker' as const, createdAt: '' };
+  let refreshUnreadCount: ReturnType<typeof vi.fn>;
+
+  beforeEach(async () => {
+    refreshUnreadCount = vi.fn();
+    await TestBed.configureTestingModule({
+      imports: [App],
+      providers: [
+        provideRouter([]),
+        { provide: AuthService, useValue: { currentUser: signal(SEEKER) } },
+        { provide: NotificationService, useValue: { refreshUnreadCount, unreadCount: signal(0) } },
+      ],
+    }).compileComponents();
+  });
+
+  afterEach(() => vi.useRealTimers());
+
+  it('refreshes the unread count every 15 seconds', () => {
+    vi.useFakeTimers();
+    const fixture = TestBed.createComponent(App);
+    expect(refreshUnreadCount).toHaveBeenCalledTimes(1);
+
+    vi.advanceTimersByTime(14_999);
+    expect(refreshUnreadCount).toHaveBeenCalledTimes(1);
+
+    vi.advanceTimersByTime(1);
+    expect(refreshUnreadCount).toHaveBeenCalledTimes(2);
+    fixture.destroy();
   });
 });
