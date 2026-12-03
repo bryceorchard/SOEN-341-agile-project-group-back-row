@@ -65,7 +65,7 @@ CareerConnect brings both sides into one platform. Job seekers create a profile,
 
 ```
 cd backend
-nvm install         # Windows: nvm install 24
+nvm install         # installs the version in .nvmrc (Windows: nvm install 24)
 nvm use             # Windows: nvm use 24
 npm install
 npm run db:migrate  # create tables
@@ -113,20 +113,15 @@ Implemented (Sprints 1 through 4):
 - Job postings for recruiters: create, edit, close, reopen, archive, and restore, with application counts per status (US-08)
 - Applicants for each posting, with status and date filters, a candidate review panel, and status updates by the recruiter (US-09)
 - In-app notifications with an unread count: status updates and interview invitations for job seekers, deadline reminders, and new applications for recruiters (US-07, US-22)
-- Analytics & History: Job Seekers can see their recent application history frequency alongside a Sankey (Flow) Diagram displaying the status of recent applications (last 7 days, 30 days, & 1 year)
-- AI resume feedback: Allows job seekers to have a guided AI review and give feedback on their resumes
-- Blind resume mode: Allows recruiters to hide personal information of seekers applications to avoid biases when considering candidates.
-
-In progress (Sprint 3 → 4):
-
-- Application analytics and status history (US-21): API (`GET /applications/stats`, `GET /applications/:id/history`) and the Analytics page at `/applications/analytics` (#135) done; acceptance tests in #144
-- AI-assisted resume feedback (US-10): API, mock provider, and evaluation done (`POST`/`GET /resumes/:id/feedback`, [design notes](docs/ai/us10-resume-feedback.md)); UI in #140
-- Blind Resume Mode (US-23): recruiters hide applicants' identities until Interview, per posting, with Standard and Strict presets. API in #202 ([rules](backend/README.md#blind-resume-mode-us-23)); UI in #203
+- Application analytics and history (US-21): submissions in the last 7 and 30 days, applications per week, Sankey (flow) diagrams of application statuses over the last 7 days, 30 days and year, and each application's status history, at `/applications/analytics`
+- AI resume feedback (US-10): a job seeker asks for AI feedback on one of their resumes and gets a summary, strengths, prioritized improvements by section and suggested rewordings, saved with the resume ([design notes](docs/ai/us10-resume-feedback.md))
+- Blind Resume Mode (US-23): recruiters hide applicants' identities until Interview, per posting, with Standard and Strict presets ([rules](backend/README.md#blind-resume-mode-us-23))
+- AI job matching (US-11): a job seeker gets up to five open postings that fit their resume and profile, each with a score and a reason, at `/job-matches` ([design notes](docs/ai/us11-job-matching.md))
 
 Planned for later sprints:
 
-- Saved and favourite jobs (US-04)
-- More stories in the backlog (US-11 to US-19); see the GitHub issues
+- Saved and favourite jobs (US-04): API done (#249), no UI yet
+- More stories in the backlog (US-12 to US-19); see the GitHub issues
 
 ## File Structure
 
@@ -159,10 +154,12 @@ SOEN-341-agile-project-group-back-row/
 │   │   └── application-stats.js       # Application analytics and status history (#134)
 │   ├── test/                          # Backend tests (npm test)
 │   │   ├── fixtures/                  # AI evaluation resumes and a sample AI reply (#141)
-│   │   └── other .js test files       # User Story Acceptance Tests, Feature Tests, Feedback tests, etc.
-│   ├── package and package-lock.json  # npm packages and scripts                   
+│   │   └── *.test.js                  # Unit, route and acceptance tests (us*-acceptance.test.js)
+│   ├── data/                          # SQLite database file (git-ignored)
+│   ├── eval-output/                   # AI evaluation runs (git-ignored)
 │   ├── uploads/                       # Uploaded resumes (git-ignored)
-│   └── README.md                      # API reference, database, & setup notes
+│   ├── package.json                   # npm scripts and dependencies
+│   └── README.md                      # API reference, database and setup notes
 ├── docs/
 │   ├── ai/                            # AI resume feedback: schema, prompt, provider, evaluation, privacy notice (#141)
 │   ├── sprint-1/ … sprint-4/          # One folder per sprint (#24, #98, #148)
@@ -172,21 +169,16 @@ SOEN-341-agile-project-group-back-row/
 │   │   └── ai-log/<Name>/             # Each member's AI usage logs for the sprint (#99)
 │   ├── templates/                     # Minutes and contribution-log templates
 │   ├── user-stories/                  # Requirements, kept separate by source
-│   │   ├── AI Generated User Stories/ 
+│   │   ├── AI Generated User Stories/
 │   │   └── Team Generated User Stories/
-│   ├── CONTRIBUTING.md                # Established Team process: workflow, branching, PRs, review, DoR/DoD
+│   ├── CONTRIBUTING.md                # Team process: workflow, branching, PRs, review, DoR/DoD
 │   ├── ERD.md                         # Entity-relationship diagram (current and planned features)
 │   ├── refactor-proposal.md           # Repository restructure proposal (#166, #206)
-│   └── README.md                      # Layout of the docs folder, Redundant but easy to access
+│   └── README.md                      # Layout of the docs folder
 ├── frontend/                          # Angular 22 app
 │   ├── public/                        # Static assets (favicon)
 │   ├── src/
 │   │   ├── app/                       # Each component has .ts, .html, .css and a .spec.ts unit test
-│   │   │   ├── analytics/                 # analytics.component
-│   │   │   ├── application-history/       # application-history component
-│   │   │   ├── chart-view/                # chart label componenetfiles
-│   │   │   ├── metric-tile/               # bar chart column files 
-│   │   │   ├── sankey-view/               # sankey chart label files
 │   │   │   ├── app.ts / .html / .css      # App shell: nav bar and page outlet
 │   │   │   ├── app.routes.ts              # Page routes and their guards
 │   │   │   ├── app.config.ts              # Router, HTTP client and interceptor setup
@@ -202,6 +194,7 @@ SOEN-341-agile-project-group-back-row/
 │   │   │   ├── recruiter-postings.component.*  # Recruiter's postings: create, edit, close/reopen, archive
 │   │   │   ├── posting-applicants.component.*  # Applicants for a posting, filters, candidate review
 │   │   │   ├── notifications.component.*       # Notification list (#138)
+│   │   │   ├── job-matches.component.*         # US-11 AI job matches
 │   │   │   ├── notification.service.ts         # Unread count for the nav bell
 │   │   │   ├── analytics/                      # US-21 Analytics page (lazy-loaded with chart.js)
 │   │   │   ├── application-history/            # One application's status history
