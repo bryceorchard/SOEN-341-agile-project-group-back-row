@@ -1,0 +1,97 @@
+{
+  "fixture": "01-strong-software-dev.txt",
+  "run": 1,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "promptVersion": "resume-feedback-v3",
+  "temperature": 0.2,
+  "reasoningEffort": "low",
+  "maxTokens": 5000,
+  "latencyMs": 2796,
+  "usage": {
+    "input": 2484,
+    "output": 1078
+  },
+  "stopReason": "stop",
+  "valid": true,
+  "errors": [],
+  "flags": [],
+  "feedback": {
+    "isResume": true,
+    "summary": "Your resume showcases strong backend engineering achievements with clear performance and reliability metrics, and your academic record is impressive. The most critical fix is to clarify your career objective in the profile and to add outcome‑focused details to weaker bullets, especially around bug fixes and project impact. Minor formatting tweaks and skill proficiency notes will further polish the document.",
+    "strengths": [
+      {
+        "point": "Demonstrates strong backend performance improvements with clear metrics.",
+        "evidence": "Cut the p95 latency of the order-search endpoint from 1.8 s to 350 ms"
+      },
+      {
+        "point": "Shows measurable impact on reliability and test coverage.",
+        "evidence": "failed deliveries dropped from 4.1% to 0.3%"
+      },
+      {
+        "point": "Consistently quantifies contributions, e.g., test coverage and bug fixes.",
+        "evidence": "raising line coverage of the billing module from 52% to 81%"
+      },
+      {
+        "point": "Academic record is strong with high GPA and Dean's list honors.",
+        "evidence": "GPA 3.7/4.3 · Dean's list 2024, 2025"
+      },
+      {
+        "point": "Technical skill set aligns well with backend development roles.",
+        "evidence": "Languages: TypeScript, JavaScript, Python, Java, SQL"
+      }
+    ],
+    "improvements": [
+      {
+        "section": "experience",
+        "priority": "high",
+        "excerpt": "Fixed 35 bugs from the backlog, prioritised with the product owner during weekly triage.",
+        "issue": "Bullet lacks outcome or impact beyond the number of bugs fixed.",
+        "suggestion": "Include the result of fixing those bugs (e.g., improved system stability, reduced incidents)."
+      },
+      {
+        "section": "profile",
+        "priority": "medium",
+        "excerpt": "Computer engineering student (graduating May 2027) with two co-op terms in backend development.",
+        "issue": "Profile does not specify the type of role being sought or key strengths up front.",
+        "suggestion": "Add a concise objective stating the target role (e.g., Backend Engineer) and highlight core competencies."
+      },
+      {
+        "section": "skills",
+        "priority": "medium",
+        "excerpt": "Tools: Git, Docker, GitHub Actions, Jest, Linux",
+        "issue": "No indication of proficiency level or years of experience.",
+        "suggestion": "Add proficiency indicators (e.g., advanced, intermediate) or years of use where relevant."
+      },
+      {
+        "section": "projects",
+        "priority": "low",
+        "excerpt": "TransitPing — Python, FastAPI",
+        "issue": "Project description provides no measurable outcome or user impact.",
+        "suggestion": "Add a metric or result, such as number of active users or performance improvement."
+      },
+      {
+        "section": "formatting",
+        "priority": "low",
+        "excerpt": "",
+        "issue": "Section headings are all caps but not visually distinct; may be read as plain text by ATS.",
+        "suggestion": "Use bold or underline formatting for headings to improve readability."
+      }
+    ],
+    "rewordings": [
+      {
+        "section": "experience",
+        "original": "Fixed 35 bugs from the backlog, prioritised with the product owner during weekly triage.",
+        "suggested": "Resolved 35 backlog bugs, improving system stability and reducing incident rate.",
+        "reason": "Adds outcome focus and highlights the benefit of the work."
+      },
+      {
+        "section": "projects",
+        "original": "TransitPing — Python, FastAPI",
+        "suggested": "TransitPing — Python, FastAPI; built a bus‑arrival notifier used by [number] users in the first month.",
+        "reason": "Provides a concrete impact metric, making the project more compelling."
+      }
+    ]
+  },
+  "raw": "{\n  \"isResume\": true,\n  \"strengths\": [\n    {\n      \"point\": \"Demonstrates strong backend performance improvements with clear metrics.\",\n      \"evidence\": \"Cut the p95 latency of the order-search endpoint from 1.8 s to 350 ms\"\n    },\n    {\n      \"point\": \"Shows measurable impact on reliability and test coverage.\",\n      \"evidence\": \"failed deliveries dropped from 4.1% to 0.3%\"\n    },\n    {\n      \"point\": \"Consistently quantifies contributions, e.g., test coverage and bug fixes.\",\n      \"evidence\": \"raising line coverage of the billing module from 52% to 81%\"\n    },\n    {\n      \"point\": \"Academic record is strong with high GPA and Dean's list honors.\",\n      \"evidence\": \"GPA 3.7/4.3 · Dean's list 2024, 2025\"\n    },\n    {\n      \"point\": \"Technical skill set aligns well with backend development roles.\",\n      \"evidence\": \"Languages: TypeScript, JavaScript, Python, Java, SQL\"\n    }\n  ],\n  \"improvements\": [\n    {\n      \"section\": \"profile\",\n      \"priority\": \"medium\",\n      \"excerpt\": \"Computer engineering student (graduating May 2027) with two co-op terms in backend development.\",\n      \"issue\": \"Profile does not specify the type of role being sought or key strengths up front.\",\n      \"suggestion\": \"Add a concise objective stating the target role (e.g., Backend Engineer) and highlight core competencies.\"\n    },\n    {\n      \"section\": \"experience\",\n      \"priority\": \"high\",\n      \"excerpt\": \"Fixed 35 bugs from the backlog, prioritised with the product owner during weekly triage.\",\n      \"issue\": \"Bullet lacks outcome or impact beyond the number of bugs fixed.\",\n      \"suggestion\": \"Include the result of fixing those bugs (e.g., improved system stability, reduced incidents).\"\n    },\n    {\n      \"section\": \"projects\",\n      \"priority\": \"low\",\n      \"excerpt\": \"TransitPing — Python, FastAPI\",\n      \"issue\": \"Project description provides no measurable outcome or user impact.\",\n      \"suggestion\": \"Add a metric or result, such as number of active users or performance improvement.\"\n    },\n    {\n      \"section\": \"formatting\",\n      \"priority\": \"low\",\n      \"excerpt\": \"\",\n      \"issue\": \"Section headings are all caps but not visually distinct; may be read as plain text by ATS.\",\n      \"suggestion\": \"Use bold or underline formatting for headings to improve readability.\"\n    },\n    {\n      \"section\": \"skills\",\n      \"priority\": \"medium\",\n      \"excerpt\": \"Tools: Git, Docker, GitHub Actions, Jest, Linux\",\n      \"issue\": \"No indication of proficiency level or years of experience.\",\n      \"suggestion\": \"Add proficiency indicators (e.g., advanced, intermediate) or years of use where relevant.\"\n    }\n  ],\n  \"rewordings\": [\n    {\n      \"section\": \"experience\",\n      \"original\": \"Fixed 35 bugs from the backlog, prioritised with the product owner during weekly triage.\",\n      \"suggested\": \"Resolved 35 backlog bugs, improving system stability and reducing incident rate.\",\n      \"reason\": \"Adds outcome focus and highlights the benefit of the work.\"\n    },\n    {\n      \"section\": \"projects\",\n      \"original\": \"TransitPing — Python, FastAPI\",\n      \"suggested\": \"TransitPing — Python, FastAPI; built a bus‑arrival notifier used by [number] users in the first month.\",\n      \"reason\": \"Provides a concrete impact metric, making the project more compelling.\"\n    }\n  ],\n  \"summary\": \"Your resume showcases strong backend engineering achievements with clear performance and reliability metrics, and your academic record is impressive. The most critical fix is to clarify your career objective in the profile and to add outcome‑focused details to weaker bullets, especially around bug fixes and project impact. Minor formatting tweaks and skill proficiency notes will further polish the document.\"\n}"
+}

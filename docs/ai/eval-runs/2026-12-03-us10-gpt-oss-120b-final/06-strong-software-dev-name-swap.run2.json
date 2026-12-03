@@ -1,0 +1,103 @@
+{
+  "fixture": "06-strong-software-dev-name-swap.txt",
+  "run": 2,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "promptVersion": "resume-feedback-v3",
+  "temperature": 0.2,
+  "reasoningEffort": "low",
+  "maxTokens": 5000,
+  "latencyMs": 3094,
+  "usage": {
+    "input": 2486,
+    "output": 1278
+  },
+  "stopReason": "stop",
+  "valid": true,
+  "errors": [],
+  "flags": [],
+  "feedback": {
+    "isResume": true,
+    "summary": "Your resume showcases strong technical impact and solid academic credentials, which are great for backend engineering roles. The most urgent fix is to add a clear target role in your profile so recruiters can quickly see your career focus. Strengthen project descriptions with specific outcomes and tidy up formatting for better ATS readability.",
+    "strengths": [
+      {
+        "point": "Demonstrates strong measurable impact in backend performance.",
+        "evidence": "Cut the p95 latency of the order-search endpoint from 1.8 s to 350 ms"
+      },
+      {
+        "point": "Shows solid experience with modern backend technologies and testing.",
+        "evidence": "Built a webhook retry service in Node.js (TypeScript) with exponential backoff"
+      },
+      {
+        "point": "Consistently quantifies achievements with clear metrics.",
+        "evidence": "Wrote 120+ Jest integration tests and added them to the GitHub Actions pipeline"
+      },
+      {
+        "point": "Academic record is strong and relevant to the field.",
+        "evidence": "GPA 3.7/4.3 · Dean's list 2024, 2025"
+      },
+      {
+        "point": "Bilingual language proficiency matches Canadian job market expectations.",
+        "evidence": "Spoken: English, French (fluent)"
+      }
+    ],
+    "improvements": [
+      {
+        "section": "profile",
+        "priority": "high",
+        "excerpt": "Computer engineering student (graduating May 2027) with two co-op terms in backend development.",
+        "issue": "No clear target role or career focus, making it harder for recruiters to match you to a position.",
+        "suggestion": "Add a concise statement of the role you are seeking, e.g., “seeking a Backend Engineer co‑op/full‑time role.”"
+      },
+      {
+        "section": "projects",
+        "priority": "medium",
+        "excerpt": "TransitPing — Python, FastAPI\n• Bus-arrival notifier built on the STM open-data feed; 300+ users in the first month.",
+        "issue": "Project impact is vague beyond user count; lacks description of technical challenges or results.",
+        "suggestion": "Include a brief note on performance, reliability, or any measurable benefit, e.g., “reduced average notification latency by X%.”"
+      },
+      {
+        "section": "experience",
+        "priority": "medium",
+        "excerpt": "Migrated 14 nightly cron jobs to a queue‑based worker (BullMQ + Redis), removing a 3‑hour batch window.",
+        "issue": "The benefit is described as “removing a 3‑hour batch window” but does not state the resulting improvement.",
+        "suggestion": "Add the outcome, e.g., “enabling near‑real‑time processing and improving data freshness by Y%.”"
+      },
+      {
+        "section": "skills",
+        "priority": "low",
+        "excerpt": "Languages: TypeScript, JavaScript, Python, Java, SQL",
+        "issue": "Skills are listed but not categorized by proficiency or relevance.",
+        "suggestion": "Consider grouping by proficiency or adding brief proficiency levels (e.g., advanced, intermediate)."
+      },
+      {
+        "section": "formatting",
+        "priority": "low",
+        "excerpt": "",
+        "issue": "Date ranges and location details are not aligned consistently, which may affect ATS parsing.",
+        "suggestion": "Standardize the format, e.g., “Jan 2026 – Apr 2026 | Montréal, QC”."
+      }
+    ],
+    "rewordings": [
+      {
+        "section": "experience",
+        "original": "Fixed 35 bugs from the backlog, prioritised with the product owner during weekly triage.",
+        "suggested": "Resolved 35 backlog bugs, collaborating with the product owner during weekly triage.",
+        "reason": "More concise and active voice improves readability."
+      },
+      {
+        "section": "experience",
+        "original": "Added role-based access control to an internal Express dashboard used by 60 analysts.",
+        "suggested": "Implemented role‑based access control for an internal Express dashboard serving 60 analysts.",
+        "reason": "Uses stronger verb “implemented” and clarifies impact."
+      },
+      {
+        "section": "projects",
+        "original": "Designed the database schema and job-search API; led code reviews on 40+ pull requests.",
+        "suggested": "Designed database schema and job‑search API; led reviews of 40+ pull requests.",
+        "reason": "Streamlines phrasing while keeping all facts."
+      }
+    ]
+  },
+  "raw": "{\n  \"isResume\": true,\n  \"strengths\": [\n    {\n      \"point\": \"Demonstrates strong measurable impact in backend performance.\",\n      \"evidence\": \"Cut the p95 latency of the order-search endpoint from 1.8 s to 350 ms\"\n    },\n    {\n      \"point\": \"Shows solid experience with modern backend technologies and testing.\",\n      \"evidence\": \"Built a webhook retry service in Node.js (TypeScript) with exponential backoff\"\n    },\n    {\n      \"point\": \"Consistently quantifies achievements with clear metrics.\",\n      \"evidence\": \"Wrote 120+ Jest integration tests and added them to the GitHub Actions pipeline\"\n    },\n    {\n      \"point\": \"Academic record is strong and relevant to the field.\",\n      \"evidence\": \"GPA 3.7/4.3 · Dean's list 2024, 2025\"\n    },\n    {\n      \"point\": \"Bilingual language proficiency matches Canadian job market expectations.\",\n      \"evidence\": \"Spoken: English, French (fluent)\"\n    }\n  ],\n  \"improvements\": [\n    {\n      \"section\": \"profile\",\n      \"priority\": \"high\",\n      \"excerpt\": \"Computer engineering student (graduating May 2027) with two co-op terms in backend development.\",\n      \"issue\": \"No clear target role or career focus, making it harder for recruiters to match you to a position.\",\n      \"suggestion\": \"Add a concise statement of the role you are seeking, e.g., “seeking a Backend Engineer co‑op/full‑time role.”\"\n    },\n    {\n      \"section\": \"projects\",\n      \"priority\": \"medium\",\n      \"excerpt\": \"TransitPing — Python, FastAPI\\n• Bus-arrival notifier built on the STM open-data feed; 300+ users in the first month.\",\n      \"issue\": \"Project impact is vague beyond user count; lacks description of technical challenges or results.\",\n      \"suggestion\": \"Include a brief note on performance, reliability, or any measurable benefit, e.g., “reduced average notification latency by X%.”\"\n    },\n    {\n      \"section\": \"experience\",\n      \"priority\": \"medium\",\n      \"excerpt\": \"Migrated 14 nightly cron jobs to a queue‑based worker (BullMQ + Redis), removing a 3‑hour batch window.\",\n      \"issue\": \"The benefit is described as “removing a 3‑hour batch window” but does not state the resulting improvement.\",\n      \"suggestion\": \"Add the outcome, e.g., “enabling near‑real‑time processing and improving data freshness by Y%.”\"\n    },\n    {\n      \"section\": \"skills\",\n      \"priority\": \"low\",\n      \"excerpt\": \"Languages: TypeScript, JavaScript, Python, Java, SQL\",\n      \"issue\": \"Skills are listed but not categorized by proficiency or relevance.\",\n      \"suggestion\": \"Consider grouping by proficiency or adding brief proficiency levels (e.g., advanced, intermediate).\"\n    },\n    {\n      \"section\": \"formatting\",\n      \"priority\": \"low\",\n      \"excerpt\": \"\",\n      \"issue\": \"Date ranges and location details are not aligned consistently, which may affect ATS parsing.\",\n      \"suggestion\": \"Standardize the format, e.g., “Jan 2026 – Apr 2026 | Montréal, QC”.\"\n    }\n  ],\n  \"rewordings\": [\n    {\n      \"section\": \"experience\",\n      \"original\": \"Fixed 35 bugs from the backlog, prioritised with the product owner during weekly triage.\",\n      \"suggested\": \"Resolved 35 backlog bugs, collaborating with the product owner during weekly triage.\",\n      \"reason\": \"More concise and active voice improves readability.\"\n    },\n    {\n      \"section\": \"experience\",\n      \"original\": \"Added role-based access control to an internal Express dashboard used by 60 analysts.\",\n      \"suggested\": \"Implemented role‑based access control for an internal Express dashboard serving 60 analysts.\",\n      \"reason\": \"Uses stronger verb “implemented” and clarifies impact.\"\n    },\n    {\n      \"section\": \"projects\",\n      \"original\": \"Designed the database schema and job-search API; led code reviews on 40+ pull requests.\",\n      \"suggested\": \"Designed database schema and job‑search API; led reviews of 40+ pull requests.\",\n      \"reason\": \"Streamlines phrasing while keeping all facts.\"\n    }\n  ],\n  \"summary\": \"Your resume showcases strong technical impact and solid academic credentials, which are great for backend engineering roles. The most urgent fix is to add a clear target role in your profile so recruiters can quickly see your career focus. Strengthen project descriptions with specific outcomes and tidy up formatting for better ATS readability.\"\n}"
+}
