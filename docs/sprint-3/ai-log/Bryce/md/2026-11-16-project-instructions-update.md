@@ -59,7 +59,7 @@ every chat of the "SOEN 341 Project" on claude.ai. Before this, they held only t
   into `main` using the PR template (type: Docs; no linked issue).
 
 ## Decision
-
+**Bryce:** Pasted the drafted instructions into the claude.ai project settings myself. The log went in through #172.
 
 ## Reflection
-
+**Bryce:** Writing the team's rules into the project instructions means every new chat starts with the same context, so I don't have to repeat them.

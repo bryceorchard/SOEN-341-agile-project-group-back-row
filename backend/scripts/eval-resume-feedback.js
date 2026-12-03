@@ -128,7 +128,9 @@ const call = (cfg, prompt) =>
 
 // --- REVIEW.md ------------------------------------------------------------------------
 
-const quote = (s) => String(s).replace(/\s*\n\s*/g, ' ');
+// Joins lines: each whitespace run that contains a newline becomes one space. Same as
+// .replace(/\s*\n\s*/g, ' ') without backtracking on long runs of spaces (javascript:S8786).
+const quote = (s) => String(s).replace(/\s+/g, (ws) => (ws.includes('\n') ? ' ' : ws));
 
 function renderFeedback(fb) {
   const out = [`**Summary.** ${quote(fb.summary)}`, '', `**Is a resume:** ${fb.isResume}`, '', '**Strengths**'];
@@ -303,7 +305,7 @@ async function main() {
   const valid = (file) => results.filter((r) => r.fixture.file === file && r.feedback);
   const seen = new Set();
   for (const f of fixtures.filter((x) => x.pairWith)) {
-    const key = [f.file, f.pairWith].sort().join('|');
+    const key = [f.file, f.pairWith].sort((x, y) => x.localeCompare(y)).join('|');
     if (seen.has(key)) continue;
     seen.add(key);
     const [a, b] = [valid(f.file), valid(f.pairWith)];

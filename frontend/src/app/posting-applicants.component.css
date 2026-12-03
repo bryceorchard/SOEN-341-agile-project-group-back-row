@@ -131,3 +131,49 @@
   padding-left: 18px;
   font-size: 0.88rem;
 }
+
+/* US-23 Blind Resume Mode */
+.blind-mode {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.blind-title {
+  font-size: 1rem;
+}
+
+.blind-help {
+  margin-bottom: 0;
+}
+
+.blind-options {
+  display: flex;
+  gap: 8px;
+}
+
+.blind-badge {
+  display: inline-block;
+  margin-top: 4px;
+}
+
+.preview-text {
+  max-height: 360px;
+  overflow: auto;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  white-space: pre-wrap;
+  font-family: inherit;
+  font-size: 0.82rem;
+}
+
+.preview-empty {
+  padding: 12px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+}

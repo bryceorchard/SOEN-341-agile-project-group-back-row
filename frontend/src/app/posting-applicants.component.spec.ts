@@ -38,6 +38,13 @@ const GRACE = {
   status: 'Interview',
 };
 
+// Form controls with no associated <label> (static analysis D8, Web:InputWithoutLabelCheck).
+function unlabelledControls(root: HTMLElement): string[] {
+  return Array.from(root.querySelectorAll<HTMLInputElement>('input, select, textarea'))
+    .filter((c) => !c.labels?.length)
+    .map((c) => c.outerHTML);
+}
+
 describe('PostingApplicants', () => {
   let harness: RouterTestingHarness;
   let http: HttpTestingController;
@@ -92,6 +99,22 @@ describe('PostingApplicants', () => {
 
   // Fails the test if the page made a request we didn't expect (or skipped one we did).
   afterEach(() => http.verify());
+
+  it('labels each status dropdown, in the list and in the review panel', async () => {
+    await openPage();
+    expect(unlabelledControls(page())).toEqual([]);
+    expect(page().querySelector<HTMLSelectElement>('#status-1')!.labels![0].textContent).toBe('Status for Ada Lovelace');
+
+    page().querySelector<HTMLButtonElement>('.review-button')!.click();
+    http.expectOne(`${API_BASE}/jobs/${JOB_ID}/applications/${ADA.id}`).flush({
+      application: { id: ADA.id, jobId: JOB_ID, status: 'Applied', appliedAt: ADA.appliedAt, updatedAt: ADA.appliedAt, resumeId: null, resumeFilename: null },
+      candidate: { email: ADA.applicantEmail, fullName: ADA.applicantName, headline: null, location: null, phone: null, bio: null },
+      otherApplications: [],
+    });
+    await render();
+    expect(page().querySelector('#review-status')).not.toBeNull();
+    expect(unlabelledControls(page())).toEqual([]);
+  });
 
   it('loads and shows the applicants for the posting', async () => {
     await openPage();
@@ -174,5 +197,36 @@ describe('PostingApplicants', () => {
     expect(firstDropdown().value).toBe('Applied');
     expect(page().querySelector('.alert-error')?.textContent).toContain('Server error');
     // No reload happens after a failure (http.verify() in afterEach checks this).
+  });
+
+  // US-23 Blind Resume Mode (#203). Full flows are in us23-acceptance.spec.ts.
+  it('shows a masked applicant without an email, filename or "View resume"', async () => {
+    await openPage([
+      { ...ADA, applicantEmail: null as unknown as string, applicantName: 'Candidate #1', resumeId: 5, resumeFilename: 'ada-cv.pdf', masked: true } as typeof ADA,
+    ]);
+
+    const row = page().querySelector('.applicant-row')!.textContent!.replace(/\s+/g, ' ');
+    expect(names()).toEqual(['Candidate #1']);
+    expect(row).toContain('Backend dev');
+    expect(row).not.toContain(' · Backend dev'); // no separator left over from the missing email
+    expect(row).toContain('Resume hidden until Interview');
+    expect(row).not.toContain('ada-cv.pdf');
+    expect(page().querySelector('.applicant-row button.btn-secondary')).toBeNull();
+  });
+
+  it('shows the Blind Resume Mode buttons with the saved mode pressed (Off for a posting without one)', async () => {
+    await openPage();
+
+    const buttons = Array.from(page().querySelectorAll('.blind-options button'));
+    expect(buttons.map((b) => b.textContent!.trim())).toEqual(['Off', 'Standard', 'Strict']);
+    expect(buttons.map((b) => b.getAttribute('aria-pressed'))).toEqual(['true', 'false', 'false']);
+  });
+
+  it('shown() says "Hidden" only for a field Blind Resume Mode removed', () => {
+    const component = TestBed.createComponent(PostingApplicants).componentInstance;
+    expect(component.shown('514-555-0142', true)).toBe('514-555-0142');
+    expect(component.shown(null, true)).toBe('Hidden');
+    expect(component.shown(null, false)).toBe('—');
+    http = TestBed.inject(HttpTestingController);
   });
 });

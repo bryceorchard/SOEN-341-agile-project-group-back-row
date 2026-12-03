@@ -1,0 +1,28 @@
+Camille Bouchard
+camille.bouchard@example.com | 514-555-0123 | Montréal (QC)
+
+PROFIL
+Étudiante en génie logiciel à la recherche d'un stage de 4 mois à l'hiver 2027. Passionnée par le développement web et le travail d'équipe.
+
+EXPÉRIENCE
+Développeuse web (stage) — Studio Boréal, Montréal          mai 2026 – août 2026
+• Développement de nouvelles pages pour le site d'un client avec React.
+• Correction de bogues signalés par l'équipe d'assurance qualité.
+• Réduction du temps de chargement de la page d'accueil de 4,2 s à 1,6 s en compressant les images et en chargeant les scripts en différé.
+• Participation aux réunions quotidiennes de l'équipe.
+
+Commis aux ventes — Librairie du Plateau, Montréal          2023 – 2025
+• Service à la clientèle et gestion de la caisse.
+• Responsable de l'inventaire.
+
+FORMATION
+Baccalauréat en génie logiciel (régime coopératif) — Institut polytechnique de Lachine          2024 – 2028 (prévu)
+
+PROJETS
+Planif — application de gestion d'horaires (projet de cours, équipe de 4) — Angular, Node.js, SQLite
+• Conception de l'API REST et écriture des tests unitaires.
+
+COMPÉTENCES
+Langages : JavaScript, TypeScript, Python, Java, SQL
+Outils : Git, Docker, Figma
+Langues : français (langue maternelle), anglais (avancé)

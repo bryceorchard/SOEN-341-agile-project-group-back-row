@@ -44,6 +44,14 @@ To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use th
 ng test
 ```
 
+## Linting
+
+```bash
+npm run lint
+```
+
+Runs `ng lint` with `angular-eslint` (config in `eslint.config.js`). CI runs it on every PR. Coding standards: [`docs/CONTRIBUTING.md`](../docs/CONTRIBUTING.md#coding-standards).
+
 ## Running end-to-end tests
 
 For end-to-end (e2e) testing, run:

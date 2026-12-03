@@ -1,5 +1,10 @@
 import bcrypt from 'bcryptjs';
+import { randomUUID } from 'node:crypto';
+import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { openDb, migrate } from './migrate.js';
+import { UPLOAD_DIR } from '../src/config.js';
 
 const db = openDb();
 migrate(db);
@@ -91,6 +96,47 @@ for (const [jobId, appliedDaysAgo, changes] of applications) {
   const { recruiter_id: jobRecruiter } = db.prepare('SELECT recruiter_id FROM jobs WHERE id = ?').get(jobId);
   insertHistory.run(lastInsertRowid, 'Applied', ago(appliedDaysAgo), seeker.id);
   for (const [changedTo, daysAgo] of changes) insertHistory.run(lastInsertRowid, changedTo, ago(daysAgo), jobRecruiter);
+}
+
+// US-23 Blind Resume Mode demo (#202): two more applicants on "Junior Software Developer" (job 1),
+// one with a real resume full of identifiers and one with a scanned PDF that has no text.
+// Blind Resume Mode itself starts off; the recruiter turns it on from the applicants page.
+const blindDemo = [
+  {
+    email: 'alex.tremblay@example.com',
+    profile: ['Alex Tremblay', 'Backend developer · github.com/alex-tremblay-dev', 'Montréal, QC', '514-555-0142', 'Computer engineering co-op student. Reach me at alex.tremblay@example.com.'],
+    resume: { from: fileURLToPath(new URL('../test/fixtures/resumes-real/sample.docx', import.meta.url)), name: 'Alex_Tremblay_Resume.docx', type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' },
+    status: 'Applied',
+  },
+  {
+    email: 'blake.gagnon@example.com',
+    profile: ['Blake Gagnon', 'Full-stack developer', 'Laval, QC', '438-555-0177', 'Career changer from logistics, graduated from a coding bootcamp in 2025.'],
+    resume: { bytes: '%PDF-1.4', name: 'Blake_Gagnon_scan.pdf', type: 'application/pdf' },
+    status: 'Under Review',
+  },
+];
+const insertFullProfile = db.prepare(
+  'INSERT OR IGNORE INTO profiles (user_id, full_name, headline, location, phone, bio) VALUES (?, ?, ?, ?, ?, ?)'
+);
+mkdirSync(UPLOAD_DIR, { recursive: true });
+for (const person of blindDemo) {
+  insertUser.run(person.email, bcrypt.hashSync('Password123!', 10), 'job_seeker');
+  const { id: userId } = db.prepare('SELECT id FROM users WHERE email = ?').get(person.email);
+  insertFullProfile.run(userId, ...person.profile);
+  if (db.prepare('SELECT 1 FROM applications WHERE user_id = ? AND job_id = 1').get(userId)) continue; // already seeded
+
+  const ext = person.resume.type === 'application/pdf' ? '.pdf' : '.docx';
+  const path = join(UPLOAD_DIR, randomUUID() + ext);
+  if (person.resume.from) copyFileSync(person.resume.from, path);
+  else writeFileSync(path, person.resume.bytes);
+  const { lastInsertRowid: resumeId } = db
+    .prepare('INSERT INTO resumes (user_id, file_path, original_filename, file_type) VALUES (?, ?, ?, ?)')
+    .run(userId, path, person.resume.name, person.resume.type);
+  const { lastInsertRowid: applicationId } = db
+    .prepare("INSERT INTO applications (user_id, job_id, resume_id, status, applied_at, updated_at) VALUES (?, 1, ?, ?, datetime('now', '-1 days'), datetime('now'))")
+    .run(userId, resumeId, person.status);
+  insertHistory.run(applicationId, 'Applied', ago(1), userId);
+  if (person.status !== 'Applied') insertHistory.run(applicationId, person.status, ago(0), recruiter.id);
 }
 
 console.log('Seeded demo users (password: Password123!), demo jobs, and demo applications');

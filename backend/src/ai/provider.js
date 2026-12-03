@@ -19,7 +19,7 @@ const TIMEOUT_MS = 20_000;
 
 export class ProviderUnavailableError extends Error {}
 
-function config() {
+export function config() {
   return {
     useMock: process.env.AI_PROVIDER === 'mock',
     apiKey: process.env.AI_API_KEY,
@@ -35,7 +35,9 @@ export function currentModelId() {
   return useMock ? MOCK_MODEL : model;
 }
 
-async function callOpenAiCompatible({ apiKey, model, baseUrl }, prompt) {
+// Exported so other AI features (e.g. job-match-provider.js, US-11) can send their own
+// prompt/schema through the same HTTP call and env-driven config, without duplicating it.
+export async function callOpenAiCompatible({ apiKey, model, baseUrl }, prompt) {
   let res;
   try {
     res = await fetch(`${baseUrl}/chat/completions`, {

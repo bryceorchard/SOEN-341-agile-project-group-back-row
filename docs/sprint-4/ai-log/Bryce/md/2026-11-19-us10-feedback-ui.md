@@ -65,7 +65,7 @@ states, structured feedback display, and reopening saved feedback with
   #140).
 
 ## Decision
-**Bryce:**
+**Bryce:** Merged the finished feedback UI in #197, with 18 tests replacing the 3 from #193 (151 frontend tests).
 
 ## Reflection
-**Bryce:**
+**Bryce:** Tracking requests per resume fixed a race where a late reply could update the wrong panel. Testing the error states, like a failed Regenerate keeping the old feedback, mattered as much as the normal path.

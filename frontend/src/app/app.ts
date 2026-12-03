@@ -36,7 +36,7 @@ export class App {
     )
     .subscribe(() => refreshUnreadCount());
 
-  interval(60_000)
+  interval(15_000)
     .pipe(takeUntilDestroyed(this.destroyRef))
     .subscribe(() => refreshUnreadCount());
 }

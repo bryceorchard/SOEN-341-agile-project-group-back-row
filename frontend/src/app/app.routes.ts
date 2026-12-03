@@ -3,6 +3,7 @@ import { Login } from './login.component';
 import { Profile } from './profile.component';
 import { Jobs } from './jobs.component';
 import { JobDetail } from './job-detail.component';
+import { JobMatches } from './job-matches.component';
 import { MyApplications } from './my-applications.component';
 import { RecruiterPostings } from './recruiter-postings.component';
 import { PostingApplicants } from './posting-applicants.component';
@@ -30,6 +31,11 @@ export const routes: Routes = [
   {
     path: 'applications',
     component: MyApplications,
+    canActivate: [authGuard, roleGuard('job_seeker')],
+  },
+  {
+    path: 'job-matches',
+    component: JobMatches,
     canActivate: [authGuard, roleGuard('job_seeker')],
   },
   {

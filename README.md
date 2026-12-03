@@ -71,6 +71,7 @@ npm install
 npm run db:migrate  # create tables
 npm run db:seed     # add demo users (password: Password123!)
 npm test            # optional: run the test suite
+npm run lint        # optional: check coding standards (CI runs this too)
 npm start
 ```
 
@@ -85,7 +86,7 @@ npm start
 
 ### Configuration
 
-The backend reads these environment variables (all optional in development):
+The backend reads these environment variables (all optional in development). Put them in `backend/.env` (copy `backend/.env.example`): `npm start`, `npm run dev` and `npm run ai:eval` load it automatically; `npm test` does not.
 
 - `PORT` — API port (default `3000`)
 - `CORS_ORIGIN` — allowed frontend origin (default `http://localhost:4200`)
@@ -93,6 +94,10 @@ The backend reads these environment variables (all optional in development):
 - `DB_PATH` — SQLite file location (default `backend/data/careerconnect.db`)
 - `UPLOAD_DIR` — resume upload directory (default `backend/uploads/`)
 - `DEADLINE_REMINDER_DAYS` — how many calendar days before a posting's deadline reminders start (default `3`)
+- `AI_API_KEY` — key for the AI provider used by resume feedback (US-10) and job matching (US-11). The demo uses Groq's free plan
+- `AI_PROVIDER` — set to `mock` to use a fixed sample reply instead of calling the provider (no key needed); any other value, or unset, calls the provider
+- `AI_MODEL` — model id (default `openai/gpt-oss-120b`)
+- `AI_BASE_URL` — OpenAI-compatible API base URL (default `https://api.groq.com/openai/v1`)
 
 See [`backend/README.md`](backend/README.md) for the full API reference and database notes, and [`docs/ERD.md`](docs/ERD.md) for the data model.
 
@@ -116,6 +121,7 @@ In progress (Sprint 3 → 4):
 
 - Application analytics and status history (US-21): API (`GET /applications/stats`, `GET /applications/:id/history`) and the Analytics page at `/applications/analytics` (#135) done; acceptance tests in #144
 - AI-assisted resume feedback (US-10): API, mock provider, and evaluation done (`POST`/`GET /resumes/:id/feedback`, [design notes](docs/ai/us10-resume-feedback.md)); UI in #140
+- Blind Resume Mode (US-23): recruiters hide applicants' identities until Interview, per posting, with Standard and Strict presets. API in #202 ([rules](backend/README.md#blind-resume-mode-us-23)); UI in #203
 
 Planned for later sprints:
 

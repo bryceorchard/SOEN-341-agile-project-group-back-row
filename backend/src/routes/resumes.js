@@ -5,6 +5,7 @@ import { existsSync, mkdirSync, rmSync } from 'node:fs';
 import { UPLOAD_DIR, MAX_RESUME_BYTES, ALLOWED_RESUME_TYPES } from '../config.js';
 import { HttpError } from '../errors.js';
 import { requireAuth } from '../middleware.js';
+import { REVEALED_SQL, blindModeOf, isMasked } from '../blind-mode.js';
 
 const toApi = (r) => ({ id: r.id, originalFilename: r.original_filename, fileType: r.file_type, uploadedAt: r.uploaded_at });
 
@@ -52,18 +53,27 @@ export default function resumeRoutes(db) {
 
   // Streams the stored file. Allowed for the owner, or a recruiter who owns a job
   // this resume was submitted to; everyone else (and any other resume) gets 404.
+  // US-23: a recruiter gets 403 while every one of their applications using this resume is
+  // masked by Blind Resume Mode; one unmasked application (another posting, or a candidate
+  // who reached Interview) is enough to open it.
   r.get('/:id/file', (req, res) => {
     const row = db.prepare('SELECT * FROM resumes WHERE id = ?').get(req.params.id);
     if (!row) throw new HttpError(404, 'Resume not found');
 
     const isOwner = row.user_id === req.user.id;
-    const isRecruiterOfApplicant = !isOwner && db
-      .prepare(
-        `SELECT 1 FROM applications a JOIN jobs j ON j.id = a.job_id
-         WHERE a.resume_id = ? AND j.recruiter_id = ?`
-      )
-      .get(row.id, req.user.id);
-    if (!isOwner && !isRecruiterOfApplicant) throw new HttpError(404, 'Resume not found');
+    if (!isOwner) {
+      const applications = db
+        .prepare(
+          `SELECT j.blind_mode, ${REVEALED_SQL} AS revealed
+           FROM applications a JOIN jobs j ON j.id = a.job_id
+           WHERE a.resume_id = ? AND j.recruiter_id = ?`
+        )
+        .all(row.id, req.user.id);
+      if (!applications.length) throw new HttpError(404, 'Resume not found');
+      if (applications.every((a) => isMasked(blindModeOf(a), a.revealed))) {
+        throw new HttpError(403, 'This resume is hidden while Blind Resume Mode is on. It unlocks when the candidate reaches Interview.');
+      }
+    }
     if (!existsSync(row.file_path)) throw new HttpError(404, 'Resume file not found');
 
     res.setHeader('Content-Disposition', contentDisposition(row.original_filename));
@@ -81,8 +91,9 @@ export default function resumeRoutes(db) {
     db.prepare(
       "UPDATE resumes SET file_path = ?, original_filename = ?, file_type = ?, uploaded_at = datetime('now') WHERE id = ?"
     ).run(req.file.path, req.file.originalname, req.file.mimetype, row.id);
-    // Any AI feedback (#139) described the old file, so it goes too.
+    // Any AI feedback (#139) or job matches (#54) described the old file, so they go too.
     db.prepare('DELETE FROM resume_feedback WHERE resume_id = ?').run(row.id);
+    db.prepare('DELETE FROM job_matches WHERE resume_id = ?').run(row.id);
     rmSync(row.file_path, { force: true });
 
     res.json({ resume: toApi(db.prepare('SELECT * FROM resumes WHERE id = ?').get(row.id)) });
