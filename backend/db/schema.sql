@@ -82,6 +82,18 @@ CREATE TABLE IF NOT EXISTS jobs (
 
 CREATE INDEX IF NOT EXISTS idx_jobs_recruiter_id ON jobs(recruiter_id);
 
+-- A job seeker's saved/favourited postings (US-04). One row per (user, job); the UNIQUE
+-- constraint makes saving an already-saved posting a no-op instead of an error.
+CREATE TABLE IF NOT EXISTS saved_jobs (
+  id        INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id   INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  job_id    INTEGER NOT NULL REFERENCES jobs(id) ON DELETE CASCADE,
+  saved_at  TEXT    NOT NULL DEFAULT (datetime('now')),
+  UNIQUE (user_id, job_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_saved_jobs_user_id ON saved_jobs(user_id);
+
 -- Sprint 2 status set; later sprints can extend with Under Review -> interview scheduling etc.
 CREATE TABLE IF NOT EXISTS applications (
   id          INTEGER PRIMARY KEY AUTOINCREMENT,
