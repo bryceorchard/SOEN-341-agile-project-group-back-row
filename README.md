@@ -103,7 +103,7 @@ See [`backend/README.md`](backend/README.md) for the full API reference and data
 
 ## Features
 
-Implemented (Sprints 1–3):
+Implemented (Sprints 1 through 4):
 
 - Registration and login as a job seeker or a recruiter, and profile management
 - Resume upload, replace, view, and delete
@@ -113,17 +113,15 @@ Implemented (Sprints 1–3):
 - Job postings for recruiters: create, edit, close, reopen, archive, and restore, with application counts per status (US-08)
 - Applicants for each posting, with status and date filters, a candidate review panel, and status updates by the recruiter (US-09)
 - In-app notifications with an unread count: status updates and interview invitations for job seekers, deadline reminders, and new applications for recruiters (US-07, US-22)
-
-In progress (Sprint 3 → 4):
-
-- Application analytics and status history (US-21): API (`GET /applications/stats`, `GET /applications/:id/history`) and the Analytics page at `/applications/analytics` (#135) done; acceptance tests in #144
-- AI-assisted resume feedback (US-10): API, mock provider, and evaluation done (`POST`/`GET /resumes/:id/feedback`, [design notes](docs/ai/us10-resume-feedback.md)); UI in #140
-- Blind Resume Mode (US-23): recruiters hide applicants' identities until Interview, per posting, with Standard and Strict presets. API in #202 ([rules](backend/README.md#blind-resume-mode-us-23)); UI in #203
+- Application analytics and history (US-21): submissions in the last 7 and 30 days, applications per week, Sankey (flow) diagrams of application statuses over the last 7 days, 30 days and year, and each application's status history, at `/applications/analytics`
+- AI resume feedback (US-10): a job seeker asks for AI feedback on one of their resumes and gets a summary, strengths, prioritized improvements by section and suggested rewordings, saved with the resume ([design notes](docs/ai/us10-resume-feedback.md))
+- Blind Resume Mode (US-23): recruiters hide applicants' identities until Interview, per posting, with Standard and Strict presets ([rules](backend/README.md#blind-resume-mode-us-23))
+- AI job matching (US-11): a job seeker gets up to five open postings that fit their resume and profile, each with a score and a reason, at `/job-matches` ([design notes](docs/ai/us11-job-matching.md))
 
 Planned for later sprints:
 
-- Saved and favourite jobs (US-04)
-- More stories in the backlog (US-11 to US-19); see the GitHub issues
+- Saved and favourite jobs (US-04): API done (#249), no UI yet
+- More stories in the backlog (US-12 to US-19); see the GitHub issues
 
 ## File Structure
 
@@ -156,11 +154,13 @@ SOEN-341-agile-project-group-back-row/
 │   │   ├── deadline-reminders.js      # Deadline reminder notifications (#137)
 │   │   └── application-stats.js       # Application analytics and status history (#134)
 │   ├── test/                          # Backend tests (npm test)
-│   │   └── fixtures/                  # AI evaluation resumes and a sample AI reply (#141)
+│   │   ├── fixtures/                  # AI evaluation resumes and a sample AI reply (#141)
+│   │   └── *.test.js                  # Unit, route and acceptance tests (us*-acceptance.test.js)
 │   ├── data/                          # SQLite database file (git-ignored)
 │   ├── eval-output/                   # AI evaluation runs (git-ignored)
 │   ├── uploads/                       # Uploaded resumes (git-ignored)
-│   └── README.md                      # API reference and database notes
+│   ├── package.json                   # npm scripts and dependencies
+│   └── README.md                      # API reference, database and setup notes
 ├── docs/
 │   ├── ai/                            # AI resume feedback: schema, prompt, provider, evaluation, privacy notice (#141)
 │   ├── sprint-1/ … sprint-4/          # One folder per sprint (#24, #98, #148)
@@ -195,6 +195,7 @@ SOEN-341-agile-project-group-back-row/
 │   │   │   ├── recruiter-postings.component.*  # Recruiter's postings: create, edit, close/reopen, archive
 │   │   │   ├── posting-applicants.component.*  # Applicants for a posting, filters, candidate review
 │   │   │   ├── notifications.component.*       # Notification list (#138)
+│   │   │   ├── job-matches.component.*         # US-11 AI job matches
 │   │   │   ├── notification.service.ts         # Unread count for the nav bell
 │   │   │   ├── analytics/                      # US-21 Analytics page (lazy-loaded with chart.js)
 │   │   │   ├── application-history/            # One application's status history

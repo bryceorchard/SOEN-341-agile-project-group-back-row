@@ -26,7 +26,7 @@ docs/
 │   └── contribution-template.md  # template for each member's contribution log
 └── user-stories/            # requirements — AI- and team-sourced kept separate (#28, #29)
     ├── AI Generated User Stories/
-    │   └── Zohair AI LOG.pdf
+    │   └── AI_Gen User Stories.pdf
     └── Team Generated User Stories/
         └── Team-Generated User Stories and Features.pdf
 ```
