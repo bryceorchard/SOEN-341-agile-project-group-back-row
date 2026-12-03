@@ -19,6 +19,7 @@
 7. (2026-12-02) "1." — keep the drafts as written: remove the markers, rebuild the PDFs, and merge #247.
 8. (2026-12-02) "you can do the save" (the Timeline view's Sprint 4 filter).
 9. (2026-12-02) "what more is left for me to do?"
+10. (2026-12-02) "can you elaborate on what I need to do for #245?"
 
 ## Context / Findings
 **Prompt 1**
@@ -173,6 +174,16 @@ was still `sprint:"Sprint 3"` from the copied board). The view now shows the 28 
 and `frontend` checks but no review. Ticked "Close out the Sprint 3 leftovers" in #216 and listed the
 remaining work in chat: the #245 review and US-11 scope call, the final Groq run (#205), the team's
 logs and PDFs, the US-23 acceptance tests (#213), and the board on presentation day.
+
+**Prompt 10**: reviewed #245 at `c5d5d30` (Mahmoud: #204 hardening, US-11 backend, #209 report column,
+a SonarCloud coverage-exclusion fix). Merged locally with `main`: clean, 238/238 backend tests, lint
+clean, all four checks green, no review yet. Findings: the injection patterns flag legitimate resumes
+("Built automated reviewers…" adds a "remove this text" improvement); US-11 sends the profile bio and
+location to the provider without redaction and doesn't mark job descriptions as data; US-11 was never
+run on a real model, and one request can approach the free plan's per-minute token limit; the PDF
+library swap (`pdf-parse` → `pdfjs-dist`) changes extraction for US-10 and Blind Resume Mode the day
+before the demo. Laid out the US-11 scope decision, review comments for Bryce to post, and the merge
+steps in chat; nothing posted.
 
 ## Decision
 **Bryce:** Kept the five PRs (#238–#242) and merged them with the other open PRs on 2026-12-01 using an admin override instead of waiting for reviews, because of the presentation deadline. On 2026-12-02 I asked for drafts of my Decision and Reflection sections, and chose to send the team reminder myself. I kept Claude's drafts of those sections as written.
